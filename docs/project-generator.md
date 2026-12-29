@@ -12,14 +12,14 @@ Optional video settings and output selection:
 
 ```bash
 python tools/create_project.py --name sample-short --title "Sample Short" --style 3d-cartoon --duration 30 --fps 30 --formats 16:9,9:16
-python tools/create_project.py --name square-campaign --title "Square Campaign" --formats 1:1
+python tools/create_project.py --name square-campaign --title "Square Campaign" --fps 60 --formats 1:1
 ```
 
 Supported styles: `3d-cartoon`, `anime-inspired`, `stickman-3d-world`, `low-poly`, `realistic`.
 
 Supported output formats: `16:9` (1920×1080), `9:16` (1080×1920), and `1:1` (1080×1080). By default, generated projects are configured for both landscape and portrait. The selected formats are saved to `video.output_formats` in `project.config.json`.
 
-After installing the approved runtime dependencies, run `npm run render:all` inside the generated project. It renders every configured format from the same scene. To override the configuration for one run, use `npm run render:all -- 16:9,9:16,1:1`. Outputs are saved separately under `renders/final/`.
+After installing the approved runtime dependencies, run `npm run render:all` inside the generated project. It renders every configured format from the same scene. To override the configuration for one run, use `npm run render:all -- 16:9,9:16,1:1`. Use `--fps=60` for 60 FPS, or `--fps=30,60` to render both frame rates. The project generator accepts `--fps 30` or `--fps 60`; 30 is the default. Outputs are saved separately under `renders/final/`.
 
 The generator creates a folder under `projects/<name>/` by default. Use `--projects-dir PATH` to choose another parent directory. It refuses to overwrite an existing project. `--force` only permits reuse of an existing empty directory.
 
