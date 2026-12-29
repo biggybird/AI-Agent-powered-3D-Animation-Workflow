@@ -128,7 +128,8 @@ This workspace contains planning scaffolds, a deterministic Remotion/Three.js st
 - **Target duration:** {args.duration} seconds
 - **Frame rate:** {args.fps} FPS
 - **Resolution:** {args.width} × {args.height}
-- **Aspect ratio:** {args.width}:{args.height}
+- **Primary aspect ratio:** {args.width}:{args.height}
+- **Render formats:** {", ".join(output_formats)}
 - **Pipeline:** Sculta → Three.js → Shot Director → GSAP + Three.js → Remotion
 
 ## Story and audience
