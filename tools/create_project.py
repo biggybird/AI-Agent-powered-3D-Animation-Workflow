@@ -6,6 +6,7 @@ import argparse
 import json
 import math
 import re
+import shutil
 import sys
 from pathlib import Path
 
@@ -86,6 +87,8 @@ def main() -> int:
         (project_dir / "assets").mkdir()
         (project_dir / "src" / "scenes").mkdir(parents=True)
         (project_dir / "src" / "animation").mkdir(parents=True)
+        shutil.copytree(ROOT / "templates" / "remotion-three", project_dir / "src" / "remotion")
+        (project_dir / "public" / "assets").mkdir(parents=True)
         (project_dir / "renders" / "preview").mkdir(parents=True)
         (project_dir / "renders" / "final").mkdir(parents=True)
 
@@ -99,9 +102,9 @@ def main() -> int:
 2. Complete `production/tool-inventory.md` after checking actual runtimes and versions.
 3. Follow the repository root `instructions.md` and relevant specialist skills.
 4. Track tasks in `production/state.json`; do not mark outputs complete until inspected.
-5. Render and inspect a preview before final delivery.
+5. Inspect src/remotion/README.md, verify dependencies and render the diagnostic preview before final delivery.
 
-This workspace contains planning scaffolds, not generated characters, scenes, or renders.
+This workspace contains planning scaffolds and a deterministic Remotion/Three.js starter composition, not generated characters, scene assets, or renders.
 """)
         write_text(project_dir / "project.config.json", json.dumps(config, indent=2))
         write_text(project_dir / "production" / "state.json", json.dumps(state, indent=2))
@@ -153,6 +156,7 @@ Record only verified environment facts.
         write_text(project_dir / "production" / "asset-manifest.json", json.dumps(asset_manifest, indent=2))
         write_text(project_dir / "production" / "character-registry.json", json.dumps({"characters": []}, indent=2))
         write_text(project_dir / "production" / "qa" / "technical-report.md", "# Technical QA report\n\nStatus: not run. Record evidence for each check.")
+        write_text(project_dir / "production" / "render-bridge-report.md", "# Render bridge report\n\nStatus: not run. Record package versions, composition discovery, Studio preview, diagnostic frame renders, repeatability comparison and final render evidence. Static scaffold validation is not runtime evidence.")
         write_text(project_dir / "production" / "completion-report.md", "# Completion report\n\nStatus: not started.")
         write_text(project_dir / "production" / "storyboard" / "README.md", "# Storyboard\n\nAdd storyboard frames and shot references here.")
         write_text(project_dir / "characters" / "README.md", "# Characters\n\nCopy `_template/` into a new lowercase kebab-case character folder, edit `character.json`, then register it in `production/character-registry.json`. See the repository `docs/character-system.md` for the contract and validation command.")
@@ -161,7 +165,8 @@ Record only verified environment facts.
         write_text(project_dir / "assets" / "README.md", "# Assets\n\nStore each reusable asset under its stable ID: source files in source/ and verified runtime exports in exports/. Register exports in production/asset-manifest.json. See docs/asset-integration.md.")
         (project_dir / "assets" / "source").mkdir()
         (project_dir / "assets" / "exports").mkdir()
-        write_text(project_dir / "src" / "README.md", "# Source\n\nThree.js scene and animation source belongs here after runtime setup.")
+        write_text(project_dir / "src" / "README.md", "# Source\n\nThree.js scene and animation source belongs here. The Remotion bridge starter is in remotion/.")
+        write_text(project_dir / "public" / "README.md", "# Public assets\n\nCopy approved GLB runtime packages here under assets/<asset-id>/. Keep canonical source exports and manifests under the project assets/ folder.")
         write_text(project_dir / "renders" / "README.md", "# Renders\n\nPreview and final render directories are intentionally empty until actual renders are produced.")
     except OSError as exc:
         print(f"ERROR: Could not create project workspace: {exc}", file=sys.stderr)
@@ -169,9 +174,9 @@ Record only verified environment facts.
 
     print(f"Created project: {project_dir}")
     print(f"Style: {args.style} | {args.width}x{args.height} @ {args.fps} FPS | {args.duration}s")
-    print("Created planning documents, asset/source folders, configuration and 7-stage task graph.")
+    print("Created planning documents, asset/source folders, Remotion/Three.js bridge starter, configuration and 7-stage task graph.")
     print("No assets were generated and no external tools or packages were invoked.")
-    print("Next: inspect production/brief.md, verify tools, then run the repository production orchestrator against this project's state.")
+    print("Next: inspect production/brief.md and src/remotion/README.md, verify tools, then run the repository production orchestrator against this project's state.")
     return 0
 
 
