@@ -14,6 +14,7 @@
     "height": 1080,
     "fps": 30,
     "aspect_ratio": "16:9",
+    "output_formats": ["16:9", "9:16"],
     "duration_seconds": 30,
     "format": "mp4"
   },
