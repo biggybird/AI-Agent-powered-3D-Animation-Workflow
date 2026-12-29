@@ -1,24 +1,28 @@
 # Skill Catalog
 
-The root `instructions.md` defines the workflow. The orchestrator follows the preferred production chain:
+The root `instructions.md` defines the workflow. The repository's skills are agent instructions/adapters, not bundled external tools. The orchestrator coordinates this preferred chain:
 
 `Sculta → Three.js → Shot Director → GSAP + Three.js → Remotion`
 
-| Skill | Responsibility |
+| Repository skill | Responsibility |
 |---|---|
-| animation-orchestrator | Coordinates the full pipeline, dependencies, approvals, and delivery |
+| animation-orchestrator | Coordinates the full pipeline, discovers external dependencies, manages approvals, and delivers the project |
 | story-development | Story, script, beats, and scene breakdown |
-| character-design | Creates canonical characters with Sculta and prepares verified exports |
+| character-design | Guides the agent in discovering and using the separately installed Sculta skill |
 | asset-and-environment | Plans reusable props and environments |
 | 3d-scene-building | Builds the 3D world and imports character assets with Three.js |
-| shot-direction | Uses Shot Director and implements camera plans in Three.js |
+| shot-direction | Adapter that discovers/invokes the separately installed Shot Director skill and translates its output into Three.js camera behavior |
 | animation | Animates supported characters, props, and cameras with GSAP + Three.js |
 | lighting-and-lookdev | Materials, lighting, and visual treatment |
 | audio-and-compositing | Composes scenes and renders the final video with Remotion |
 | quality-control | Technical, visual, continuity, audio, and delivery checks |
 
-## Optional supporting skills
+## External dependencies and optional skills
 
-Style Sampling, Reverse Any Video, Still-to-Film, Viral Animated Shorts 3D, Hyperframes, and Three.js exporters may support specific projects. Use them only if actually installed, relevant, and understood.
+Sculta and Shot Director must be installed in the target agent environment. Three.js, GSAP, and Remotion must be available in the project runtime. This repository does not bundle them.
 
-Do not assume a listed skill is available in every agent environment. Read its installed instructions before invoking it. Blender and Blender Python are excluded from this workflow.
+Style Sampling, Reverse Any Video, Still-to-Film, Viral Animated Shorts 3D, Hyperframes, and Three.js exporters are optional external helpers. Discover each one before use. Read its actual instructions and validate its outputs.
+
+The agent must not assume a listed external skill is available, and must not invent invocation commands, classes, APIs, or output formats. See `docs/external-skill-integration.md`.
+
+Blender and Blender Python are excluded from this workflow.
