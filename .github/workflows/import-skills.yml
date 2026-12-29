@@ -1,0 +1,45 @@
+name: Bulk import skills
+
+on:
+  workflow_dispatch:
+    inputs:
+      overwrite:
+        description: Replace skill folders that already exist
+        required: false
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+jobs:
+  import-skills:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Import skill packages
+        run: |
+          args=()
+          if [ "${{ inputs.overwrite }}" = "true" ]; then
+            args+=(--overwrite)
+          fi
+          python tools/import_skills.py "${args[@]}"
+
+      - name: Commit imported skills and catalog
+        run: |
+          if [ -z "$(git status --porcelain)" ]; then
+            echo "No skill changes to commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add .agents/skills tools/skill-import-report.json
+          git commit -m "Bulk import agent skill packages"
+          git push
