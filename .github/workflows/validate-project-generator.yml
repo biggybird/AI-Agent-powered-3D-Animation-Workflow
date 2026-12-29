@@ -40,8 +40,22 @@ jobs:
         run: python -m py_compile tools/create_project.py
       - name: Generate a temporary test project
         run: |
-          python tools/create_project.py --name ci-test-project --title "CI Test Project" --description "Temporary generator validation." --projects-dir "$RUNNER_TEMP/projects"
+          python tools/create_project.py --name ci-test-project --title "CI Test Project" --description "Temporary generator validation." --duration 45 --fps 60 --formats 9:16,1:1 --projects-dir "$RUNNER_TEMP/projects"
           python -m json.tool "$RUNNER_TEMP/projects/ci-test-project/project.config.json" > /dev/null
+          python - <<'PY'
+          import json
+          import os
+          from pathlib import Path
+          project = Path(os.environ["RUNNER_TEMP"]) / "projects" / "ci-test-project"
+          config = json.loads((project / "project.config.json").read_text())
+          assert config["video"]["duration_seconds"] == 45
+          assert config["video"]["fps"] == 60
+          assert config["video"]["output_formats"] == ["9:16", "1:1"]
+          assert (config["video"]["width"], config["video"]["height"], config["video"]["aspect_ratio"]) == (1080, 1920, "9:16")
+          root = (project / "src/remotion/Root.tsx").read_text()
+          assert "export const DURATION_SECONDS = 45;" in root
+          assert "DURATION_SECONDS * 30" in root and "DURATION_SECONDS * 60" in root
+          PY
           python -m json.tool "$RUNNER_TEMP/projects/ci-test-project/production/state.json" > /dev/null
           python -m json.tool "$RUNNER_TEMP/projects/ci-test-project/production/asset-manifest.json" > /dev/null
           python -m json.tool "$RUNNER_TEMP/projects/ci-test-project/production/qa/visual-report.json" > /dev/null
