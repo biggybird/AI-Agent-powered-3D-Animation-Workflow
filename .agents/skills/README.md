@@ -45,6 +45,12 @@ The agent must not assume a listed external skill is available, and must not inv
 
 Blender and Blender Python are excluded from this workflow.
 
+
+
+## How imported specialists fit the production departments
+
+The imported packages are routed by `docs/skill-integration-matrix.md`. Use `docs/department-structure.md` for department ownership and outputs. The root `instructions.md` defines precedence and the no-Blender constraints. The imported specialist table below records provenance; it is not an instruction to load every package for every job.
+
 <!-- BEGIN AUTO-IMPORTED SKILLS -->
 ## Imported skill packages
 
