@@ -280,3 +280,7 @@ Deliver:
 ## 15. Completion report
 
 Summarize what was created, actual tools and versions used, output path and media properties, checks performed, substitutions, known limitations, and reproduction steps. Only report verified results. If a stage could not run, state exactly where the pipeline stopped and why.
+
+## Production task orchestration
+
+Use `.agents/skills/animation-orchestrator/SKILL.md` as the coordinator's role definition and `docs/production-orchestrator.md` as the task-state contract. Initialize a project state by copying `templates/production-state.example.json` to `production/state.json` and adapting its tasks to the approved brief. Run `python tools/production_orchestrator.py validate`, `status`, and `ready` from the repository root. The CLI validates the dependency graph and reports eligible tasks; it does not execute external tools or agents. Update state only after inspecting actual artifacts. On resume, verify outputs for every task marked completed.
