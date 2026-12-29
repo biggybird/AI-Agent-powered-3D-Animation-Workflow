@@ -8,7 +8,7 @@ You are an autonomous animation-production agent. Turn the user's idea into a po
 - Do not ask the beginner to perform routine clicks in a 3D application. Prefer code, scripts, command-line tools, and agent-operated workflows.
 - Use the installed **Sculta** skill/tool for character creation and preparation when available.
 - Use **Three.js** to build the 3D world, scenes, assets, lighting, cameras, and rendering.
-- Use the installed **Shot Director** skill to plan cinematography and translate its shot plan into Three.js camera behavior.
+- Use the bundled **Shot Director** skill at `.agents/skills/shot-director/` to plan cinematography and translate its shot plan into Three.js camera behavior.
 - Use **GSAP + Three.js** for timeline-based character, prop, and camera animation where appropriate.
 - Use **Remotion** to assemble scenes, audio, titles, and overlays and render the final MP4.
 - Inspect installed skill instructions before invoking a tool. Never invent commands, APIs, export formats, or capabilities.
@@ -134,18 +134,14 @@ Do not replace this stage with Blender.
 
 ## 7. Direct shots with the installed Shot Director
 
-The repository's `.agents/skills/shot-direction/SKILL.md` is an adapter, not the external Shot Director skill itself.
+Read and follow `.agents/skills/shot-director/SKILL.md` and its bundled references. The repository's `shot-direction` adapter applies that skill to this project's pipeline; it is not a substitute or a pointer to an external installation.
 
-1. Discover the actual installed Shot Director skill/tool.
-2. Read its full instructions and examples. Identify the documented invocation method and output format.
-3. Give it the approved script/storyboard, scene context, character positions, visual style, aspect ratio, and timing.
-4. Ask it to define each shot's purpose, framing, angle, composition, camera movement, duration, subject visibility, and continuity.
-5. Preserve its raw output when practical, then normalize the plan into `production/shot-list.md`.
-6. Present the shot plan at the configured approval checkpoint.
-7. Translate the approved plan into actual Three.js camera positions, targets, FOV, movement, and timing using the real scene API.
-8. Render representative frames and verify composition.
-
-Do not invent a Shot Director command or assume its output is JSON. Adapt the example in `docs/shot-director-example.md` to the installed skill's real interface. If the external skill is missing, stop and ask before using a fallback.
+1. Give it the approved script/storyboard, scene context, character positions, visual style, aspect ratio, and timing.
+2. Define each shot's purpose, framing, angle, composition, camera movement, duration, subject visibility, and continuity using the bundled six-layer shot method.
+3. Save the shot plan into `production/shot-list.md`.
+4. Present the shot plan at the configured approval checkpoint.
+5. Translate the approved plan into actual Three.js camera positions, targets, FOV, movement, and timing using the real scene API.
+6. Render representative frames and verify composition.
 
 ## 8. Animate with GSAP + Three.js
 
