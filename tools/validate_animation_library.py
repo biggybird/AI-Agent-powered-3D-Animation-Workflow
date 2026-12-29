@@ -3,7 +3,7 @@
 from __future__ import annotations
 import argparse
 from pathlib import Path
-REQUIRED={"types.ts":["JointName","JointPose","MotionClip","Expression"],"sampler.ts":["sampleClip","blendPoses","sampleTransition","absoluteFrame","durationFrames"],"clips.ts":['id:"idle"','id:"walk"','id:"run"','id:"wave"','id:"point"','id:"react"'],"StickFigure.tsx":["export const StickFigure","leftUpperArm","rightUpperLeg","cylinderGeometry"],"index.ts":["./types","./clips","./sampler","./StickFigure","./camera"],"camera.ts":["sampleCameraMove","CAMERA_MOVES","pushIn","panLeft","craneUp"]}
+REQUIRED={"types.ts":["JointName","JointPose","MotionClip","Expression"],"sampler.ts":["sampleClip","blendPoses","sampleTransition","absoluteFrame","durationFrames"],"clips.ts":['id:"idle"','id:"walk"','id:"run"','id:"wave"','id:"point"','id:"react"'],"StickFigure.tsx":["export const StickFigure","leftUpperArm","rightUpperLeg","cylinderGeometry","expression","mouthScale"],"index.ts":["./types","./clips","./sampler","./StickFigure","./camera"],"camera.ts":["sampleCameraMove","CAMERA_MOVES","pushIn","panLeft","craneUp"]}
 FORBIDDEN=["Date.now(","performance.now(","Math.random(","requestAnimationFrame(","setInterval("]
 def main()->int:
  p=argparse.ArgumentParser(description=__doc__);p.add_argument("project",type=Path,nargs="?",default=Path("."));root=p.parse_args().project/"src"/"animation";errors=[]
