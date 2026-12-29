@@ -16,7 +16,8 @@
     "react": "19.0.0",
     "react-dom": "19.0.0",
     "remotion": "4.0.552",
-    "three": "0.171.0"
+    "three": "0.171.0",
+    "gsap": "3.13.0"
   },
   "devDependencies": {
     "@types/react": "19.0.10",
