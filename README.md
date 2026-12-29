@@ -26,6 +26,7 @@ For example:
 - `sculta/` contains Sculta skill instructions. The Sculta executable/MCP server remains an external runtime dependency.
 - `3d-cartoon-video-workflow/` contains the no-Blender end-to-end production method.
 - `blocky-story-animation/` adapts useful ideas from the supplied Roblox-style story-video package to this project's Three.js pipeline.
+- `viral-animated-shorts-3d/` supports original 2D-character-in-3D short videos and visual QA.
 
 Read bundled skills directly from `.agents/skills/`. These are instructions, not bundled executables or runtime packages. See [External skill integration](docs/external-skill-integration.md), the [Shot Director example](docs/shot-director-example.md), and the [Roblox-style skill audit](docs/roblox-style-skill-audit.md).
 
@@ -65,7 +66,7 @@ The agent should use scripts, code, and command-line workflows wherever practica
 
 The workflow's preferred tools are not guaranteed to be installed. Sculta export formats, Three.js loaders, Shot Director output, GSAP rig controls, and Remotion rendering integration must be verified in the target environment. Never claim a handoff works until it has been tested.
 
-The repository also bundles a blocky-story adapter. Optional reference-analysis and composition skills such as Style Sampling, Reverse Any Video, Still-to-Film, Viral Animated Shorts 3D, HyperFrames, and Three.js exporters should be used only when their skill files and dependencies are available.
+The repository also bundles blocky-story and viral-animated-shorts-3d adapters. Optional reference-analysis and composition skills such as Style Sampling, Reverse Any Video, Still-to-Film, HyperFrames, and Three.js exporters should be used only when their skill files and dependencies are available.
 
 ## Repository layout
 
