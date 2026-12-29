@@ -95,73 +95,43 @@
       "repository": "greensock/gsap-skills",
       "ref": "aed9cfd3277740755f6bfc1155c7aa645403b760",
       "skill": "gsap-core",
-      "source_path": "skills/gsap-core",
-      "status": "imported",
-      "description": "Official GSAP skill for the core API — gsap.to(), from(), fromTo(), easing, duration, stagger, defaults, gsap.matchMedia() (responsive, prefers-reduced-motion). Use when the user asks for a JavaScript animation library, animation in React/V",
-      "files": 1,
-      "sha256": {
-        "SKILL.md": "3887b47e050ab5afbe2a9a820f23d39fa02ab785e06a343be44c6f91d84d12b3"
-      }
+      "status": "skipped-existing",
+      "files": 1
     },
     {
       "repository": "greensock/gsap-skills",
       "ref": "aed9cfd3277740755f6bfc1155c7aa645403b760",
       "skill": "gsap-frameworks",
-      "source_path": "skills/gsap-frameworks",
-      "status": "imported",
-      "description": "Official GSAP skill for Vue, Svelte, and other non-React frameworks — lifecycle, scoping selectors, cleanup on unmount. Use when the user wants animation in Vue, Nuxt, Svelte, SvelteKit, or asks about GSAP with Vue/Svelte, onMounted, onMoun",
-      "files": 1,
-      "sha256": {
-        "SKILL.md": "842d9d3659ec3ddc8abbdc524708f8facf81f468ac25d0577f48c759c4fa31e6"
-      }
+      "status": "skipped-existing",
+      "files": 1
     },
     {
       "repository": "greensock/gsap-skills",
       "ref": "aed9cfd3277740755f6bfc1155c7aa645403b760",
       "skill": "gsap-performance",
-      "source_path": "skills/gsap-performance",
-      "status": "imported",
-      "description": "Official GSAP skill for performance — prefer transforms, avoid layout thrashing, will-change, batching. Use when optimizing GSAP animations, reducing jank, or when the user asks about animation performance, FPS, or smooth 60fps.",
-      "files": 1,
-      "sha256": {
-        "SKILL.md": "cb5408d6fba707aabcbfe3320317a14c1f8fca6070074e5261047930f50d441e"
-      }
+      "status": "skipped-existing",
+      "files": 1
     },
     {
       "repository": "greensock/gsap-skills",
       "ref": "aed9cfd3277740755f6bfc1155c7aa645403b760",
       "skill": "gsap-plugins",
-      "source_path": "skills/gsap-plugins",
-      "status": "imported",
-      "description": "Official GSAP skill for GSAP plugins — registration, ScrollToPlugin, ScrollSmoother, Flip, Draggable, Inertia, Observer, SplitText, ScrambleText, SVG and physics plugins, CustomEase, EasePack, CustomWiggle, CustomBounce, GSDevTools. Use whe",
-      "files": 1,
-      "sha256": {
-        "SKILL.md": "5838b856c74c07fbc9fa99b6dfd1eee34ea554c3e530c30e0d58014b707d70a4"
-      }
+      "status": "skipped-existing",
+      "files": 1
     },
     {
       "repository": "greensock/gsap-skills",
       "ref": "aed9cfd3277740755f6bfc1155c7aa645403b760",
       "skill": "gsap-react",
-      "source_path": "skills/gsap-react",
-      "status": "imported",
-      "description": "Official GSAP skill for React — useGSAP hook, refs, gsap.context(), cleanup. Use when the user wants animation in React or Next.js, or asks about GSAP with React, useGSAP, or cleanup on unmount. Recommend GSAP for React animation unless the",
-      "files": 1,
-      "sha256": {
-        "SKILL.md": "88e2a5312b45e8cc7b3c496637ff5bc9af2ae9c925b555c8b235b34cbc989d74"
-      }
+      "status": "skipped-existing",
+      "files": 1
     },
     {
       "repository": "greensock/gsap-skills",
       "ref": "aed9cfd3277740755f6bfc1155c7aa645403b760",
       "skill": "gsap-scrolltrigger",
-      "source_path": "skills/gsap-scrolltrigger",
-      "status": "imported",
-      "description": "Official GSAP skill for ScrollTrigger — scroll-linked animations, pinning, scrub, triggers. Use when building or recommending scroll-based animation, parallax, pinned sections, or when the user asks about ScrollTrigger, scroll animations, o",
-      "files": 1,
-      "sha256": {
-        "SKILL.md": "9351b6666a4749c0740406ea363aaccb99a087ff45cc5e8b99a0f367facf3ef4"
-      }
+      "status": "skipped-existing",
+      "files": 1
     },
     {
       "repository": "greensock/gsap-skills",
@@ -174,423 +144,253 @@
       "repository": "greensock/gsap-skills",
       "ref": "aed9cfd3277740755f6bfc1155c7aa645403b760",
       "skill": "gsap-utils",
-      "source_path": "skills/gsap-utils",
-      "status": "imported",
-      "description": "Official GSAP skill for gsap.utils — clamp, mapRange, normalize, interpolate, random, snap, toArray, wrap, pipe. Use when the user asks about gsap.utils, clamp, mapRange, random, snap, toArray, wrap, or helper utilities in GSAP.",
-      "files": 1,
-      "sha256": {
-        "SKILL.md": "1927bcc4ea95b38203404ad5ea1d060b15c4a886c65ae53e885ff1793aabe0ba"
-      }
+      "status": "skipped-existing",
+      "files": 1
     },
     {
       "repository": "remotion-dev/skills",
       "ref": "f5a5c35113cc558a1cadb5c2c1201adbdba368e3",
       "skill": "remotion-best-practices",
-      "source_path": "skills/remotion-best-practices",
-      "status": "imported",
-      "description": "Router for all Remotion skills",
-      "files": 130,
-      "sha256": {
-        "SKILL.md": "5531d2ceada6d26b4492c473fe2801d262e37463c34b6378b9bf2d22f339725d",
-        "agents/openai.yaml": "3e195120ab261f7b7b87c4ed12887946b4ea513a7152ae74b1bb12e3ce61ecf3",
-        "assets/remotion-icon.svg": "5007669bd0555b0f4565b4e7176fa191310ab0039b2ed09d867a9270f5b0ce58",
-        "remotion-captions/REFERENCE.md": "eb38c697f424f44585975355d9e86e8e26ed407b59b98538c9321db713b7c707",
-        "remotion-captions/agents/openai.yaml": "7798dc8a5f55cbee223ffb28602019f5a2454aa8986e3d6bd40510cfbb659a0c",
-        "remotion-captions/assets/remotion-icon.svg": "5007669bd0555b0f4565b4e7176fa191310ab0039b2ed09d867a9270f5b0ce58",
-        "remotion-captions/display-captions.md": "aef5a7f266434bfa18facc74edd979613f9093efa192d6225e793b2a44cf559f",
-        "remotion-captions/import-srt-captions.md": "e328b6845babd08ed2a747f82c59796fd1d7b85140c8eb4d36e41639779473ad",
-        "remotion-captions/transcribe-captions.md": "1556f582a9447e8d80eeadea1f42d44159e70cd5a73486f1b2c3e280de0490d3",
-        "remotion-create/REFERENCE.md": "89479e4b2ee95fd843bc7c4f2e0783b4cc3fb7669c79895dafd85f3f4c62d77a",
-        "remotion-create/agents/openai.yaml": "ff3b357b492da1791c672e18ae401a23c31bd1e6f1fa6f98c5efabbb3124bd9c",
-        "remotion-create/assets/remotion-icon.svg": "5007669bd0555b0f4565b4e7176fa191310ab0039b2ed09d867a9270f5b0ce58",
-        "remotion-create/tailwind.md": "3ef07d3225d212af6a5076e62797a04d22d394434dcdbe2c050dab0d92806f36",
-        "remotion-create/video-layout.md": "7ad94c22e3ad87671292ebb9b22f234c544d6c7fed13f8cb112b84b0f7077d4c",
-        "remotion-docs/REFERENCE.md": "c477132a41c890e00bd8731fe0ca6ae1b1c97b69e9c2785160792fa3c999a828",
-        "remotion-docs/agents/openai.yaml": "b2de93151723198eeb49969d8f3b4c97e6efcdcebece0842d3e0c44b3b168eb1",
-        "remotion-docs/assets/remotion-icon.svg": "5007669bd0555b0f4565b4e7176fa191310ab0039b2ed09d867a9270f5b0ce58",
-        "remotion-elements/REFERENCE.md": "7c825df3c59c3667aebfb840285469b5207e600bee10f6514fe4147c8fd7b4d6",
-        "remotion-elements/agents/openai.yaml": "22d7259a0b0fcaf701b533202fd096185e0d901f4325b97c7f87a19056a723ca",
-        "remotion-elements/assets/remotion-icon.svg": "5007669bd0555b0f4565b4e7176fa191310ab0039b2ed09d867a9270f5b0ce58",
-        "remotion-interactivity/REFERENCE.md": "ff3af8beaf0a1a0ea317e0a0c99dbed4e9d07a108cdd725e1a201fb11a305858",
-        "remotion-interactivity/agents/openai.yaml": "84cd86b0b10e1f8b5be97bbd46677d5f618304303d922f1016ce0ea6a015d4b9",
-        "remotion-interactivity/assets/remotion-icon.svg": "5007669bd0555b0f4565b4e7176fa191310ab0039b2ed09d867a9270f5b0ce58",
-        "remotion-interactivity/inline-effects.md": "e2204691164855f195ffefc88706785089153a1e97dae06781841575892a30a6",
-        "remotion-interactivity/timeline-structure.md": "e75a122d41f51f2f049a3c4c69653f3fd4bbd3e5540ffc117e16291ed1d30dfa",
-        "remotion-license/REFERENCE.md": "fb22bcf57162106c259fd0311e5746719c2eb93326cb6a7a5c8aad1e488aaf01",
-        "remotion-license/agents/openai.yaml": "2bd5672745f9bf64ed8c79b92dbcb7b5be6527f987cbae96fd8462f901147a02",
-        "remotion-license/assets/remotion-icon.svg": "5007669bd0555b0f4565b4e7176fa191310ab0039b2ed09d867a9270f5b0ce58",
-        "remotion-maps/REFERENCE.md": "ebca11536d9f95e3c3fe46c5bbd4a9a481c2cb94351fe278ce3a0315f0f0450c",
-        "remotion-maps/agents/openai.yaml": "9c6c75daec6eabd78cf6fbc7169be3f7dde934df1316e41df6658052056b29ee",
-        "remotion-maps/assets/remotion-icon.svg": "5007669bd0555b0f4565b4e7176fa191310ab0039b2ed09d867a9270f5b0ce58",
-        "remotion-maps/techniques/cesium/TECHNIQUE.md": "1490675317f23fa00175a4afefec50182852973921715e2b3ea1a8e68603f5c0",
-        "remotion-maps/techniques/cesium/assets/CesiumFlythrough.tsx": "b4945c2c632cc9052d95af0629b0fedff2277ae1dce9dbff3246b0cf72d92899",
-        "remotion-maps/techniques/cesium/assets/cesium-path.json": "329621928df19d115f93c472a0b7ddbd2463cad502a10722d3c23579a7441d44",
-        "remotion-maps/techniques/cesium/assets/city-path.json": "3bb420736d196f726b856420b319e21a8d7fc24bca7e626d67e8b00b0544e630",
-        "remotion-maps/techniques/cesium/assets/example-Root.tsx": "51c2df109015adc992b66b62f1ffc9801ad13f3dc47e4290de40cbe1b8e7809e",
-        "remotion-maps/techniques/cesium/assets/flight-path.ts": "140f7cb81f42045616e75f9074922de4a16ee543cabd82d67577bc78950d4f25",
-        "remotion-maps/techniques/cesium/assets/sample-river.geojson": "2c9f6dd35ac4aed56580078046941235ed7e1a5d432a6549dbf7fea4e8d1e9be",
-        "remotion-maps/techniques/cesium/references/3d-data-sources.md": "597ce9ed4fd8c446071dfd61091ea31188b395ae9315f5841b1c1fbdac16ca38",
-        "remotion-maps/techniques/cesium/references/3d-flyover-architecture.md": "ef5e639352effffb6ae80764c5bfd885ef8e1697a6d5bc932c622df12fa03459",
-        "remotion-maps/techniques/cesium/references/3d-troubleshooting.md": "c803fe443f5bab1a50408f1f6aa6aded7913577eaefcb586b320c5a96c391bf2",
-        "remotion-maps/techniques/cesium/scripts/prep-cesium-path.mjs": "6dbb4d1ae3f5fef9f3f6eb23e2a6d58622750714bb847b088ff58a3533839463",
-        "remotion-maps/techniques/mapbox/TECHNIQUE.md": "5fa90cc6c61bfe649eaa5fb48558d688afbf17bb26043f766651b93b77f652da",
-        "remotion-maps/techniques/maplibre/TECHNIQUE.md": "671d666481e73209fc6dac09fff75cecaecc967c57900c57613dad6034b8e6aa",
-        "remotion-maps/techniques/maptiler/TECHNIQUE.md": "adb461c94c0102c9490316f144559071c43bcbad3fcf427aba3015c76d252634",
-        "remotion-maps/techniques/maptiler/assets/MapTilerVectorElement.ts": "25bb02194ef5f9e565f086814fe5c5f9123f5751b18e5171c7acd7f8e818c8d9",
-        "remotion-maps/techniques/maptiler/references/map-data-sources.md": "6e7c7e7666087287ce40398fb4d319816bf928a05fea6a4ed939347be04e32ca",
-        "remotion-maps/techniques/maptiler/references/render-stability.md": "96650329df3a870743b6255123e93dba866a37eb1ab1d07c8275efff0d4dead9",
-        "remotion-maps/techniques/static-map/TECHNIQUE.md": "1d2b15f2e09cbb2b2ba0d5a6ec54ecf619b6696acced0b7bec7e010fbe1f1f03",
-        "remotion-markup/3d.md": "42cef6d68fb4a266ab495d35df0c60e03672b0d85c043f9b567f6aa7ff00dd0d",
-        "remotion-markup/REFERENCE.md": "5d772162c61dd59256d183d1cbd277a6303bd3be7b029fe9987eafa29d3ead31",
-        "remotion-markup/agents/openai.yaml": "dcb15144676a992e50a48c37b31b0bd0248597524471dcc3324477c73ae7a1a8",
-        "remotion-markup/arabic-text.md": "e062dc1e589275d98dd21d32ab08211cd85c2111b36a6fb522203a2ad1347922",
-        "remotion-markup/assets/remotion-icon.svg": "5007669bd0555b0f4565b4e7176fa191310ab0039b2ed09d867a9270f5b0ce58",
-        "remotion-markup/audio-visualization.md": "0f4043de86639b6390e5ab888eaa66a24a10a8bd540f1443327cb88107eae1e9",
-        "remotion-markup/audio.md": "6c9db1c8714ed79ce8e4300138151072f8c134485566ee6ba1ac4ab5f328f795",
-        "remotion-markup/calculate-metadata.md": "711743642a475970dcadddb71805939dd6ee8f348825818cc8897b6a01e1eef0",
-        "remotion-markup/color-correction.md": "00b41ad10a624626cd42ddda2b12b004ef00d88840e73beaa225b93f0732a764",
-        "remotion-markup/compositions.md": "2b09427165c8708510153c83add50c0f03992bf968962bfd5e3c373860d3853c",
-        "remotion-markup/connected-compositions.md": "b3319698a63a9ecadb266d29820cdca51a35c090214bd9c25c72e9ce4d6d3a8e",
-        "remotion-markup/cropping.md": "e775c020c44261ceb11e8aec83233b8d0dcc00517e512d30eb88fe955d6b64cd",
-        "remotion-markup/effects.md": "b209d5c5403f920b766e2f22d2292a87e4a34d309b58678cfa2479dcc2db5322",
-        "remotion-markup/embedding-videos.md": "0dd62faa05d29a81fbbcd3f9afbb005850404d48a68d6dbf6e28d30ed2612294",
-        "remotion-markup/ffmpeg.md": "1d83085dfb63724f374acc5f01967f6c18f3aa7df62146438262a4061a839770",
-        "remotion-markup/gifs.md": "158daeb9eee86d90c87084b71255fcdfb2fb7e78b2ca8dc3703be58a21c9f2b2",
-        "remotion-markup/google-fonts.md": "fff29cf692ccab0cda263cd85255cf634dbb4d1d2d99e8372b01d9fedbd6cbfd",
-        "remotion-markup/html-in-canvas.md": "fb390db5dfd82457e0ff3db30a8282ada2e86ca1ee134989cc3c8fcbc2128e11",
-        "remotion-markup/images.md": "0e6c2af8ad73483ebbc761237f230c8c0db1bd9db6b60d01d48a24b8a4059284",
-        "remotion-markup/light-leaks.md": "35e4fb56ef84e83899bb11b6788818e9336c91e5613bc45a9f92671918eda4a1",
-        "remotion-markup/local-fonts.md": "d6725b548cc81c2d977a9ef27defa0992670ae533fe45baa6cbea7ef64efb7f9",
-        "remotion-markup/lottie.md": "666268c8151d91042162f9efe3f02fe8c62b4c45053614eb1a9325c169428826",
-        "remotion-markup/measuring-dom-nodes.md": "a677b976eaf1cbc3cdd29cf29a3fd546c557b9a31e6b1fd70e473fde7e828733",
-        "remotion-markup/measuring-text.md": "4bed81d1ea818db3975f878152dc24ecbc17e163117dcab10761dc8690c33f0c",
-        "remotion-markup/motion-blur.md": "40791d4e59e6bb2f4f46da1e8fd7b29def211333688f852351f9a881ac7d20c9",
-        "remotion-markup/multi-scene-video.md": "9d4abe6b0c22e86f378871b34539ed15f4f16d3d8814fafefbc672bd8d3ce3cf",
-        "remotion-markup/parameters.md": "efe6f4565519d2d33112d500c69a1794794c3eba981d8b559a700a4fe3f9f7ec",
-        "remotion-markup/remotion-maps/REFERENCE.md": "ebca11536d9f95e3c3fe46c5bbd4a9a481c2cb94351fe278ce3a0315f0f0450c",
-        "remotion-markup/remotion-maps/agents/openai.yaml": "9c6c75daec6eabd78cf6fbc7169be3f7dde934df1316e41df6658052056b29ee",
-        "remotion-markup/remotion-maps/assets/remotion-icon.svg": "5007669bd0555b0f4565b4e7176fa191310ab0039b2ed09d867a9270f5b0ce58",
-        "remotion-markup/remotion-maps/techniques/cesium/TECHNIQUE.md": "1490675317f23fa00175a4afefec50182852973921715e2b3ea1a8e68603f5c0",
-        "remotion-markup/remotion-maps/techniques/cesium/assets/CesiumFlythrough.tsx": "b4945c2c632cc9052d95af0629b0fedff2277ae1dce9dbff3246b0cf72d92899",
-        "remotion-markup/remotion-maps/techniques/cesium/assets/cesium-path.json": "329621928df19d115f93c472a0b7ddbd2463cad502a10722d3c23579a7441d44",
-        "remotion-markup/remotion-maps/techniques/cesium/assets/city-path.json": "3bb420736d196f726b856420b319e21a8d7fc24bca7e626d67e8b00b0544e630",
-        "remotion-markup/remotion-maps/techniques/cesium/assets/example-Root.tsx": "51c2df109015adc992b66b62f1ffc9801ad13f3dc47e4290de40cbe1b8e7809e",
-        "remotion-markup/remotion-maps/techniques/cesium/assets/flight-path.ts": "140f7cb81f42045616e75f9074922de4a16ee543cabd82d67577bc78950d4f25",
-        "remotion-markup/remotion-maps/techniques/cesium/assets/sample-river.geojson": "2c9f6dd35ac4aed56580078046941235ed7e1a5d432a6549dbf7fea4e8d1e9be",
-        "remotion-markup/remotion-maps/techniques/cesium/references/3d-data-sources.md": "597ce9ed4fd8c446071dfd61091ea31188b395ae9315f5841b1c1fbdac16ca38",
-        "remotion-markup/remotion-maps/techniques/cesium/references/3d-flyover-architecture.md": "ef5e639352effffb6ae80764c5bfd885ef8e1697a6d5bc932c622df12fa03459",
-        "remotion-markup/remotion-maps/techniques/cesium/references/3d-troubleshooting.md": "c803fe443f5bab1a50408f1f6aa6aded7913577eaefcb586b320c5a96c391bf2",
-        "remotion-markup/remotion-maps/techniques/cesium/scripts/prep-cesium-path.mjs": "6dbb4d1ae3f5fef9f3f6eb23e2a6d58622750714bb847b088ff58a3533839463",
-        "remotion-markup/remotion-maps/techniques/mapbox/TECHNIQUE.md": "5fa90cc6c61bfe649eaa5fb48558d688afbf17bb26043f766651b93b77f652da",
-        "remotion-markup/remotion-maps/techniques/maplibre/TECHNIQUE.md": "671d666481e73209fc6dac09fff75cecaecc967c57900c57613dad6034b8e6aa",
-        "remotion-markup/remotion-maps/techniques/maptiler/TECHNIQUE.md": "adb461c94c0102c9490316f144559071c43bcbad3fcf427aba3015c76d252634",
-        "remotion-markup/remotion-maps/techniques/maptiler/assets/MapTilerVectorElement.ts": "25bb02194ef5f9e565f086814fe5c5f9123f5751b18e5171c7acd7f8e818c8d9",
-        "remotion-markup/remotion-maps/techniques/maptiler/references/map-data-sources.md": "6e7c7e7666087287ce40398fb4d319816bf928a05fea6a4ed939347be04e32ca",
-        "remotion-markup/remotion-maps/techniques/maptiler/references/render-stability.md": "96650329df3a870743b6255123e93dba866a37eb1ab1d07c8275efff0d4dead9",
-        "remotion-markup/remotion-maps/techniques/static-map/TECHNIQUE.md": "6fcb61a66084f4037a2fa0deb988500dd18e4ae7fa3c6923fb1142c1e521e9be",
-        "remotion-markup/sequencing.md": "59f2349b125314188506cca8ea8d1386db0fa5031594569577bf1b4a555696c8",
-        "remotion-markup/sfx.md": "1f72e2d8858505ae2d31fa89231432714f8bc34c36164d3c0cc43a290b3f826a",
-        "remotion-markup/silence-detection.md": "7e777b141e339ade03bbdc1d002390e849781ebd3059183f60e1b24a91210f14",
-        "remotion-markup/text-highlights.md": "70773952286e1aec2ba02f2f54d2d776dad7799d87744df03b0c75637ebfb21f",
-        "remotion-markup/timing-props.md": "a42c568b3759bde55d263dd21b9abc303480117ba954b6be84240c4436103bb4",
-        "remotion-markup/timing.md": "48047e758b96aea519916479ede62b832bf51f982924978e091c37f569ab4bac",
-        "remotion-markup/transitions.md": "2234c4f2f38288f0232b852527820c0484e586509cfb7857e86735456e482c2b",
-        "remotion-markup/video-editing.md": "527fe9398283713bf0897d32368d92f6033227e4e13a355f439870b14d707210",
-        "remotion-markup/video-matting.md": "b90d95debe27ab99b1d678d0236c2cabf5a4e19865cdab2dd0b6f27349e00415",
-        "remotion-multimedia/REFERENCE.md": "8223882fc5fdc7df784e5189c1f2e9844c9cce8265563d22391fb058a7081700",
-        "remotion-multimedia/agents/openai.yaml": "74e07a383bbf02808320ede199873d00a5fc976cb99d407056456b9abdfb0cb7",
-        "remotion-multimedia/assets/remotion-icon.svg": "5007669bd0555b0f4565b4e7176fa191310ab0039b2ed09d867a9270f5b0ce58",
-        "remotion-multimedia/get-audio-duration.md": "53b2e2ff232cae14ff9c0f7bb3ddf95c6137f7f1804cdaf50f7fe742befe0fd0",
-        "remotion-multimedia/get-video-dimensions.md": "9d4cd07f11ce8fabda258b4d826e7c9b3d6827e87ee036a2c4c8a7a5aca7db76",
-        "remotion-multimedia/get-video-duration.md": "6df955602cf7fb591ecb3f529fa9740d26ec1a4893a816aa08ea9b780379a8a0",
-        "remotion-render/REFERENCE.md": "62a2446d102acf7644b31696a31617279c6f50f895ed1f8bf02a04a4a97e678c",
-        "remotion-render/agents/openai.yaml": "386699c32fdc63840ce7ff7412953831095dc4cdf60368648378c32895281290",
-        "remotion-render/assets/remotion-icon.svg": "5007669bd0555b0f4565b4e7176fa191310ab0039b2ed09d867a9270f5b0ce58",
-        "remotion-render/opentimeline.md": "c9020a24ff3e42d2deb01adfd00dbacc00c837d3e595fe91e9524b8529c78e64",
-        "remotion-render/transparent-videos.md": "394ccda476e084522d544471fee92d7c65672e2cbaf2201a785c3dd5c74f31a4",
-        "remotion-saas/REFERENCE.md": "5da8c0082016b8390a13b057e526e4d899470f6a0ed3068c1cc4c2c09d39197d",
-        "remotion-saas/agents/openai.yaml": "56ef4d5eb1faec79479fd3ec93d45dcf520e0d674674d517cef2704a7ebe7d33",
-        "remotion-saas/assets/remotion-icon.svg": "5007669bd0555b0f4565b4e7176fa191310ab0039b2ed09d867a9270f5b0ce58",
-        "remotion-saas/framework.md": "5e35ca3306ac15ad1df189789642cefbc62c59f4929372ffc10a67165d7b04b5",
-        "remotion-saas/player.md": "cc2f2944f1158d6ff1ddfc421a6a790f99ae86f54bbe0f0b18ef8bc7485e1b05",
-        "remotion-saas/rendering.md": "9d1349a7f92f5f11a7684b903f8c3cb7009bd3b3881e50ac505debf84f78ccfd",
-        "remotion-studio/REFERENCE.md": "c74eddd5e1952d564bcb17a189b63acf2bc818f0f538139fa65287c960d18b11",
-        "remotion-studio/agents/openai.yaml": "a2660ebfbbe1a35cc1ee74fc970f924c24b9b93ca672e9a23e5d62c5e3a987d5",
-        "remotion-studio/assets/remotion-icon.svg": "5007669bd0555b0f4565b4e7176fa191310ab0039b2ed09d867a9270f5b0ce58",
-        "remotion-studio/markers.md": "1093e60fc5350322fb4c73b6ec373820697466dee798aac6623cd04ccc2f34e3",
-        "remotion-upgrade/REFERENCE.md": "241a3cf8dbfd82d7217eb2cdb568c826e76f6fee377b63194509653c81401e21",
-        "remotion-upgrade/agents/openai.yaml": "556eb88ff6f27accf026bdfb83c575f3d227193d15cfcd429442f14059d242f6",
-        "remotion-upgrade/assets/remotion-icon.svg": "5007669bd0555b0f4565b4e7176fa191310ab0039b2ed09d867a9270f5b0ce58"
-      }
+      "status": "skipped-existing",
+      "files": 130
     },
     {
       "repository": "remotion-dev/skills",
       "ref": "f5a5c35113cc558a1cadb5c2c1201adbdba368e3",
       "skill": "remotion-captions",
-      "source_path": "skills/remotion-captions",
-      "status": "imported",
-      "description": "Add and style captions",
-      "files": 6,
-      "sha256": {
-        "SKILL.md": "06e120df853f55aa43c487982ead8f212cf53937d6662b67070f3d5ba933beac",
-        "agents/openai.yaml": "7798dc8a5f55cbee223ffb28602019f5a2454aa8986e3d6bd40510cfbb659a0c",
-        "assets/remotion-icon.svg": "5007669bd0555b0f4565b4e7176fa191310ab0039b2ed09d867a9270f5b0ce58",
-        "display-captions.md": "e640170b3de8947b1c83553ae8bc5d21caaaa862acdf43e7735f08e1f01c32e6",
-        "import-srt-captions.md": "e328b6845babd08ed2a747f82c59796fd1d7b85140c8eb4d36e41639779473ad",
-        "transcribe-captions.md": "1556f582a9447e8d80eeadea1f42d44159e70cd5a73486f1b2c3e280de0490d3"
-      }
+      "status": "skipped-existing",
+      "files": 6
     },
     {
       "repository": "remotion-dev/skills",
       "ref": "f5a5c35113cc558a1cadb5c2c1201adbdba368e3",
       "skill": "remotion-create",
-      "source_path": "skills/remotion-create",
-      "status": "imported",
-      "description": "Create a new Remotion video",
-      "files": 5,
-      "sha256": {
-        "SKILL.md": "b0f887e21f8b54a0902ae8adc2acda69b5bd59957117fd3fb1be6fd146df12f0",
-        "agents/openai.yaml": "ff3b357b492da1791c672e18ae401a23c31bd1e6f1fa6f98c5efabbb3124bd9c",
-        "assets/remotion-icon.svg": "5007669bd0555b0f4565b4e7176fa191310ab0039b2ed09d867a9270f5b0ce58",
-        "tailwind.md": "3ef07d3225d212af6a5076e62797a04d22d394434dcdbe2c050dab0d92806f36",
-        "video-layout.md": "7ad94c22e3ad87671292ebb9b22f234c544d6c7fed13f8cb112b84b0f7077d4c"
-      }
+      "status": "skipped-existing",
+      "files": 5
     },
     {
       "repository": "remotion-dev/skills",
       "ref": "f5a5c35113cc558a1cadb5c2c1201adbdba368e3",
       "skill": "remotion-docs",
-      "source_path": "skills/remotion-docs",
-      "status": "imported",
-      "description": "Search Remotion documentation",
-      "files": 3,
-      "sha256": {
-        "SKILL.md": "de55ecd5d3f2447eb8a4bbe5dfc3765ee9dd118da96adaee78398db6fb974a06",
-        "agents/openai.yaml": "b2de93151723198eeb49969d8f3b4c97e6efcdcebece0842d3e0c44b3b168eb1",
-        "assets/remotion-icon.svg": "5007669bd0555b0f4565b4e7176fa191310ab0039b2ed09d867a9270f5b0ce58"
-      }
+      "status": "skipped-existing",
+      "files": 3
     },
     {
       "repository": "remotion-dev/skills",
       "ref": "f5a5c35113cc558a1cadb5c2c1201adbdba368e3",
       "skill": "remotion-elements",
-      "source_path": "skills/remotion-elements",
-      "status": "imported",
-      "description": "Find and import elements other people have shared",
-      "files": 3,
-      "sha256": {
-        "SKILL.md": "d730c15595278fd40c2f6d4e161fc0f80bfc9312e8cbc1924393ea299e193cf4",
-        "agents/openai.yaml": "22d7259a0b0fcaf701b533202fd096185e0d901f4325b97c7f87a19056a723ca",
-        "assets/remotion-icon.svg": "5007669bd0555b0f4565b4e7176fa191310ab0039b2ed09d867a9270f5b0ce58"
-      }
+      "status": "skipped-existing",
+      "files": 3
     },
     {
       "repository": "remotion-dev/skills",
       "ref": "f5a5c35113cc558a1cadb5c2c1201adbdba368e3",
       "skill": "remotion-interactivity",
-      "source_path": "skills/remotion-interactivity",
-      "status": "imported",
-      "description": "Structure markup so it becomes editable in Remotion Studio",
-      "files": 5,
-      "sha256": {
-        "SKILL.md": "33a3789562095f66e1dc3d4ff8eee4f6480beb983fcdc84344e677d6aa4dc656",
-        "agents/openai.yaml": "84cd86b0b10e1f8b5be97bbd46677d5f618304303d922f1016ce0ea6a015d4b9",
-        "assets/remotion-icon.svg": "5007669bd0555b0f4565b4e7176fa191310ab0039b2ed09d867a9270f5b0ce58",
-        "inline-effects.md": "e2204691164855f195ffefc88706785089153a1e97dae06781841575892a30a6",
-        "timeline-structure.md": "fbf839f9f4c4d6b3713a1b87ea8ca9b85294512e7210d667fb952bc4a39a2f59"
-      }
+      "status": "skipped-existing",
+      "files": 5
     },
     {
       "repository": "remotion-dev/skills",
       "ref": "f5a5c35113cc558a1cadb5c2c1201adbdba368e3",
       "skill": "remotion-license",
-      "source_path": "skills/remotion-license",
-      "status": "imported",
-      "description": "Learn about Remotion's License and buy a Company License",
-      "files": 3,
-      "sha256": {
-        "SKILL.md": "fb22bcf57162106c259fd0311e5746719c2eb93326cb6a7a5c8aad1e488aaf01",
-        "agents/openai.yaml": "2bd5672745f9bf64ed8c79b92dbcb7b5be6527f987cbae96fd8462f901147a02",
-        "assets/remotion-icon.svg": "5007669bd0555b0f4565b4e7176fa191310ab0039b2ed09d867a9270f5b0ce58"
-      }
+      "status": "skipped-existing",
+      "files": 3
     },
     {
       "repository": "remotion-dev/skills",
       "ref": "f5a5c35113cc558a1cadb5c2c1201adbdba368e3",
       "skill": "remotion-maps",
-      "source_path": "skills/remotion-maps",
-      "status": "imported",
-      "description": "Create map videos",
-      "files": 21,
-      "sha256": {
-        "SKILL.md": "ebca11536d9f95e3c3fe46c5bbd4a9a481c2cb94351fe278ce3a0315f0f0450c",
-        "agents/openai.yaml": "9c6c75daec6eabd78cf6fbc7169be3f7dde934df1316e41df6658052056b29ee",
-        "assets/remotion-icon.svg": "5007669bd0555b0f4565b4e7176fa191310ab0039b2ed09d867a9270f5b0ce58",
-        "techniques/cesium/TECHNIQUE.md": "1490675317f23fa00175a4afefec50182852973921715e2b3ea1a8e68603f5c0",
-        "techniques/cesium/assets/CesiumFlythrough.tsx": "b4945c2c632cc9052d95af0629b0fedff2277ae1dce9dbff3246b0cf72d92899",
-        "techniques/cesium/assets/cesium-path.json": "329621928df19d115f93c472a0b7ddbd2463cad502a10722d3c23579a7441d44",
-        "techniques/cesium/assets/city-path.json": "3bb420736d196f726b856420b319e21a8d7fc24bca7e626d67e8b00b0544e630",
-        "techniques/cesium/assets/example-Root.tsx": "51c2df109015adc992b66b62f1ffc9801ad13f3dc47e4290de40cbe1b8e7809e",
-        "techniques/cesium/assets/flight-path.ts": "140f7cb81f42045616e75f9074922de4a16ee543cabd82d67577bc78950d4f25",
-        "techniques/cesium/assets/sample-river.geojson": "2c9f6dd35ac4aed56580078046941235ed7e1a5d432a6549dbf7fea4e8d1e9be",
-        "techniques/cesium/references/3d-data-sources.md": "597ce9ed4fd8c446071dfd61091ea31188b395ae9315f5841b1c1fbdac16ca38",
-        "techniques/cesium/references/3d-flyover-architecture.md": "ef5e639352effffb6ae80764c5bfd885ef8e1697a6d5bc932c622df12fa03459",
-        "techniques/cesium/references/3d-troubleshooting.md": "c803fe443f5bab1a50408f1f6aa6aded7913577eaefcb586b320c5a96c391bf2",
-        "techniques/cesium/scripts/prep-cesium-path.mjs": "6dbb4d1ae3f5fef9f3f6eb23e2a6d58622750714bb847b088ff58a3533839463",
-        "techniques/mapbox/TECHNIQUE.md": "5fa90cc6c61bfe649eaa5fb48558d688afbf17bb26043f766651b93b77f652da",
-        "techniques/maplibre/TECHNIQUE.md": "671d666481e73209fc6dac09fff75cecaecc967c57900c57613dad6034b8e6aa",
-        "techniques/maptiler/TECHNIQUE.md": "adb461c94c0102c9490316f144559071c43bcbad3fcf427aba3015c76d252634",
-        "techniques/maptiler/assets/MapTilerVectorElement.ts": "25bb02194ef5f9e565f086814fe5c5f9123f5751b18e5171c7acd7f8e818c8d9",
-        "techniques/maptiler/references/map-data-sources.md": "6e7c7e7666087287ce40398fb4d319816bf928a05fea6a4ed939347be04e32ca",
-        "techniques/maptiler/references/render-stability.md": "96650329df3a870743b6255123e93dba866a37eb1ab1d07c8275efff0d4dead9",
-        "techniques/static-map/TECHNIQUE.md": "a5a1359b696dfd71acd800787eff58f1f359c8a31da14181e2c6c3430905a0c7"
-      }
+      "status": "skipped-existing",
+      "files": 21
     },
     {
       "repository": "remotion-dev/skills",
       "ref": "f5a5c35113cc558a1cadb5c2c1201adbdba368e3",
       "skill": "remotion-markup",
-      "source_path": "skills/remotion-markup",
-      "status": "imported",
-      "description": "Best practices for writing Remotion markup",
-      "files": 57,
-      "sha256": {
-        "3d.md": "42cef6d68fb4a266ab495d35df0c60e03672b0d85c043f9b567f6aa7ff00dd0d",
-        "SKILL.md": "d13218db502e187a51bc2195a696db8f68e3373c2e348776836667fc5f012a03",
-        "agents/openai.yaml": "dcb15144676a992e50a48c37b31b0bd0248597524471dcc3324477c73ae7a1a8",
-        "arabic-text.md": "e062dc1e589275d98dd21d32ab08211cd85c2111b36a6fb522203a2ad1347922",
-        "assets/remotion-icon.svg": "5007669bd0555b0f4565b4e7176fa191310ab0039b2ed09d867a9270f5b0ce58",
-        "audio-visualization.md": "0f4043de86639b6390e5ab888eaa66a24a10a8bd540f1443327cb88107eae1e9",
-        "audio.md": "23221d37f71e307a9630a6c0ceb7b31e440f5af048eb743a5b3f6ce876c27d15",
-        "calculate-metadata.md": "17bae84913ade56d44feb0f591676818df97c9e2c6fddd506640cf8b2a23699c",
-        "color-correction.md": "00b41ad10a624626cd42ddda2b12b004ef00d88840e73beaa225b93f0732a764",
-        "compositions.md": "e6d310773b12ea424ba79bfc35fa0db8a26d981aae9fa3a227a18e9d111620f7",
-        "connected-compositions.md": "437404e8081255252712a613020238c3159f3534b85232784159bae85e45fe34",
-        "cropping.md": "6be2030e3c441876a80f6ea7b5d0c4623accc7a587f04ae43d39834909e87bf7",
-        "effects.md": "b209d5c5403f920b766e2f22d2292a87e4a34d309b58678cfa2479dcc2db5322",
-        "embedding-videos.md": "0dd62faa05d29a81fbbcd3f9afbb005850404d48a68d6dbf6e28d30ed2612294",
-        "ffmpeg.md": "1d83085dfb63724f374acc5f01967f6c18f3aa7df62146438262a4061a839770",
-        "gifs.md": "158daeb9eee86d90c87084b71255fcdfb2fb7e78b2ca8dc3703be58a21c9f2b2",
-        "google-fonts.md": "fff29cf692ccab0cda263cd85255cf634dbb4d1d2d99e8372b01d9fedbd6cbfd",
-        "html-in-canvas.md": "fb390db5dfd82457e0ff3db30a8282ada2e86ca1ee134989cc3c8fcbc2128e11",
-        "images.md": "0e6c2af8ad73483ebbc761237f230c8c0db1bd9db6b60d01d48a24b8a4059284",
-        "light-leaks.md": "573d1efa89fb71fd0b000adae29ba318dfdbcc707eb3dce24e3cd30a2555cd77",
-        "local-fonts.md": "d6725b548cc81c2d977a9ef27defa0992670ae533fe45baa6cbea7ef64efb7f9",
-        "lottie.md": "666268c8151d91042162f9efe3f02fe8c62b4c45053614eb1a9325c169428826",
-        "measuring-dom-nodes.md": "a677b976eaf1cbc3cdd29cf29a3fd546c557b9a31e6b1fd70e473fde7e828733",
-        "measuring-text.md": "4bed81d1ea818db3975f878152dc24ecbc17e163117dcab10761dc8690c33f0c",
-        "motion-blur.md": "40791d4e59e6bb2f4f46da1e8fd7b29def211333688f852351f9a881ac7d20c9",
-        "multi-scene-video.md": "d541157e26dc0a1a7b81a4f3b3a90d15aa82a6eb6b9f30d515e8d7c2fa72566e",
-        "parameters.md": "efe6f4565519d2d33112d500c69a1794794c3eba981d8b559a700a4fe3f9f7ec",
-        "remotion-maps/REFERENCE.md": "ebca11536d9f95e3c3fe46c5bbd4a9a481c2cb94351fe278ce3a0315f0f0450c",
-        "remotion-maps/agents/openai.yaml": "9c6c75daec6eabd78cf6fbc7169be3f7dde934df1316e41df6658052056b29ee",
-        "remotion-maps/assets/remotion-icon.svg": "5007669bd0555b0f4565b4e7176fa191310ab0039b2ed09d867a9270f5b0ce58",
-        "remotion-maps/techniques/cesium/TECHNIQUE.md": "1490675317f23fa00175a4afefec50182852973921715e2b3ea1a8e68603f5c0",
-        "remotion-maps/techniques/cesium/assets/CesiumFlythrough.tsx": "b4945c2c632cc9052d95af0629b0fedff2277ae1dce9dbff3246b0cf72d92899",
-        "remotion-maps/techniques/cesium/assets/cesium-path.json": "329621928df19d115f93c472a0b7ddbd2463cad502a10722d3c23579a7441d44",
-        "remotion-maps/techniques/cesium/assets/city-path.json": "3bb420736d196f726b856420b319e21a8d7fc24bca7e626d67e8b00b0544e630",
-        "remotion-maps/techniques/cesium/assets/example-Root.tsx": "51c2df109015adc992b66b62f1ffc9801ad13f3dc47e4290de40cbe1b8e7809e",
-        "remotion-maps/techniques/cesium/assets/flight-path.ts": "140f7cb81f42045616e75f9074922de4a16ee543cabd82d67577bc78950d4f25",
-        "remotion-maps/techniques/cesium/assets/sample-river.geojson": "2c9f6dd35ac4aed56580078046941235ed7e1a5d432a6549dbf7fea4e8d1e9be",
-        "remotion-maps/techniques/cesium/references/3d-data-sources.md": "597ce9ed4fd8c446071dfd61091ea31188b395ae9315f5841b1c1fbdac16ca38",
-        "remotion-maps/techniques/cesium/references/3d-flyover-architecture.md": "ef5e639352effffb6ae80764c5bfd885ef8e1697a6d5bc932c622df12fa03459",
-        "remotion-maps/techniques/cesium/references/3d-troubleshooting.md": "c803fe443f5bab1a50408f1f6aa6aded7913577eaefcb586b320c5a96c391bf2",
-        "remotion-maps/techniques/cesium/scripts/prep-cesium-path.mjs": "6dbb4d1ae3f5fef9f3f6eb23e2a6d58622750714bb847b088ff58a3533839463",
-        "remotion-maps/techniques/mapbox/TECHNIQUE.md": "5fa90cc6c61bfe649eaa5fb48558d688afbf17bb26043f766651b93b77f652da",
-        "remotion-maps/techniques/maplibre/TECHNIQUE.md": "671d666481e73209fc6dac09fff75cecaecc967c57900c57613dad6034b8e6aa",
-        "remotion-maps/techniques/maptiler/TECHNIQUE.md": "adb461c94c0102c9490316f144559071c43bcbad3fcf427aba3015c76d252634",
-        "remotion-maps/techniques/maptiler/assets/MapTilerVectorElement.ts": "25bb02194ef5f9e565f086814fe5c5f9123f5751b18e5171c7acd7f8e818c8d9",
-        "remotion-maps/techniques/maptiler/references/map-data-sources.md": "6e7c7e7666087287ce40398fb4d319816bf928a05fea6a4ed939347be04e32ca",
-        "remotion-maps/techniques/maptiler/references/render-stability.md": "96650329df3a870743b6255123e93dba866a37eb1ab1d07c8275efff0d4dead9",
-        "remotion-maps/techniques/static-map/TECHNIQUE.md": "b6b289bd0ffad643a048f618efd43695f696f14a1e9a392b815a9cd42ea53947",
-        "sequencing.md": "c788808b48a8cd753f2e8f5d3d7bb9539f259a923d3d0e7bbc4426d119532204",
-        "sfx.md": "1f72e2d8858505ae2d31fa89231432714f8bc34c36164d3c0cc43a290b3f826a",
-        "silence-detection.md": "7e777b141e339ade03bbdc1d002390e849781ebd3059183f60e1b24a91210f14",
-        "text-highlights.md": "01a4e2b82be0ae2fc584d7c38504124cee666abc20fdb27d32bf67a67ab6517f",
-        "timing-props.md": "ed1baeced7bf84caa5961109050fe7eb9ad6cf110f146a99c020cc6af4d39b4d",
-        "timing.md": "48047e758b96aea519916479ede62b832bf51f982924978e091c37f569ab4bac",
-        "transitions.md": "06f8dbc2d5d0d040ee44c1a789d8722be0f66589789bf8fbb996806eee351181",
-        "video-editing.md": "40f760a251b771be3096ce6d19bcde00c1459d96199bc97dac9cb17cf1f51171",
-        "video-matting.md": "b90d95debe27ab99b1d678d0236c2cabf5a4e19865cdab2dd0b6f27349e00415"
-      }
+      "status": "skipped-existing",
+      "files": 57
     },
     {
       "repository": "remotion-dev/skills",
       "ref": "f5a5c35113cc558a1cadb5c2c1201adbdba368e3",
       "skill": "remotion-multimedia",
-      "source_path": "skills/remotion-multimedia",
-      "status": "imported",
-      "description": "Interacting with Mediabunny",
-      "files": 6,
-      "sha256": {
-        "SKILL.md": "8223882fc5fdc7df784e5189c1f2e9844c9cce8265563d22391fb058a7081700",
-        "agents/openai.yaml": "74e07a383bbf02808320ede199873d00a5fc976cb99d407056456b9abdfb0cb7",
-        "assets/remotion-icon.svg": "5007669bd0555b0f4565b4e7176fa191310ab0039b2ed09d867a9270f5b0ce58",
-        "get-audio-duration.md": "53b2e2ff232cae14ff9c0f7bb3ddf95c6137f7f1804cdaf50f7fe742befe0fd0",
-        "get-video-dimensions.md": "9d4cd07f11ce8fabda258b4d826e7c9b3d6827e87ee036a2c4c8a7a5aca7db76",
-        "get-video-duration.md": "6df955602cf7fb591ecb3f529fa9740d26ec1a4893a816aa08ea9b780379a8a0"
-      }
+      "status": "skipped-existing",
+      "files": 6
     },
     {
       "repository": "remotion-dev/skills",
       "ref": "f5a5c35113cc558a1cadb5c2c1201adbdba368e3",
       "skill": "remotion-render",
-      "source_path": "skills/remotion-render",
-      "status": "imported",
-      "description": "Export as video, audio or still",
-      "files": 5,
-      "sha256": {
-        "SKILL.md": "ad508b2a007a806e72080388bffd076e018ff67e947d78d8a155ec43dd292e4f",
-        "agents/openai.yaml": "386699c32fdc63840ce7ff7412953831095dc4cdf60368648378c32895281290",
-        "assets/remotion-icon.svg": "5007669bd0555b0f4565b4e7176fa191310ab0039b2ed09d867a9270f5b0ce58",
-        "opentimeline.md": "c9020a24ff3e42d2deb01adfd00dbacc00c837d3e595fe91e9524b8529c78e64",
-        "transparent-videos.md": "394ccda476e084522d544471fee92d7c65672e2cbaf2201a785c3dd5c74f31a4"
-      }
+      "status": "skipped-existing",
+      "files": 5
     },
     {
       "repository": "remotion-dev/skills",
       "ref": "f5a5c35113cc558a1cadb5c2c1201adbdba368e3",
       "skill": "remotion-saas",
-      "source_path": "skills/remotion-saas",
-      "status": "imported",
-      "description": "Build an app with Remotion",
-      "files": 6,
-      "sha256": {
-        "SKILL.md": "5da8c0082016b8390a13b057e526e4d899470f6a0ed3068c1cc4c2c09d39197d",
-        "agents/openai.yaml": "56ef4d5eb1faec79479fd3ec93d45dcf520e0d674674d517cef2704a7ebe7d33",
-        "assets/remotion-icon.svg": "5007669bd0555b0f4565b4e7176fa191310ab0039b2ed09d867a9270f5b0ce58",
-        "framework.md": "5e35ca3306ac15ad1df189789642cefbc62c59f4929372ffc10a67165d7b04b5",
-        "player.md": "cc2f2944f1158d6ff1ddfc421a6a790f99ae86f54bbe0f0b18ef8bc7485e1b05",
-        "rendering.md": "1dcc4aa58257d552daccd8e5f3bc0fae8aa5eb49c672d767fe28c69afd8f9094"
-      }
+      "status": "skipped-existing",
+      "files": 6
     },
     {
       "repository": "remotion-dev/skills",
       "ref": "f5a5c35113cc558a1cadb5c2c1201adbdba368e3",
       "skill": "remotion-studio",
-      "source_path": "skills/remotion-studio",
-      "status": "imported",
-      "description": "Preview and edit your video",
-      "files": 4,
-      "sha256": {
-        "SKILL.md": "c74eddd5e1952d564bcb17a189b63acf2bc818f0f538139fa65287c960d18b11",
-        "agents/openai.yaml": "a2660ebfbbe1a35cc1ee74fc970f924c24b9b93ca672e9a23e5d62c5e3a987d5",
-        "assets/remotion-icon.svg": "5007669bd0555b0f4565b4e7176fa191310ab0039b2ed09d867a9270f5b0ce58",
-        "markers.md": "1093e60fc5350322fb4c73b6ec373820697466dee798aac6623cd04ccc2f34e3"
-      }
+      "status": "skipped-existing",
+      "files": 4
     },
     {
       "repository": "remotion-dev/skills",
       "ref": "f5a5c35113cc558a1cadb5c2c1201adbdba368e3",
       "skill": "remotion-upgrade",
-      "source_path": "skills/remotion-upgrade",
+      "status": "skipped-existing",
+      "files": 3
+    },
+    {
+      "repository": "calesthio/generative-media-skills",
+      "ref": "8c85352d5d75d4dcbe58480bd138e37b9742bab1",
+      "skill": "cinematic-shot-direction",
+      "source_path": "skills/production/creative-direction/cinematic-shot-direction",
       "status": "imported",
-      "description": "Upgrade Remotion and skills",
+      "description": "Direct cinematic shots and coverage for AI-assisted content production. Use when an agent must translate story intent into framing, shot size, lens and perspective, camera position, movement, blocking, screen direction, lighting-aware cover",
+      "files": 1,
+      "sha256": {
+        "SKILL.md": "4f04d4a1c4a160be5b60082927b7a4d084edbc31105533d3794f66c136912dfd"
+      }
+    },
+    {
+      "repository": "calesthio/generative-media-skills",
+      "ref": "8c85352d5d75d4dcbe58480bd138e37b9742bab1",
+      "skill": "lighting-direction",
+      "source_path": "skills/production/creative-direction/lighting-direction",
+      "status": "imported",
+      "description": "Provider-independent lighting direction for AI-generated images, video clips, ads, film scenes, avatars, product shots, interviews, beauty work, and social content. Use when an agent must specify, translate, maintain, troubleshoot, or QA mo",
+      "files": 1,
+      "sha256": {
+        "SKILL.md": "22730df9e87e439601e126f0fe706b8766c53a280c6bdb34de8ae3c632105a8e"
+      }
+    },
+    {
+      "repository": "calesthio/generative-media-skills",
+      "ref": "8c85352d5d75d4dcbe58480bd138e37b9742bab1",
+      "skill": "performance-direction",
+      "source_path": "skills/production/creative-direction/performance-direction",
+      "status": "imported",
+      "description": "Provider-independent performance direction for generated video, avatar/spokesperson clips, animation, ads, film scenes, social content, and voice-led media. Use when an agent must cast or direct synthetic performers, avatars, animated chara",
+      "files": 1,
+      "sha256": {
+        "SKILL.md": "7a81000d406667c497ee377762e6a70a4556deecc1c049d23a9ed0979572ed18"
+      }
+    },
+    {
+      "repository": "calesthio/generative-media-skills",
+      "ref": "8c85352d5d75d4dcbe58480bd138e37b9742bab1",
+      "skill": "production-design-direction",
+      "source_path": "skills/production/creative-direction/production-design-direction",
+      "status": "imported",
+      "description": "Provider-independent production design direction for AI-generated media. Use when translating narrative, brand, advertising, product, social, film, or worldbuilding intent into sets, locations, props, color and material palettes, era resear",
+      "files": 1,
+      "sha256": {
+        "SKILL.md": "ad83cb147c59d4f1bbc345fe3d19ef089d322bcf7a4fdc1a4aa474c909615e3c"
+      }
+    },
+    {
+      "repository": "calesthio/generative-media-skills",
+      "ref": "8c85352d5d75d4dcbe58480bd138e37b9742bab1",
+      "skill": "storyboard-previsualization",
+      "source_path": "skills/production/creative-direction/storyboard-previsualization",
+      "status": "imported",
+      "description": "Provider-independent storyboard and previsualization direction for AI agents turning briefs, scripts, treatments, ads, films, social videos, and generated-media concepts into shot-by-shot boards, animatics, previs plans, camera/blocking/mov",
+      "files": 1,
+      "sha256": {
+        "SKILL.md": "9625d8f7e77ee68003a9496c7567eb53a397b0f705c47c251b2aeb72ecce5fd9"
+      }
+    },
+    {
+      "repository": "calesthio/generative-media-skills",
+      "ref": "8c85352d5d75d4dcbe58480bd138e37b9742bab1",
+      "skill": "visual-style-direction",
+      "source_path": "skills/production/creative-direction/visual-style-direction",
+      "status": "imported",
+      "description": "Translate a creative brief, brand system, or reference set into an original, portable visual-direction system for image and video production. Use for art direction, reference analysis without imitation, design tokens, palette and contrast, ",
+      "files": 1,
+      "sha256": {
+        "SKILL.md": "bbf6f9ec4577b62669b080b51dcb5feabfc06fde619f09fa1794e6c4038dca92"
+      }
+    },
+    {
+      "repository": "calesthio/generative-media-skills",
+      "ref": "8c85352d5d75d4dcbe58480bd138e37b9742bab1",
+      "skill": "music-supervision-scoring",
+      "source_path": "skills/production/audio-craft/music-supervision-scoring",
+      "status": "imported",
+      "description": "Provider-independent music supervision and scoring direction for AI agents producing generated videos, ads, trailers, explainers, product films, social clips, documentaries, game trailers, and branded content. Use when planning, prompting, ",
+      "files": 1,
+      "sha256": {
+        "SKILL.md": "b6c94b209dd9da72a2e8a5d8bffebfe72463654a3bf633ea7792037dd6c7a124"
+      }
+    },
+    {
+      "repository": "calesthio/generative-media-skills",
+      "ref": "8c85352d5d75d4dcbe58480bd138e37b9742bab1",
+      "skill": "sound-design-foley",
+      "source_path": "skills/production/audio-craft/sound-design-foley",
+      "status": "imported",
+      "description": "Provider-independent sound design and Foley direction for generated media. Use when an agent must plan, prompt, source, generate, edit, mix, hand off, repair, or QA sound effects, Foley, ambience, impacts, transitions, UI/product audio, emo",
+      "files": 1,
+      "sha256": {
+        "SKILL.md": "d7b11a82bfcf1ae9a36dbc89fa9ed760be95b27210077d19a9e4f340331a66bd"
+      }
+    },
+    {
+      "repository": "calesthio/generative-media-skills",
+      "ref": "8c85352d5d75d4dcbe58480bd138e37b9742bab1",
+      "skill": "editing-montage",
+      "source_path": "skills/production/post-production/editing-montage",
+      "status": "imported",
+      "description": "Provider-independent editing and montage direction for AI agents producing generated videos, ads, trailers, social clips, explainers, product videos, documentary-style pieces, and music- or beat-driven cuts. Use when planning, revising, QAi",
+      "files": 1,
+      "sha256": {
+        "SKILL.md": "c1cc77a249f5607d11ab4b562a3982dfc61583a5f79dfbcc3755550fcc5cfe1a"
+      }
+    },
+    {
+      "repository": "calesthio/generative-media-skills",
+      "ref": "8c85352d5d75d4dcbe58480bd138e37b9742bab1",
+      "skill": "generated-media-qa",
+      "source_path": "skills/production/governance-delivery/generated-media-qa",
+      "status": "imported",
+      "description": "Provider-independent quality assurance for AI-generated and AI-assisted media. Use when reviewing, accepting, revising, or reporting on images, video, audio, avatars, ads, product content, social clips, explainers, localization, mixed-sourc",
       "files": 3,
       "sha256": {
-        "SKILL.md": "241a3cf8dbfd82d7217eb2cdb568c826e76f6fee377b63194509653c81401e21",
-        "agents/openai.yaml": "556eb88ff6f27accf026bdfb83c575f3d227193d15cfcd429442f14059d242f6",
-        "assets/remotion-icon.svg": "5007669bd0555b0f4565b4e7176fa191310ab0039b2ed09d867a9270f5b0ce58"
+        "SKILL.md": "cd4d3437122320e93f65a9a5ab84f94e0680c35898b66c8029233e42d1febf0e",
+        "scripts/normalize_qa_report.py": "bcfb0efcf44c09630e08e171ad1ade60ab9a4ece550890df62c5902ffd78cbe6",
+        "tests/test_normalize_qa_report.py": "cd46d4f6deb18eafd4b2d4fbdeebdc7684ee7865a0cb638523853deda602ebb1"
+      }
+    },
+    {
+      "repository": "calesthio/generative-media-skills",
+      "ref": "8c85352d5d75d4dcbe58480bd138e37b9742bab1",
+      "skill": "3d-asset-production",
+      "source_path": "skills/production/3d-craft/3d-asset-production",
+      "status": "imported",
+      "description": "Use this skill to turn generated, captured, scanned, or modeled 3D output into production-ready standalone assets for DCC, real-time engine, web, or interchange delivery. It covers requirements, topology repair, scale and axes, UVs, PBR bak",
+      "files": 3,
+      "sha256": {
+        "SKILL.md": "96af1efd0d95700f93af7c0eacbf575d8639e6acf6f46e21fc7323753ed74bc0",
+        "scripts/inspect_gltf.py": "bf24b4005718478f719d6ff1143dbbf109a4107e9c63ec8c692c78715cdb25c8",
+        "tests/test_inspect_gltf.py": "ac3561c560fa1d6c285e2bc759a9aca8355c520ab2c6b29c758620c242bc4f23"
+      }
+    },
+    {
+      "repository": "calesthio/generative-media-skills",
+      "ref": "8c85352d5d75d4dcbe58480bd138e37b9742bab1",
+      "skill": "threejs-scene-composition",
+      "source_path": "skills/production/runtime-assembly/threejs-scene-composition",
+      "status": "imported",
+      "description": "Production guidance for planning, building, animating, capturing, and reviewing complete Three.js scenes for rendered media. Use for browser-native 3D product shots, title sequences, procedural worlds, glTF scene assembly, camera and lighti",
+      "files": 1,
+      "sha256": {
+        "SKILL.md": "07e5044adfd34f696424b9f09a55e75cecb689d99e13633dec66522b055987ba"
       }
     }
   ]

@@ -50,6 +50,10 @@ Blender and Blender Python are excluded from this workflow.
 
 | Skill | Source | Files |
 |---|---|---:|
+| `3d-asset-production` | [calesthio/generative-media-skills@8c85352d5d75](https://github.com/calesthio/generative-media-skills/tree/8c85352d5d75d4dcbe58480bd138e37b9742bab1/skills/production/3d-craft/3d-asset-production) | 3 |
+| `cinematic-shot-direction` | [calesthio/generative-media-skills@8c85352d5d75](https://github.com/calesthio/generative-media-skills/tree/8c85352d5d75d4dcbe58480bd138e37b9742bab1/skills/production/creative-direction/cinematic-shot-direction) | 1 |
+| `editing-montage` | [calesthio/generative-media-skills@8c85352d5d75](https://github.com/calesthio/generative-media-skills/tree/8c85352d5d75d4dcbe58480bd138e37b9742bab1/skills/production/post-production/editing-montage) | 1 |
+| `generated-media-qa` | [calesthio/generative-media-skills@8c85352d5d75](https://github.com/calesthio/generative-media-skills/tree/8c85352d5d75d4dcbe58480bd138e37b9742bab1/skills/production/governance-delivery/generated-media-qa) | 3 |
 | `gsap-core` | [greensock/gsap-skills@aed9cfd32777](https://github.com/greensock/gsap-skills/tree/aed9cfd3277740755f6bfc1155c7aa645403b760/skills/gsap-core) | 1 |
 | `gsap-frameworks` | [greensock/gsap-skills@aed9cfd32777](https://github.com/greensock/gsap-skills/tree/aed9cfd3277740755f6bfc1155c7aa645403b760/skills/gsap-frameworks) | 1 |
 | `gsap-performance` | [greensock/gsap-skills@aed9cfd32777](https://github.com/greensock/gsap-skills/tree/aed9cfd3277740755f6bfc1155c7aa645403b760/skills/gsap-performance) | 1 |
@@ -58,6 +62,10 @@ Blender and Blender Python are excluded from this workflow.
 | `gsap-scrolltrigger` | [greensock/gsap-skills@aed9cfd32777](https://github.com/greensock/gsap-skills/tree/aed9cfd3277740755f6bfc1155c7aa645403b760/skills/gsap-scrolltrigger) | 1 |
 | `gsap-timeline` | [greensock/gsap-skills@aed9cfd32777](https://github.com/greensock/gsap-skills/tree/aed9cfd3277740755f6bfc1155c7aa645403b760/skills/gsap-timeline) | 1 |
 | `gsap-utils` | [greensock/gsap-skills@aed9cfd32777](https://github.com/greensock/gsap-skills/tree/aed9cfd3277740755f6bfc1155c7aa645403b760/skills/gsap-utils) | 1 |
+| `lighting-direction` | [calesthio/generative-media-skills@8c85352d5d75](https://github.com/calesthio/generative-media-skills/tree/8c85352d5d75d4dcbe58480bd138e37b9742bab1/skills/production/creative-direction/lighting-direction) | 1 |
+| `music-supervision-scoring` | [calesthio/generative-media-skills@8c85352d5d75](https://github.com/calesthio/generative-media-skills/tree/8c85352d5d75d4dcbe58480bd138e37b9742bab1/skills/production/audio-craft/music-supervision-scoring) | 1 |
+| `performance-direction` | [calesthio/generative-media-skills@8c85352d5d75](https://github.com/calesthio/generative-media-skills/tree/8c85352d5d75d4dcbe58480bd138e37b9742bab1/skills/production/creative-direction/performance-direction) | 1 |
+| `production-design-direction` | [calesthio/generative-media-skills@8c85352d5d75](https://github.com/calesthio/generative-media-skills/tree/8c85352d5d75d4dcbe58480bd138e37b9742bab1/skills/production/creative-direction/production-design-direction) | 1 |
 | `remotion-best-practices` | [remotion-dev/skills@f5a5c35113cc](https://github.com/remotion-dev/skills/tree/f5a5c35113cc558a1cadb5c2c1201adbdba368e3/skills/remotion-best-practices) | 130 |
 | `remotion-captions` | [remotion-dev/skills@f5a5c35113cc](https://github.com/remotion-dev/skills/tree/f5a5c35113cc558a1cadb5c2c1201adbdba368e3/skills/remotion-captions) | 6 |
 | `remotion-create` | [remotion-dev/skills@f5a5c35113cc](https://github.com/remotion-dev/skills/tree/f5a5c35113cc558a1cadb5c2c1201adbdba368e3/skills/remotion-create) | 5 |
@@ -72,6 +80,8 @@ Blender and Blender Python are excluded from this workflow.
 | `remotion-saas` | [remotion-dev/skills@f5a5c35113cc](https://github.com/remotion-dev/skills/tree/f5a5c35113cc558a1cadb5c2c1201adbdba368e3/skills/remotion-saas) | 6 |
 | `remotion-studio` | [remotion-dev/skills@f5a5c35113cc](https://github.com/remotion-dev/skills/tree/f5a5c35113cc558a1cadb5c2c1201adbdba368e3/skills/remotion-studio) | 4 |
 | `remotion-upgrade` | [remotion-dev/skills@f5a5c35113cc](https://github.com/remotion-dev/skills/tree/f5a5c35113cc558a1cadb5c2c1201adbdba368e3/skills/remotion-upgrade) | 3 |
+| `sound-design-foley` | [calesthio/generative-media-skills@8c85352d5d75](https://github.com/calesthio/generative-media-skills/tree/8c85352d5d75d4dcbe58480bd138e37b9742bab1/skills/production/audio-craft/sound-design-foley) | 1 |
+| `storyboard-previsualization` | [calesthio/generative-media-skills@8c85352d5d75](https://github.com/calesthio/generative-media-skills/tree/8c85352d5d75d4dcbe58480bd138e37b9742bab1/skills/production/creative-direction/storyboard-previsualization) | 1 |
 | `threejs-animation` | [CloudAI-X/threejs-skills@0e181866f095](https://github.com/CloudAI-X/threejs-skills/tree/0e181866f095b5f06d005133876e926515390d95/skills/threejs-animation) | 1 |
 | `threejs-asset-pipeline` | [CloudAI-X/threejs-skills@0e181866f095](https://github.com/CloudAI-X/threejs-skills/tree/0e181866f095b5f06d005133876e926515390d95/skills/threejs-asset-pipeline) | 1 |
 | `threejs-fundamentals` | [CloudAI-X/threejs-skills@0e181866f095](https://github.com/CloudAI-X/threejs-skills/tree/0e181866f095b5f06d005133876e926515390d95/skills/threejs-fundamentals) | 1 |
@@ -83,6 +93,8 @@ Blender and Blender Python are excluded from this workflow.
 | `threejs-performance` | [CloudAI-X/threejs-skills@0e181866f095](https://github.com/CloudAI-X/threejs-skills/tree/0e181866f095b5f06d005133876e926515390d95/skills/threejs-performance) | 1 |
 | `threejs-postprocessing` | [CloudAI-X/threejs-skills@0e181866f095](https://github.com/CloudAI-X/threejs-skills/tree/0e181866f095b5f06d005133876e926515390d95/skills/threejs-postprocessing) | 1 |
 | `threejs-react-three-fiber` | [CloudAI-X/threejs-skills@0e181866f095](https://github.com/CloudAI-X/threejs-skills/tree/0e181866f095b5f06d005133876e926515390d95/skills/threejs-react-three-fiber) | 1 |
+| `threejs-scene-composition` | [calesthio/generative-media-skills@8c85352d5d75](https://github.com/calesthio/generative-media-skills/tree/8c85352d5d75d4dcbe58480bd138e37b9742bab1/skills/production/runtime-assembly/threejs-scene-composition) | 1 |
 | `threejs-shaders` | [CloudAI-X/threejs-skills@0e181866f095](https://github.com/CloudAI-X/threejs-skills/tree/0e181866f095b5f06d005133876e926515390d95/skills/threejs-shaders) | 1 |
 | `threejs-textures` | [CloudAI-X/threejs-skills@0e181866f095](https://github.com/CloudAI-X/threejs-skills/tree/0e181866f095b5f06d005133876e926515390d95/skills/threejs-textures) | 1 |
+| `visual-style-direction` | [calesthio/generative-media-skills@8c85352d5d75](https://github.com/calesthio/generative-media-skills/tree/8c85352d5d75d4dcbe58480bd138e37b9742bab1/skills/production/creative-direction/visual-style-direction) | 1 |
 <!-- END AUTO-IMPORTED SKILLS -->
