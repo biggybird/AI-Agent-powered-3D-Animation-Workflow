@@ -4,14 +4,15 @@
 
 This repository contains workflow skills under `.agents/skills/`. Those files instruct an AI agent how to run the project. They do **not** bundle every external skill or tool named in the workflow.
 
-For instance, the repository's `shot-direction` skill is a local adapter. The user's installed Shot Director skill is a separate dependency.
+The repository now bundles Sculta and Shot Director skill instructions. The Sculta executable/MCP server and the Three.js, GSAP and Remotion runtime packages remain external dependencies. The `shot-direction` skill is a local adapter for the bundled Shot Director skill.
 
 ## Two layers
 
 | Layer | What it contains | Who provides it |
 |---|---|---|
 | Repository workflow skills | Project-specific instructions, sequencing, validation, handoffs | This repository |
-| External skills and tools | Specialized capabilities and their own invocation interfaces | User's AI-agent environment or project dependencies |
+| Bundled skill instructions | Specialist guidance and documented workflows under `.agents/skills/` | This repository |
+| External runtimes and packages | Executables, MCP servers, libraries and render dependencies | User's environment or project dependencies |
 
 Do not copy a skill's name into the local catalog and assume it is installed. Do not create a fake local replacement for a missing external dependency.
 
@@ -33,8 +34,9 @@ The discovery mechanism differs between agent products. This repository intentio
 
 | External skill/tool | Workflow stage | Expected use |
 |---|---|---|
-| Sculta | Character creation | Generate the character and inspect its supported geometry, materials, rigging, and export |
-| Shot Director | Cinematography | Plan shots and camera language; return a shot plan for Three.js implementation |
+| Sculta skill (bundled) | Asset creation | Model props, environment pieces and supported static geometry; runtime remains external |
+| Shot Director skill (bundled) | Cinematography | Plan shots and camera language; return a shot plan for Three.js implementation |
+| Blocky Story Animation (bundled adapter) | Story production | Character sheets, expressive faces, beat-timed gestures, camera tracking, sound planning and QA from the supplied Roblox-style package |
 | Style Sampling | Visual development | Analyze permitted references and create a consistent visual direction |
 | Reverse Any Video | Reference analysis | Extract shot structure, pacing, and visual patterns from a supplied reference |
 | Still-to-Film | Motion development | Propose motion from still-image references |
