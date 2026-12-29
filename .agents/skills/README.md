@@ -13,6 +13,7 @@ The root `instructions.md` defines the workflow. The repository's skills are age
 | 3d-cartoon-video-workflow | Bundled no-Blender pipeline guide for Sculta, Three.js, Shot Director, GSAP and Remotion |
 | blocky-story-animation | Adapts character sheets, beat-timed gestures, storyboard gates, sound design and QA from the supplied Roblox-style package |
 | viral-animated-shorts-3d | Builds original 2D-character-in-3D short videos with reference measurement and visual QA |
+| viral-animated-shorts-3d | Builds original 2D-character-in-3D short videos with reference measurement and visual QA |
 | asset-and-environment | Plans reusable props and environments |
 | 3d-scene-building | Builds the 3D world and imports character assets with Three.js |
 | shot-direction | Project adapter that invokes the bundled `shot-director` skill and translates its approved output into Three.js camera behavior |
