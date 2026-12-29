@@ -1,0 +1,20 @@
+{
+  "project": {"name": "example-project", "kind": "3d-animation"},
+  "style": {"pack": "3d-cartoon", "selection": "manual", "manual_override": false},
+  "video": {"width": 1920, "height": 1080, "fps": 30, "aspect_ratio": "16:9", "duration_seconds": 20, "format": "mp4"},
+  "workflow": {
+    "autonomy": "hybrid",
+    "parallel_tasks": true,
+    "approval_checkpoints": {"story": true, "visual_identity": true, "preview": true, "final_delivery": true}
+  },
+  "tools": {"discovery": "required", "preferred": [], "allow_fallbacks": true, "install_without_approval": false},
+  "characters": [],
+  "output": {
+    "root": "./output",
+    "previews": "./output/previews",
+    "final": "./output/final",
+    "include_editable_project": true,
+    "include_reusable_assets": true,
+    "include_documentation": true
+  }
+}
