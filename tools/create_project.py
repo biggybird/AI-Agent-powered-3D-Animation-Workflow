@@ -62,6 +62,7 @@ def main() -> int:
     try:
         config = read_json(ROOT / "templates" / "project.config.example.json")
         state = read_json(ROOT / "templates" / "production-state.example.json")
+        asset_manifest = read_json(ROOT / "templates" / "asset-manifest.example.json")
     except ValueError as exc:
         print(f"ERROR: {exc}", file=sys.stderr)
         return 2
@@ -74,6 +75,8 @@ def main() -> int:
         "duration_seconds": args.duration,
     })
     state["project_id"] = args.name
+    asset_manifest["project_id"] = args.name
+    asset_manifest["assets"] = []
 
     try:
         project_dir.mkdir(parents=True, exist_ok=True)
@@ -147,7 +150,7 @@ Record only verified environment facts.
         write_text(project_dir / "production" / "story.md", "# Story\n\n[Develop the story after reviewing the brief.]")
         write_text(project_dir / "production" / "script.md", "# Script\n\n[Write dialogue, narration and action beats.]")
         write_text(project_dir / "production" / "shot-list.md", "# Shot list\n\n[Populate after storyboard and Shot Director review.]")
-        write_text(project_dir / "production" / "asset-manifest.json", json.dumps({"assets": []}, indent=2))
+        write_text(project_dir / "production" / "asset-manifest.json", json.dumps(asset_manifest, indent=2))
         write_text(project_dir / "production" / "character-registry.json", json.dumps({"characters": []}, indent=2))
         write_text(project_dir / "production" / "qa" / "technical-report.md", "# Technical QA report\n\nStatus: not run. Record evidence for each check.")
         write_text(project_dir / "production" / "completion-report.md", "# Completion report\n\nStatus: not started.")
@@ -155,7 +158,9 @@ Record only verified environment facts.
         write_text(project_dir / "characters" / "README.md", "# Characters\n\nCopy `_template/` into a new lowercase kebab-case character folder, edit `character.json`, then register it in `production/character-registry.json`. See the repository `docs/character-system.md` for the contract and validation command.")
         character_template = read_json(ROOT / "templates" / "character-template.json")
         write_text(project_dir / "characters" / "_template" / "character.json", json.dumps(character_template, indent=2))
-        write_text(project_dir / "assets" / "README.md", "# Assets\n\nStore reusable props, environments, textures and verified exports here.")
+        write_text(project_dir / "assets" / "README.md", "# Assets\n\nStore each reusable asset under its stable ID: source files in source/ and verified runtime exports in exports/. Register exports in production/asset-manifest.json. See docs/asset-integration.md.")
+        (project_dir / "assets" / "source").mkdir()
+        (project_dir / "assets" / "exports").mkdir()
         write_text(project_dir / "src" / "README.md", "# Source\n\nThree.js scene and animation source belongs here after runtime setup.")
         write_text(project_dir / "renders" / "README.md", "# Renders\n\nPreview and final render directories are intentionally empty until actual renders are produced.")
     except OSError as exc:
