@@ -1,7 +1,7 @@
 import React from "react";
-import type {GroupProps} from "@react-three/fiber";
+import type {ThreeElements} from "@react-three/fiber";
 import type {JointPose} from "./types";
-type Props=GroupProps&{pose?:JointPose;color?:string;lineRadius?:number};
+type Props=ThreeElements["group"]&{pose?:JointPose;color?:string;lineRadius?:number};
 const Limb:React.FC<{length:number;radius:number;color:string}>=({length,radius,color})=><mesh position={[0,-length/2,0]}><cylinderGeometry args={[radius,radius,length,8]}/><meshStandardMaterial color={color}/></mesh>;
 const Joint:React.FC<{position:[number,number,number];rotation?:readonly [number,number,number];length:number;radius:number;color:string;children?:React.ReactNode}>=({position,rotation=[0,0,0],length,radius,color,children})=><group position={position} rotation={[rotation[0],rotation[1],rotation[2]]}><Limb length={length} radius={radius} color={color}/>{children}</group>;
 export const StickFigure:React.FC<Props>=({pose={},color="#f2f2f2",lineRadius=0.045,...groupProps})=>{
