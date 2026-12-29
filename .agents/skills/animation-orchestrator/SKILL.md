@@ -37,7 +37,7 @@ Blender and Blender Python are explicitly excluded. Do not ask the beginner to p
 10. Report: update state, QA report, and reproduction notes.
 
 ## Supporting skills
-Use Style Sampling, Reverse Any Video, Still-to-Film, Hyperframes, Viral Animated Shorts 3D, and Three.js exporters only when relevant and installed. Read their instructions first and validate their outputs.
+Use the bundled `viral-animated-shorts-3d` and `blocky-story-animation` skills when their style and production methods fit the brief. Use Style Sampling, Reverse Any Video, Still-to-Film, HyperFrames and Three.js exporters only when relevant and actually available. Read their instructions first and validate their outputs.
 
 ## Coordination rules
 - Parallelize only independent tasks with non-overlapping output paths.
