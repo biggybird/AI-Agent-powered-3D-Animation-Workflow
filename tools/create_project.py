@@ -37,6 +37,7 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--fps", type=int, default=30)
     parser.add_argument("--width", type=int, default=1920)
     parser.add_argument("--height", type=int, default=1080)
+    parser.add_argument("--formats", default="16:9,9:16", help="Comma-separated render formats: 16:9, 9:16, 1:1")
     parser.add_argument("--projects-dir", type=Path, default=ROOT / "projects")
     parser.add_argument("--force", action="store_true", help="Allow creation inside an existing empty directory only")
     return parser
@@ -49,6 +50,11 @@ def main() -> int:
         return 2
     if args.duration < 1 or args.fps < 1 or args.width < 1 or args.height < 1:
         print("ERROR: duration, FPS, width and height must all be positive integers.", file=sys.stderr)
+        return 2
+    output_formats = [value.strip() for value in args.formats.split(",") if value.strip()]
+    supported_formats = {"16:9", "9:16", "1:1"}
+    if not output_formats or len(output_formats) != len(set(output_formats)) or not set(output_formats).issubset(supported_formats):
+        print("ERROR: --formats must be a comma-separated, unique selection of 16:9,9:16,1:1.", file=sys.stderr)
         return 2
 
     project_dir = args.projects_dir.resolve() / args.name
@@ -74,7 +80,7 @@ def main() -> int:
     config["video"].update({
         "width": args.width, "height": args.height, "fps": args.fps,
         "aspect_ratio": f"{args.width // math.gcd(args.width, args.height)}:{args.height // math.gcd(args.width, args.height)}",
-        "duration_seconds": args.duration,
+        "duration_seconds": args.duration, "output_formats": output_formats,
     })
     state["project_id"] = args.name
     asset_manifest["project_id"] = args.name
@@ -178,7 +184,7 @@ Record only verified environment facts.
         return 1
 
     print(f"Created project: {project_dir}")
-    print(f"Style: {args.style} | {args.width}x{args.height} @ {args.fps} FPS | {args.duration}s")
+    print(f"Style: {args.style} | {args.width}x{args.height} @ {args.fps} FPS | {args.duration}s | formats: {", ".join(output_formats)}")
     print("Created planning documents, asset/source folders, Remotion/Three.js bridge starter, reusable animation library, visual QA report template, configuration and 7-stage task graph.")
     print("No assets were generated and no external tools or packages were invoked.")
     print("Next: inspect production/brief.md and src/remotion/README.md, verify tools, then run the repository production orchestrator against this project's state.")
