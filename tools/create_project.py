@@ -77,7 +77,8 @@ def main() -> int:
     })
     state["project_id"] = args.name
     asset_manifest["project_id"] = args.name
-    asset_manifest["assets"] = []\n    visual_qa_report["project_id"] = args.name
+    asset_manifest["assets"] = []
+    visual_qa_report["project_id"] = args.name
 
     try:
         project_dir.mkdir(parents=True, exist_ok=True)
