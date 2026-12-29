@@ -6,7 +6,7 @@ description: Creates reusable 3D cartoon characters with Sculta and prepares ver
 # Character Design with Sculta
 
 ## Purpose
-Create the canonical character design and use Sculta to generate or prepare the 3D character asset.
+Create the canonical character design, use Sculta for static character geometry where it fits, and route rigged/animated characters through a separately verified external workflow.
 
 ## Inputs
 Approved story and character brief, style pack, visual references, and installed Sculta skill/tool documentation.
@@ -15,13 +15,14 @@ Approved story and character brief, style pack, visual references, and installed
 1. Assign a stable character ID and define its story role.
 2. Write the canonical design: silhouette, proportions, face, palette, materials, distinctive features, and approved variants.
 3. Inspect the installed Sculta instructions and examples before use.
-4. Create the character with Sculta. Do not invent tool commands or assume unsupported features.
+4. Create static geometry with Sculta, or obtain the rigged character from a separately verified permitted workflow when a rig/skin/animation is required. Do not claim Sculta rigging and do not invent tool commands.
 5. Inspect the result and determine what geometry, materials, textures, rigging, and animation controls are actually present.
 6. Verify the export formats Sculta supports.
 7. Select a Three.js loader only after confirming format compatibility.
 8. Export source and runtime assets to `characters/<character-id>/`.
 9. Save machine-readable properties in `character.json` and continuity rules in `identity.md`.
 10. Preserve a canonical source asset. Record revisions as explicit variants rather than silently replacing approved designs.
+11. Record the asset route and provenance in `production/asset-manifest.json`: `sculta-generated` for static Sculta geometry (unrigged, with source_file), or `external-import` for a rigged import with creator, license, capabilities and clip names. Validate with `python tools/validate_assets.py projects/<project-id>`.
 
 ## Canonical character contract
 
@@ -49,3 +50,4 @@ Sculta source/project if available, exported 3D asset, character profile, identi
 - [ ] Actual export format is recorded.
 - [ ] Three.js compatibility is tested, not assumed.
 - [ ] Unsupported rigging or facial features are clearly disclosed.
+- [ ] Asset provenance and rig capabilities are recorded and match the actual GLB.

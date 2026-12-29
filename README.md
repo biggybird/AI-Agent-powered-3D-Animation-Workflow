@@ -133,7 +133,7 @@ The production orchestrator enforces the task graph instead of trusting prose st
 
 ## Asset integration
 
-The Sculta-to-Three.js handoff uses self-contained GLB exports, a per-project asset manifest, and structural validation. See [Asset integration](docs/asset-integration.md) and the bundled asset-integration skill. Structural validation does not replace a real Three.js import test.
+The handoff into Three.js uses self-contained GLB exports, a schema-version-2 asset manifest with required provenance and rig capability fields, and structural validation. Sculta is limited to static geometry; rigged characters follow the documented generic external import route. See [Asset integration](docs/asset-integration.md) and the bundled asset-integration skill. Structural validation does not replace a real Three.js import test.
 
 ## Deterministic Three.js and Remotion bridge
 

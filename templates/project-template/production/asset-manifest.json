@@ -1,4 +1,67 @@
 {
-  "assets": [],
-  "notes": "Add one entry per required asset with stable ID, source, path, status, dependencies, and license."
+  "schema_version": 2,
+  "project_id": "my-animation",
+  "assets": [
+    {
+      "id": "hero-prop",
+      "display_name": "Hero Prop",
+      "role": "prop",
+      "source_tool": "Sculta",
+      "provenance": {
+        "origin": "sculta-generated",
+        "creator": "Replace with original author or project",
+        "license": "Replace with asset license",
+        "source_url": null,
+        "notes": "Replace with source/provenance evidence. Sculta outputs are static geometry only."
+      },
+      "capabilities": {
+        "rigged": false,
+        "skinned": false,
+        "animated": false,
+        "animation_clips": []
+      },
+      "source_file": "assets/hero-prop/source/model.sculta",
+      "exported_file": "assets/hero-prop/exports/model.glb",
+      "format": "glb",
+      "status": "exported",
+      "coordinate_system": {
+        "source_up_axis": "Z",
+        "export_up_axis": "Y",
+        "forward_axis": "-Z",
+        "units": "meters"
+      },
+      "transform": {
+        "scale": 1.0,
+        "rotation_degrees": [
+          0,
+          0,
+          0
+        ],
+        "position": [
+          0,
+          0,
+          0
+        ]
+      },
+      "expected": {
+        "meshes_min": 1,
+        "materials_min": 1
+      },
+      "integrity": {
+        "sha256": null,
+        "file_size_bytes": null
+      },
+      "runtime_test": {
+        "threejs_version": null,
+        "loader": "GLTFLoader",
+        "status": "not-tested",
+        "test_scene": null,
+        "notes": "Record only after a real Three.js import and visual inspection.",
+        "rig_verified": false,
+        "skinned_mesh_verified": false,
+        "animations_verified": false
+      },
+      "notes": "Replace this example with verified export metadata."
+    }
+  ]
 }

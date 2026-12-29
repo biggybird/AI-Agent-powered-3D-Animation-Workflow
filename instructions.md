@@ -142,20 +142,27 @@ Use supporting skills when relevant and installed:
 
 The blocky-story and viral-animated-shorts-3d skills are bundled locally. The other listed helpers are optional and may be external; verify their files, dependencies and license terms before use.
 
-## 5. Create characters with Sculta
+## 5. Create characters and assets with Sculta where it fits
 
-Use Sculta for character shapes, proportions, visual details, and reusable 3D character assets where supported.
+Use Sculta for static character shapes, props, environments, proportions and visual details. Sculta is not a rigging or animation tool.
+
+### Sculta scope decision rule
+
+1. **Static geometry** (props, environments, static character-shaped meshes): create with Sculta, export a self-contained GLB, preserve the editable source, and record `provenance.origin: "sculta-generated"` in `production/asset-manifest.json`.
+2. **Rigged, skinned or animated character**: do not use or claim Sculta rigging. Follow the generic external rigged-character import route in `docs/asset-integration.md` and `templates/asset-manifest.rigged-character.example.json`; record `provenance.origin: "external-import"` (or the applicable non-Sculta origin) and the real rigging/animation tool, author credits and license. The Khronos Fox test in `docs/character-integration-test.md` is one reference fixture, not the only allowed route.
+3. **Sculta missing or incompatible export**: stop, report the missing capability or dependency, and propose a tested alternative for approval. Never silently substitute another tool or label a static export as rigged.
+
+### Character procedure
 
 1. Read `.agents/skills/sculta/SKILL.md`, then verify the actual Sculta executable or MCP server and its supported invocation.
 2. Read its instructions and inspect its examples.
-3. Create the character from the approved design brief using its documented invocation method.
-4. Verify available export formats, geometry, materials, rigging, and animation support.
+3. Create static geometry from the approved design brief using its documented invocation method; when the character requires a rig, obtain the rigged asset from a separately verified permitted workflow instead.
+4. Verify available export formats, geometry, materials, rigging, and animation support rather than assuming them.
 5. Export to a format that the chosen Three.js loader supports. Do not assume a format.
-6. Store the canonical source and exports under `characters/<character-id>/`.
+6. Store the canonical source and exports under `characters/<character-id>/` and/or `assets/<asset-id>/`.
 7. Record stable identity traits, proportions, palette, materials, rig interface, and approved variants in `character.json` and `identity.md`.
-8. Preserve character identity across shots and future episodes.
-
-If Sculta is not installed, report the missing dependency. If it cannot export a compatible asset, do not silently fabricate a successful handoff. Explain the limitation and propose a tested alternative for approval. Sculta's bundled skill currently documents static geometry only, not skeletal rigging or animation. For a rigged character, use a separately verified source and follow `docs/asset-integration.md`; the Khronos Fox integration test in `docs/character-integration-test.md` validates the imported skinned-GLB animation/render path, not Sculta rigging.
+8. Record provenance and capabilities in `production/asset-manifest.json`; `tools/validate_assets.py` rejects Sculta assets that claim rigs, skins or animation and requires the editable source file.
+9. Preserve character identity across shots and future episodes.
 
 ## 6. Build the 3D world with Three.js
 
@@ -230,7 +237,7 @@ Keep source assets and runtime exports organized. Never overwrite user work with
 
 ## Sculta-to-Three.js asset handoff
 
-Use .agents/skills/asset-integration/SKILL.md and docs/asset-integration.md for every Sculta export. Prefer self-contained GLB and register each asset in production/asset-manifest.json. Preserve editable source, record source/export axes and units, and validate with python tools/validate_assets.py projects/<project-id>. The validator checks file structure and manifest consistency only. Never mark an asset import-tested until the pinned Three.js GLTFLoader has loaded it in the actual project and a preview has been visually inspected. Do not assume Sculta's Z-up coordinates were converted correctly by export; verify orientation and scale rather than applying a blanket rotation.
+Use `.agents/skills/asset-integration/SKILL.md` and `docs/asset-integration.md` for every asset handoff, whether Sculta-generated or an external rigged import. Prefer self-contained GLB and register each asset in `production/asset-manifest.json` (schema version 2) with required `provenance` and `capabilities` fields. Preserve editable source, record source/export axes and units, and validate with `python tools/validate_assets.py projects/<project-id>`. The validator checks file structure, provenance/capability consistency, GLB skin/animation presence and manifest consistency; Sculta assets must remain static and unrigged. Never mark an asset import-tested until the pinned Three.js GLTFLoader has loaded it in the actual project and a preview has been visually inspected. Do not assume Sculta's Z-up coordinates were converted correctly by export; verify orientation and scale rather than applying a blanket rotation.
 
 ## Reusable animation library
 

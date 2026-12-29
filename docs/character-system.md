@@ -72,6 +72,12 @@ The validator checks registry structure, unique IDs, character definition fields
 
 A passing validation means the metadata is structurally consistent. It does **not** prove that a character asset exists visually, that a rig works, or that Three.js can load it. Those require runtime import and preview tests.
 
+## Rig source routes
+
+- **Static geometry via Sculta**: use for static character shapes, props and environments. Record `provenance.origin: "sculta-generated"`, keep the editable `source_file`, and keep rigged/skinned/animated capabilities false. Sculta does not provide skeletal rigs or animation.
+- **External rigged import**: for a rigged, skinned or animated character, use the generic route in [Asset integration](asset-integration.md) and `templates/asset-manifest.rigged-character.example.json`. Record real creator, license, rigging/animation tool and exact clip names. The Khronos Fox test in [character-integration-test.md](character-integration-test.md) is one reference fixture, not the only allowed source.
+- **Procedural or 2D-vector rigs**: implement and verify the actual rig in the project; record its capabilities honestly in the character definition and asset manifest.
+
 ## Production handoff
 
-Creative approves the canonical design and continuity invariants. Asset production creates source/export files and records their actual formats. Animation verifies rig controls and creates deterministic, seekable timelines. QA checks identity, scale, ground contact and visible continuity across representative shots.
+Creative approves the canonical design and continuity invariants. Asset production creates source/export files and records their actual formats, provenance and rig capabilities in `production/asset-manifest.json`. Animation verifies rig controls and creates deterministic, seekable timelines. QA checks identity, scale, ground contact and visible continuity across representative shots.

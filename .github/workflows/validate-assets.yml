@@ -4,14 +4,18 @@ on:
   push:
     paths:
       - "tools/validate_assets.py"
+      - "tools/test_validate_assets.py"
       - "templates/asset-manifest.example.json"
+      - "templates/asset-manifest.rigged-character.example.json"
       - "docs/asset-integration.md"
       - ".agents/skills/asset-integration/SKILL.md"
       - ".github/workflows/validate-assets.yml"
   pull_request:
     paths:
       - "tools/validate_assets.py"
+      - "tools/test_validate_assets.py"
       - "templates/asset-manifest.example.json"
+      - "templates/asset-manifest.rigged-character.example.json"
       - "docs/asset-integration.md"
       - ".agents/skills/asset-integration/SKILL.md"
       - ".github/workflows/validate-assets.yml"
@@ -30,6 +34,8 @@ jobs:
           python-version: "3.12"
       - name: Compile validator
         run: python -m py_compile tools/validate_assets.py
+      - name: Run validator tests
+        run: python tools/test_validate_assets.py
       - name: Build minimal valid GLB fixture and validate manifest
         run: |
           python - "$RUNNER_TEMP" <<'PY'
@@ -37,19 +43,23 @@ jobs:
           root = pathlib.Path(sys.argv[1]) / "asset-ci"
           (root / "production").mkdir(parents=True)
           (root / "assets/test-asset/exports").mkdir(parents=True)
+          (root / "assets/test-asset/source").mkdir(parents=True)
+          (root / "assets/test-asset/source/model.sculta").write_text("fixture source\n")
           gltf = {"asset": {"version": "2.0", "generator": "asset-validator-ci"}, "scene": 0, "scenes": [{"nodes": [0]}], "nodes": [{"mesh": 0}], "meshes": [{"primitives": [{"attributes": {}}]}], "materials": [{"name": "fixture-material"}]}
           payload = json.dumps(gltf, separators=(",", ":")).encode("utf-8")
           payload += b" " * ((4 - len(payload) % 4) % 4)
           total = 12 + 8 + len(payload)
           glb = struct.pack("<III", 0x46546C67, 2, total) + struct.pack("<II", len(payload), 0x4E4F534A) + payload
           (root / "assets/test-asset/exports/model.glb").write_bytes(glb)
-          manifest = {"schema_version": 1, "project_id": "asset-ci", "assets": [{
+          manifest = {"schema_version": 2, "project_id": "asset-ci", "assets": [{
             "id": "test-asset", "display_name": "Test Asset", "role": "prop", "source_tool": "Sculta",
-            "source_file": None, "exported_file": "assets/test-asset/exports/model.glb", "format": "glb", "status": "exported",
+            "provenance": {"origin": "sculta-generated", "creator": "CI fixture", "license": "CC0-1.0", "source_url": None, "notes": ""},
+            "capabilities": {"rigged": False, "skinned": False, "animated": False, "animation_clips": []},
+            "source_file": "assets/test-asset/source/model.sculta", "exported_file": "assets/test-asset/exports/model.glb", "format": "glb", "status": "exported",
             "coordinate_system": {"source_up_axis": "Z", "export_up_axis": "Y", "forward_axis": "-Z", "units": "meters"},
             "transform": {"scale": 1.0, "rotation_degrees": [0, 0, 0], "position": [0, 0, 0]},
             "expected": {"meshes_min": 1, "materials_min": 1}, "integrity": {"sha256": None, "file_size_bytes": None},
-            "runtime_test": {"threejs_version": None, "loader": "GLTFLoader", "status": "not-tested", "test_scene": None, "notes": ""}
+            "runtime_test": {"threejs_version": None, "loader": "GLTFLoader", "status": "not-tested", "test_scene": None, "rig_verified": False, "skinned_mesh_verified": False, "animations_verified": False, "notes": ""}
           }]}
           (root / "production/asset-manifest.json").write_text(json.dumps(manifest, indent=2))
           PY

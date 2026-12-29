@@ -34,7 +34,7 @@ See the model's own README and the linked licenses for the complete notices. The
 - It does not prove a custom character's identity, deformation quality, foot contact, acting, or cinematic quality.
 - It does not validate the user's own character assets. Each production character still needs its own import, rig mapping, preview, and visual QA.
 
-For a production character, use a verified rigged GLB from a tool that actually supports rigging/animation, preserve its provenance and source files, and create a per-character mapping adapter where needed. Sculta can still contribute static props or geometry in the same scene.
+For a production character, use the generic rigged-character import route in [asset-integration.md](asset-integration.md): use a verified rigged GLB from a tool that actually supports rigging/animation, preserve its provenance and source files, declare the required manifest `provenance` and `capabilities` fields, and create a per-character mapping adapter where needed. The Fox fixture below is one pinned reference test of that route, not the only allowed character source. Sculta can still contribute static props or geometry in the same scene.
 
 ## Run locally
 

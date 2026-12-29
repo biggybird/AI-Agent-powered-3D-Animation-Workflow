@@ -139,7 +139,8 @@ Blender and Blender Python are not part of the intended production path.
 | Landscape, portrait, and square formats | Implemented and verified in PR runtime CI |
 | 30fps and 60fps output variants | Implemented in runtime workflow |
 | Rigged GLB animation render | Demonstrated with a pinned Fox fixture |
-| Sculta-generated rigged character | Not demonstrated |
+| Sculta-generated rigged character | Not supported and explicitly forbidden by the asset contract; rigged assets must use the external import route |
+| Asset provenance and rig capability validation | Implemented in asset manifest schema v2; Sculta rig claims rejected |
 | GSAP integration | Implemented and CI-verified (PR #2): pinned 3.13.0 with deterministic frame seeking |
 | Autonomous Shot Director execution | Not yet proven as an executed stage |
 | Prompt-to-video autonomous production | Not yet proven end to end |
@@ -376,6 +377,7 @@ The project has completed important foundational work:
 - Generator configuration behavior improved for duration and preset formats.
 - Documentation consistency fixed and guarded by `tools/validate_docs.py`.
 - Production state schema v2, orchestrator `start`/`approve`/`complete`/`verify` enforcement and `tools/preflight.py` added and tested.
+- Phase 2 Sculta/rigging boundary enforced: manifest v2 requires provenance and capabilities, validator rejects Sculta rig claims, generic external rigged-character route documented.
 
 The next near-term priorities are:
 1. Build P1.6 Character Acting & Performance System to improve gaze, staging, and natural movement.
