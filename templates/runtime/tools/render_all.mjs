@@ -5,7 +5,7 @@
  * Supported formats: 16:9, 9:16, 1:1. Defaults to landscape + portrait.
  */
 import {spawnSync} from "node:child_process";
-import {mkdirSync} from "node:fs";
+import {mkdirSync, readFileSync} from "node:fs";
 import {dirname, resolve} from "node:path";
 
 const PRESETS = {
@@ -13,7 +13,9 @@ const PRESETS = {
   "9:16": {composition: "ThreeDScene-9x16", filename: "final-9x16.mp4"},
   "1:1": {composition: "ThreeDScene-1x1", filename: "final-1x1.mp4"},
 };
-const requested = (process.argv[2] ?? "16:9,9:16").split(",").map((value) => value.trim()).filter(Boolean);
+const projectConfig = JSON.parse(readFileSync("project.config.json", "utf8"));
+const configuredFormats = projectConfig.video?.output_formats?.join(",") || "16:9,9:16";
+const requested = (process.argv[2] ?? configuredFormats).split(",").map((value) => value.trim()).filter(Boolean);
 if (requested.length === 0 || new Set(requested).size !== requested.length) {
   console.error("Pass one or more unique formats: 16:9,9:16,1:1");
   process.exit(2);
