@@ -83,7 +83,7 @@ Resolve instruction conflicts in this order:
 
 A specialist skill cannot authorize Blender, unapproved installs, paid services, public publishing, or unsupported tools. If a source skill describes provider-independent or DCC-agnostic workflows, adapt only the concepts that fit the verified Sculta/Three.js/GSAP/Remotion environment. Do not copy provider-specific commands or assume a format is compatible.
 
-Three.js skill packages contain different documented target revisions (including r186 and r188). These are source-skill context, not a declaration of the project's runtime version. Select and pin one actual Three.js version for each project, check compatibility across addons/loaders, and follow the installed runtime's documentation when source examples conflict.
+Three.js skill packages contain different documented target revisions (including r186 and r188). These are source-skill context, not a declaration of the project's runtime version. The starter runtime is currently pinned to Three.js r171; see `docs/threejs-version-compatibility.md` for the exact package baseline and required compatibility procedure. Select and pin the actual Three.js version for each project, check compatibility across addons/loaders, and adapt newer skill examples to the installed runtime. Never upgrade the runtime silently.
 
 ## 1. Understand the brief
 
