@@ -4,6 +4,8 @@ on:
   push:
     paths:
       - "tools/validate_visual_qa.py"
+      - "tools/create_project.py"
+      - "templates/remotion-three/**"
       - "templates/visual-qa-report.example.json"
       - ".agents/skills/visual-qa/**"
       - "docs/visual-qa.md"
