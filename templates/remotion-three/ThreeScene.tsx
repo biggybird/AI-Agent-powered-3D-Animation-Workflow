@@ -1,10 +1,18 @@
 import React from "react";
 import {ThreeCanvas} from "@remotion/three";
-import {useCurrentFrame, useVideoConfig, staticFile} from "remotion";\nimport {GLTFLoader} from "three/addons/loaders/GLTFLoader.js";\nimport {useLoader} from "@react-three/fiber";
+import {useCurrentFrame, useVideoConfig, staticFile} from "remotion";
+import {GLTFLoader} from "three/addons/loaders/GLTFLoader.js";
+import {useLoader} from "@react-three/fiber";
 import {MOTION_LIBRARY, sampleClip, StickFigure} from "../animation";
-const ImportedAsset: React.FC<{src: string}> = ({src}) => {\n  const gltf = useLoader(GLTFLoader, staticFile(src));\n  return <primitive object={gltf.scene} />;\n};\n\nexport const ThreeScene: React.FC = () => {
+const ImportedAsset: React.FC<{src: string}> = ({src}) => {
+  const gltf = useLoader(GLTFLoader, staticFile(src));
+  return <primitive object={gltf.scene} />;
+};
+
+export const ThreeScene: React.FC = () => {
   const frame = useCurrentFrame();
-  const {width, height, fps} = useVideoConfig();\n  const seconds = frame / fps;
+  const {width, height, fps} = useVideoConfig();
+  const seconds = frame / fps;
   let motion;
   let heroX: number;
   if (frame < 45) { motion = sampleClip(MOTION_LIBRARY.idle, frame, fps); heroX = -2.25; }
