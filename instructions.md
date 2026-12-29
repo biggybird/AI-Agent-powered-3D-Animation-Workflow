@@ -227,6 +227,22 @@ Maintain, where useful:
 
 Keep source assets and runtime exports organized. Never overwrite user work without permission.
 
+## Character identity and continuity
+
+Use `docs/character-system.md` and the canonical `templates/character-template.json` for every recurring character. Give each character a stable ID, canonical definition, rig-control contract, expression/action vocabulary and explicit continuity invariants. Register definitions in `production/character-registry.json`.
+
+For the primary 2D-character-in-3D style, treat the character's local 2D rig and Three.js world transform as separate layers. Sculta may create static 3D props or geometry, but do not assume it provides character skinning, 2D vector rigs or facial animation. Verify the actual rig implementation and controls before authoring GSAP timelines.
+
+Keep silhouette, proportions, palette, face style and distinctive features stable across shots. Expression, pose and temporary prop state may vary. Maintain canonical scale, ground contact and screen orientation. Record intentional design changes as approved variants, not silent edits.
+
+Generated projects include `characters/_template/character.json`. Copy it into `characters/<character-id>/character.json`, edit all template values, then add the definition path to the character registry. Run:
+
+```bash
+python tools/validate_characters.py projects/<project-id>
+```
+
+The validator checks metadata and project-contained paths only. It does not prove that a rig works or an asset loads. Those require actual runtime tests and inspected preview frames.
+
 ## 11. Parallel work and project state
 
 Plan the full production before parallel execution. Independent tasks such as character design, environment assets, and audio preparation may run in parallel when dependencies and output paths are clear.
