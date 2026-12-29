@@ -7,7 +7,8 @@
     "compositions": "remotion compositions src/remotion/index.tsx",
     "studio": "remotion studio src/remotion/index.tsx",
     "render": "remotion render src/remotion/index.tsx ThreeDScene renders/final/final-16x9.mp4",
-    "render:all": "node tools/render_all.mjs"
+    "render:all": "node tools/render_all.mjs",
+    "render:gsap-test": "remotion render src/remotion/index.tsx GsapTimelineIntegrationTest renders/preview/gsap-timeline.mp4"
   },
   "dependencies": {
     "@react-three/fiber": "9.1.2",
@@ -16,7 +17,8 @@
     "react": "19.0.0",
     "react-dom": "19.0.0",
     "remotion": "4.0.552",
-    "three": "0.171.0"
+    "three": "0.171.0",
+    "gsap": "3.13.0"
   },
   "devDependencies": {
     "@types/react": "19.0.10",
