@@ -38,7 +38,8 @@ The discovery mechanism differs between agent products. This repository intentio
 | Shot Director skill (bundled) | Cinematography | Plan shots and camera language; return a shot plan for Three.js implementation |
 | Blocky Story Animation (bundled adapter) | Story production | Character sheets, expressive faces, beat-timed gestures, camera tracking, sound planning and QA from the supplied Roblox-style package |
 | Style Sampling | Visual development | Analyze permitted references and create a consistent visual direction |
-| Reverse Any Video | Reference analysis | Extract shot structure, pacing, and visual patterns from a supplied reference |
+| Universal Video Reference Analysis (bundled) | Reference analysis | Analyze accessible user-provided video files or public URLs; create timestamped shot and style blueprints with explicit access and evidence limits |
+| Reverse Any Video | Optional reference analysis | Use only when its actual skill file and dependencies are available; do not assume universal URL access |
 | Still-to-Film | Motion development | Propose motion from still-image references |
 | Viral Animated Shorts 3D (bundled) | Short-form storytelling | Build original 2D-character-in-3D shorts with reference measurement and visual QA |
 | Hyperframes | Composition support | Use only if its capabilities fit the verified Remotion/compositing workflow |
