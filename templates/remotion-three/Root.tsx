@@ -2,7 +2,8 @@ import React from "react";
 import {Composition} from "remotion";
 import {ThreeScene} from "./ThreeScene";
 
-const DURATIONS = {30: 300, 60: 600} as const;
+export const DURATION_SECONDS = 10;
+const DURATIONS = {30: DURATION_SECONDS * 30, 60: DURATION_SECONDS * 60} as const;
 
 export const RemotionRoot: React.FC = () => (
   <>
