@@ -284,3 +284,7 @@ Summarize what was created, actual tools and versions used, output path and medi
 ## Production task orchestration
 
 Use `.agents/skills/animation-orchestrator/SKILL.md` as the coordinator's role definition and `docs/production-orchestrator.md` as the task-state contract. Initialize a project state by copying `templates/production-state.example.json` to `production/state.json` and adapting its tasks to the approved brief. Run `python tools/production_orchestrator.py validate`, `status`, and `ready` from the repository root. The CLI validates the dependency graph and reports eligible tasks; it does not execute external tools or agents. Update state only after inspecting actual artifacts. On resume, verify outputs for every task marked completed.
+
+## Project workspace generation
+
+When starting a new animation, use `python tools/create_project.py` to create a project workspace from the canonical templates. Read `docs/project-generator.md` for arguments and generated layout. The generator creates scaffolding only; it does not create assets, install tools, or render video. After generation, inspect the project's brief and configuration, verify the actual tool inventory, and pass its state file explicitly to the production orchestrator, for example: `python tools/production_orchestrator.py validate --state projects/<project-id>/production/state.json`.
