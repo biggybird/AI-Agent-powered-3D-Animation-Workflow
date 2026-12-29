@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "description": "Pinned source repositories for the bulk skill importer. Add verified sources here; use immutable commit SHAs for reproducible imports.",
+  "sources": [
+    {
+      "repository": "CloudAI-X/threejs-skills",
+      "ref": "0e181866f095b5f06d005133876e926515390d95",
+      "skills_root": "skills",
+      "include": [],
+      "exclude": [],
+      "target_prefix": ""
+    }
+  ]
+}
