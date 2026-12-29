@@ -1,5 +1,5 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "project_id": "my-animation",
   "updated_at": null,
   "current_stage": "creative",
@@ -17,6 +17,14 @@
       "acceptance_criteria": [
         "Brief records premise, audience, duration, style, format and constraints"
       ],
+      "approval": {
+        "required": false,
+        "status": "not_required",
+        "decided_by": null,
+        "decided_at": null,
+        "note": "Brief is reviewed during story approval; no separate checkpoint"
+      },
+      "evidence": [],
       "notes": ""
     },
     {
@@ -37,6 +45,14 @@
       "acceptance_criteria": [
         "Script and storyboard cover the complete planned duration"
       ],
+      "approval": {
+        "required": true,
+        "status": "pending",
+        "decided_by": null,
+        "decided_at": null,
+        "note": "Story/storyboard approval checkpoint"
+      },
+      "evidence": [],
       "notes": ""
     },
     {
@@ -58,6 +74,14 @@
       "acceptance_criteria": [
         "Every referenced asset has a verified source/export path and format"
       ],
+      "approval": {
+        "required": true,
+        "status": "pending",
+        "decided_by": null,
+        "decided_at": null,
+        "note": "Character design and visual identity approval checkpoint"
+      },
+      "evidence": [],
       "notes": ""
     },
     {
@@ -80,6 +104,14 @@
       "acceptance_criteria": [
         "Every shot has purpose, framing, duration, camera behavior and continuity notes"
       ],
+      "approval": {
+        "required": false,
+        "status": "not_required",
+        "decided_by": null,
+        "decided_at": null,
+        "note": "Approved as part of the storyboard and preview review"
+      },
+      "evidence": [],
       "notes": ""
     },
     {
@@ -102,6 +134,14 @@
       "acceptance_criteria": [
         "Representative timestamps render without timing or continuity defects"
       ],
+      "approval": {
+        "required": false,
+        "status": "not_required",
+        "decided_by": null,
+        "decided_at": null,
+        "note": "Validated through preview review"
+      },
+      "evidence": [],
       "notes": ""
     },
     {
@@ -123,6 +163,14 @@
       "acceptance_criteria": [
         "Preview is inspected before final render; final render matches configured media settings"
       ],
+      "approval": {
+        "required": true,
+        "status": "pending",
+        "decided_by": null,
+        "decided_at": null,
+        "note": "First preview approval checkpoint"
+      },
+      "evidence": [],
       "notes": ""
     },
     {
@@ -143,6 +191,14 @@
       "acceptance_criteria": [
         "Final file opens; metadata, visual, audio and delivery checks are recorded"
       ],
+      "approval": {
+        "required": true,
+        "status": "pending",
+        "decided_by": null,
+        "decided_at": null,
+        "note": "Final delivery approval checkpoint"
+      },
+      "evidence": [],
       "notes": ""
     }
   ]

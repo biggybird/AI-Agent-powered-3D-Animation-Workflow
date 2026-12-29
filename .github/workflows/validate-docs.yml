@@ -1,0 +1,28 @@
+name: Validate documentation
+
+on:
+  push:
+    paths:
+      - "tools/validate_docs.py"
+      - "**/*.md"
+      - ".github/workflows/validate-docs.yml"
+  pull_request:
+    paths:
+      - "tools/validate_docs.py"
+      - "**/*.md"
+      - ".github/workflows/validate-docs.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate Markdown links and duplicate paragraphs
+        run: python tools/validate_docs.py

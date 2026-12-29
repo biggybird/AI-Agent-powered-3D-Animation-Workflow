@@ -29,7 +29,7 @@ The generator creates a folder under `projects/<name>/` by default. Use `--proje
 - `project.config.json`: project, style, video and pipeline configuration, including output formats.
 - `production/brief.md`, `assumptions.md`, `tool-inventory.md`: production planning.
 - `production/story.md`, `script.md`, `shot-list.md`: creative documents.
-- `production/state.json`: seven-stage task graph for the orchestrator.
+- `production/state.json`: seven-stage task graph for the orchestrator using schema version 2, including approval state and evidence fields. See [Production orchestrator contract](production-orchestrator.md) and [Stage handoff contracts](stage-contracts.md).
 - `production/asset-manifest.json`, `character-registry.json`: structured registries.
 - `production/storyboard/`, `production/qa/`: storyboard and QA spaces.
 - `characters/_template/character.json`: canonical starter definition for each recurring character.

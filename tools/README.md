@@ -64,3 +64,17 @@ It uses only the Python standard library and checks:
 - Import manifest JSON structure, repository identifiers, pinned 40-character commit SHAs and safe skill roots.
 
 GitHub Actions runs the same validator on relevant pushes, pull requests and manual dispatches. Warnings are reported separately from errors; the default CI policy fails on errors.
+
+
+## Preflight, orchestrator and docs validation
+
+```bash
+python tools/preflight.py
+python tools/production_orchestrator.py validate --state projects/<id>/production/state.json
+python tools/test_production_orchestrator.py
+python tools/validate_docs.py
+```
+
+- `preflight.py` checks repository integrity, pinned runtime dependencies, required skills and external tool availability, and optionally a generated project.
+- `production_orchestrator.py` validates the v2 task graph, enforces approvals, records evidence when completing tasks and verifies completed artifacts.
+- `validate_docs.py` checks local Markdown links, duplicated paragraphs and literal escaped headings across repository documentation.

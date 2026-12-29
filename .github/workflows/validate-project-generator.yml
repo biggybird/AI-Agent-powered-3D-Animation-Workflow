@@ -6,6 +6,9 @@ on:
       - "tools/create_project.py"
       - "templates/project.config.example.json"
       - "templates/production-state.example.json"
+      - "templates/production-state.schema.json"
+      - "tools/production_orchestrator.py"
+      - "tools/preflight.py"
       - "templates/character-template.json"
       - "templates/asset-manifest.example.json"
       - "templates/visual-qa-report.example.json"
@@ -19,6 +22,9 @@ on:
       - "tools/create_project.py"
       - "templates/project.config.example.json"
       - "templates/production-state.example.json"
+      - "templates/production-state.schema.json"
+      - "tools/production_orchestrator.py"
+      - "tools/preflight.py"
       - "templates/character-template.json"
       - "templates/asset-manifest.example.json"
       - "templates/remotion-three/**"
@@ -74,6 +80,8 @@ jobs:
           python tools/validate_animation_library.py "$RUNNER_TEMP/projects/ci-test-project"
           test -f "$RUNNER_TEMP/projects/ci-test-project/src/animation/StickFigure.tsx"
           test -f "$RUNNER_TEMP/projects/ci-test-project/src/animation/clips.ts"
+          python tools/production_orchestrator.py validate --state "$RUNNER_TEMP/projects/ci-test-project/production/state.json"
+          python tools/preflight.py --project "$RUNNER_TEMP/projects/ci-test-project" --skip-external
       - name: Confirm overwrite protection
         run: |
           if python tools/create_project.py --name ci-test-project --title "Should Not Overwrite" --projects-dir "$RUNNER_TEMP/projects"; then

@@ -3,7 +3,7 @@
 
 **Repository:** https://github.com/biggybird/AI-Agent-powered-3D-Animation-Workflow  
 **Snapshot date:** 29 December 2026  
-**Status:** P1.4 merged; P1.5 GSAP integration is implemented in PR #2 and awaiting CI verification. The workflow is still not self-sufficient end to end.
+**Status:** P1.4 and P1.5 are merged and CI-verified; workflow enforcement (Phase 0/Phase 1) is implemented and validated locally, awaiting CI. The workflow is still not self-sufficient end to end.
 
 ---
 
@@ -134,17 +134,18 @@ Blender and Blender Python are not part of the intended production path.
 | Area | Current status |
 |---|---|
 | Project generation | Implemented |
-| Production task-graph / readiness validation | Implemented, but not a full execution engine |
+| Production task-graph / readiness validation | Implemented; `complete`/`approve`/`verify` enforce evidence, outputs and approvals, but it is not a full execution engine |
 | Three.js + Remotion rendering | Working in CI |
 | Landscape, portrait, and square formats | Implemented and verified in PR runtime CI |
 | 30fps and 60fps output variants | Implemented in runtime workflow |
 | Rigged GLB animation render | Demonstrated with a pinned Fox fixture |
 | Sculta-generated rigged character | Not demonstrated |
-| GSAP integration | Not yet integrated into runtime dependencies and proven |
+| GSAP integration | Implemented and CI-verified (PR #2): pinned 3.13.0 with deterministic frame seeking |
 | Autonomous Shot Director execution | Not yet proven as an executed stage |
 | Prompt-to-video autonomous production | Not yet proven end to end |
 | Reproducible npm installation | Implemented and merged; PR CI verified template and generated-project `npm ci` |
 | Automated visual-quality approval | Incomplete; current checks are mostly technical |
+| Environment preflight (`tools/preflight.py`) | Implemented; reports tool, dependency and skill readiness before production |
 
 ### Important implementation detail
 
@@ -251,26 +252,7 @@ Tasks:
 - Define stage input/output contracts and artifact locations.
 - Make the agent execute the stages in order.
 - Persist stage results, logs, and failure states.
-- Pass validated outputs fro### P1.5: Real GSAP integration — IMPLEMENTED; CI VERIFICATION IN PROGRESS
-
-**Goal:** Prove GSAP is part of the actual animation pipeline, not merely named in instructions.
-
-**Implementation in PR #2:**
-- Pinned GSAP `3.13.0` in `templates/runtime/package.json`; GitHub Actions generated the matching lockfile and verified clean `npm ci`.
-- Added `templates/remotion-three/GsapTimelineScene.tsx`, a real GSAP timeline controlling a Three.js object.
-- Registered `GsapTimelineIntegrationTest` in the Remotion root.
-- Timeline is paused and sought from absolute Remotion frame/FPS using `totalProgress`; it does not rely on wall-clock playback or the GSAP ticker.
-- Added a CI test that renders the composition twice, compares decoded sample-frame hashes across runs, checks that the animation changes over time, and verifies MP4 metadata.
-- Added `docs/gsap-remotion-integration.md` and expanded `docs/render-bridge.md`.
-
-**PR:** https://github.com/biggybird/AI-Agent-powered-3D-Animation-Workflow/pull/2
-
-**CI failure and fix:** The first GSAP runtime check failed because `tools/create_demo.py` overwrites the generated template `Root.tsx` with `examples/glowing-orb-demo/Root.tsx`, which did not register `GsapTimelineIntegrationTest`. The demo root now imports `GsapTimelineScene` and registers the integration composition. A fresh PR check must verify composition discovery and rendering before P1.5 can be marked complete.
-
-
-**Acceptance criteria:** Pinned dependency and lockfile, clean install, deterministic frame seeking, real Remotion render, repeat-render sample comparison, and successful CI. Do not mark complete until the latest PR checks pass and the rendered evidence is reviewed.
-
-m one stage to the next.
+- Pass validated outputs from one stage to the next.
 - Prevent later stages from claiming success when an upstream stage failed or was skipped.
 
 Acceptance criteria:
@@ -392,12 +374,13 @@ The project has completed important foundational work:
 - Three.js runtime compatibility policy documented.
 - A real rigged GLB animation path demonstrated through Three.js and Remotion.
 - Generator configuration behavior improved for duration and preset formats.
+- Documentation consistency fixed and guarded by `tools/validate_docs.py`.
+- Production state schema v2, orchestrator `start`/`approve`/`complete`/`verify` enforcement and `tools/preflight.py` added and tested.
 
 The next near-term priorities are:
-1. Complete P1.5 by passing and reviewing GSAP integration CI.
-2. Build P1.6 Character Acting & Performance System to improve gaze, staging, and natural movement.
-3. Build the autonomous stage executor and asset/shot handoffs.
-4. Prove the complete prompt-to-video workflow with inspectable evidence.
-5. Add meaningful visual QA, recovery, and a permanent public demo.
+1. Build P1.6 Character Acting & Performance System to improve gaze, staging, and natural movement.
+2. Build stage execution and asset/shot handoffs on top of the enforcement CLI.
+3. Prove the complete prompt-to-video workflow with inspectable evidence.
+4. Add meaningful visual QA, recovery, and a permanent public demo.
 
 **Overall verdict:** The repository has a credible technical foundation and useful working components. It is not yet self-sufficient. The key transition is from a documented collection of tools and skills to an agent that reliably executes the entire production pipeline and proves the result.

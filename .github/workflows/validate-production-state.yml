@@ -4,12 +4,18 @@ on:
   push:
     paths:
       - "tools/production_orchestrator.py"
+      - "tools/test_production_orchestrator.py"
+      - "tools/preflight.py"
       - "templates/production-state.example.json"
+      - "templates/production-state.schema.json"
       - ".github/workflows/validate-production-state.yml"
   pull_request:
     paths:
       - "tools/production_orchestrator.py"
+      - "tools/test_production_orchestrator.py"
+      - "tools/preflight.py"
       - "templates/production-state.example.json"
+      - "templates/production-state.schema.json"
       - ".github/workflows/validate-production-state.yml"
   workflow_dispatch:
 
@@ -28,3 +34,7 @@ jobs:
           python-version: "3.12"
       - name: Validate example production graph
         run: python tools/production_orchestrator.py validate --state templates/production-state.example.json
+      - name: Test orchestrator enforcement
+        run: python tools/test_production_orchestrator.py
+      - name: Run repository preflight
+        run: python tools/preflight.py --skip-external

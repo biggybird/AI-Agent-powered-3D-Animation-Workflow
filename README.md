@@ -33,7 +33,7 @@ Read bundled skills directly from `.agents/skills/`. These are instructions, not
 
 ## Department structure
 
-Production is organized into five departments, followed by a cross-department QA and delivery gate:
+Production is organized into five production departments, followed by a cross-department QA and delivery gate (six departments in total):
 
 1. **Creative:** story development, brainstorming, character design, viral shorts.
 2. **Asset:** Sculta, Three.js fundamentals, geometry, materials, loaders, asset pipeline.
@@ -120,6 +120,16 @@ python tools/create_project.py --name robot-space-garden --title "Robot in the S
 ```
 
 See [Project generator documentation](docs/project-generator.md). The generator creates configuration, planning documents, registries, folders and the initial task graph; it does not create assets, install tools or render video.
+
+## Preflight and workflow enforcement
+
+Before production, run the repository and project preflight checks:
+
+```bash
+python tools/preflight.py --project projects/<project-id>
+```
+
+The production orchestrator enforces the task graph instead of trusting prose status: `start` moves a ready task to in-progress, `approve` records required checkpoints, `complete` records output evidence with SHA-256 hashes or directory file counts, and `verify` detects missing or changed artifacts. See [Preflight](docs/preflight.md), [Production orchestrator contract](docs/production-orchestrator.md) and [Stage handoff contracts](docs/stage-contracts.md).
 
 ## Asset integration
 

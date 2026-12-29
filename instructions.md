@@ -101,7 +101,7 @@ Before production:
 5. Inspect actual package versions, runtimes, commands, APIs, export formats, and available examples.
 6. Check whether Sculta exports an asset format that the selected Three.js pipeline can load.
 7. Verify how Three.js scenes will be rendered or captured by Remotion.
-8. Record verified capabilities, versions, limitations, and test results in `production/tool-inventory.md`.
+8. Run `python tools/preflight.py --project <project-dir>` for repository, dependency-pin and tool checks, then record verified capabilities, versions, limitations, and test results in `production/tool-inventory.md`. Run the actual Sculta and render handoff tests as well; preflight does not replace them.
 
 Do not assume that a named skill exists just because it is listed in this repository. Prefer installed tools and skills. If a required tool is unavailable, report the blocker and ask before changing the pipeline or installing anything.
 
@@ -155,7 +155,7 @@ Use Sculta for character shapes, proportions, visual details, and reusable 3D ch
 7. Record stable identity traits, proportions, palette, materials, rig interface, and approved variants in `character.json` and `identity.md`.
 8. Preserve character identity across shots and future episodes.
 
-If Sculta is not installed, report the missing dependency. If it cannot export a compatible asset, do not silently fabricate a successful handoff. Explain the limitation and propose a tested alternative for approval. Sculta's bundled skill currently documents static geometry only, not skeletal rigging or animation. For a rigged character, use a separately verified source and follow `docs/asset-integration.md`; the Khronos Fox integration test in `docs/character-integration-test.md` validates the imported skinned-GLB animation/render path, not Sculta rigging.If Sculta is not installed, report the missing dependency. If it cannot export a compatible asset, do not silently fabricate a successful handoff. Explain the limitation and propose a tested alternative for approval.
+If Sculta is not installed, report the missing dependency. If it cannot export a compatible asset, do not silently fabricate a successful handoff. Explain the limitation and propose a tested alternative for approval. Sculta's bundled skill currently documents static geometry only, not skeletal rigging or animation. For a rigged character, use a separately verified source and follow `docs/asset-integration.md`; the Khronos Fox integration test in `docs/character-integration-test.md` validates the imported skinned-GLB animation/render path, not Sculta rigging.
 
 ## 6. Build the 3D world with Three.js
 
@@ -262,7 +262,7 @@ Plan the full production before parallel execution. Independent tasks such as ch
 
 Every task must have a stable ID, owner, inputs, outputs, dependencies, status, and acceptance criteria. Do not allow workers to overwrite the same files. Integrate outputs through a coordinator.
 
-Persist progress in `production/state.json`. On resume, inspect the actual files and verify recorded completed tasks before continuing.
+Persist progress in `production/state.json` using schema version 2 (`templates/production-state.schema.json`). Use the orchestrator to enforce the contract: `start` a ready task, `approve` required checkpoints, `complete` only after inspecting artifacts (this records output evidence and SHA-256 hashes), and `verify` on resume or before delivery. On resume, inspect the actual files and reconcile any missing or changed evidence before continuing.
 
 ## 12. Autonomy and approvals
 
@@ -272,6 +272,8 @@ Default to hybrid autonomy:
 - ask for approval of character design and visual identity;
 - ask for approval of the first scene or preview;
 - ask before final publishing or public sharing.
+
+Record approvals in the task graph with `python tools/production_orchestrator.py approve <task-id> --state <state-path> --by "<name>" --note "<decision>"`. A task with a required approval cannot be completed until its approval status is `approved`.
 
 Never install dependencies, spend money, overwrite user files, or perform destructive/public actions without permission.
 
@@ -312,12 +314,14 @@ Summarize what was created, actual tools and versions used, output path and medi
 
 ## Production task orchestration
 
-Use `.agents/skills/animation-orchestrator/SKILL.md` as the coordinator's role definition and `docs/production-orchestrator.md` as the task-state contract. Initialize a project state by copying `templates/production-state.example.json` to `production/state.json` and adapting its tasks to the approved brief. Run `python tools/production_orchestrator.py validate`, `status`, and `ready` from the repository root. The CLI validates the dependency graph and reports eligible tasks; it does not execute external tools or agents. Update state only after inspecting actual artifacts. On resume, verify outputs for every task marked completed.
+Use `.agents/skills/animation-orchestrator/SKILL.md` as the coordinator's role definition and `docs/production-orchestrator.md` as the task-state contract. Initialize a project state by copying `templates/production-state.example.json` to `production/state.json` and adapting its tasks to the approved brief. Run `python tools/production_orchestrator.py validate`, `status`, `ready`, `start`, `approve`, `complete`, and `verify` against the project state file. The CLI validates the dependency graph, enforces approvals and non-empty outputs, records file/directory evidence, and detects post-completion changes; it does not execute external tools or agents. Update state only after inspecting actual artifacts. On resume, run `verify` before continuing. Stage handoff paths and approval checkpoints are defined in `docs/stage-contracts.md`; the CLI is documented in `docs/production-orchestrator.md`.
 
 ## Project workspace generation
 
 When starting a new animation, use `python tools/create_project.py` to create a project workspace from the canonical templates. Read `docs/project-generator.md` for arguments and generated layout. The generator creates scaffolding only; it does not create assets, install tools, or render video. After generation, inspect the project's brief and configuration, verify the actual tool inventory, and pass its state file explicitly to the production orchestrator, for example: `python tools/production_orchestrator.py validate --state projects/<project-id>/production/state.json`.
-\n## Visual QA release gate\n\nUse `.agents/skills/visual-qa/SKILL.md` and `docs/visual-qa.md` before approving a preview or final render. Generated projects contain `production/qa/visual-report.json`. Review diagnostic frames and the full preview, record frame/motion checks and findings, then run `python tools/validate_visual_qa.py projects/<project-id>`. Add `--probe` to inspect video metadata with ffprobe. The validator does not inspect pixels or judge visual quality; never mark a review passed unless the referenced images and video were actually inspected.\n
+## Visual QA release gate
+
+Use `.agents/skills/visual-qa/SKILL.md` and `docs/visual-qa.md` before approving a preview or final render. Generated projects contain `production/qa/visual-report.json`. Review diagnostic frames and the full preview, record frame/motion checks and findings, then run `python tools/validate_visual_qa.py projects/<project-id>`. Add `--probe` to inspect video metadata with ffprobe. The validator does not inspect pixels or judge visual quality; never mark a review passed unless the referenced images and video were actually inspected.
 ## End-to-end demonstration project
 
 Use the reproducible Glowing Orb demonstration to exercise the frame-sampled character library and the Three.js/Remotion composition path:

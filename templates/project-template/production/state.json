@@ -1,9 +1,205 @@
 {
-  "stage": "intake",
-  "status": "not-started",
-  "last_updated": null,
-  "approved_checkpoints": [],
-  "tasks": [],
-  "blockers": [],
-  "next_action": "Analyze the creative brief and inspect available tools."
+  "schema_version": 2,
+  "project_id": "my-animation",
+  "updated_at": null,
+  "current_stage": "creative",
+  "tasks": [
+    {
+      "id": "creative-brief",
+      "department": "Creative",
+      "title": "Create and approve the production brief",
+      "status": "pending",
+      "depends_on": [],
+      "inputs": [],
+      "outputs": [
+        "production/brief.md"
+      ],
+      "acceptance_criteria": [
+        "Brief records premise, audience, duration, style, format and constraints"
+      ],
+      "approval": {
+        "required": false,
+        "status": "not_required",
+        "decided_by": null,
+        "decided_at": null,
+        "note": "Brief is reviewed during story approval; no separate checkpoint"
+      },
+      "evidence": [],
+      "notes": ""
+    },
+    {
+      "id": "creative-storyboard",
+      "department": "Creative",
+      "title": "Create script and storyboard",
+      "status": "pending",
+      "depends_on": [
+        "creative-brief"
+      ],
+      "inputs": [
+        "production/brief.md"
+      ],
+      "outputs": [
+        "production/script.md",
+        "production/storyboard/"
+      ],
+      "acceptance_criteria": [
+        "Script and storyboard cover the complete planned duration"
+      ],
+      "approval": {
+        "required": true,
+        "status": "pending",
+        "decided_by": null,
+        "decided_at": null,
+        "note": "Story/storyboard approval checkpoint"
+      },
+      "evidence": [],
+      "notes": ""
+    },
+    {
+      "id": "asset-build",
+      "department": "Asset",
+      "title": "Create and validate characters, props and environments",
+      "status": "pending",
+      "depends_on": [
+        "creative-storyboard"
+      ],
+      "inputs": [
+        "production/brief.md",
+        "production/storyboard/"
+      ],
+      "outputs": [
+        "production/asset-manifest.json",
+        "assets/"
+      ],
+      "acceptance_criteria": [
+        "Every referenced asset has a verified source/export path and format"
+      ],
+      "approval": {
+        "required": true,
+        "status": "pending",
+        "decided_by": null,
+        "decided_at": null,
+        "note": "Character design and visual identity approval checkpoint"
+      },
+      "evidence": [],
+      "notes": ""
+    },
+    {
+      "id": "cinematography",
+      "department": "Cinematography",
+      "title": "Create shot and camera plans",
+      "status": "pending",
+      "depends_on": [
+        "creative-storyboard",
+        "asset-build"
+      ],
+      "inputs": [
+        "production/storyboard/",
+        "production/asset-manifest.json"
+      ],
+      "outputs": [
+        "production/shot-list.md",
+        "production/camera-plan.md"
+      ],
+      "acceptance_criteria": [
+        "Every shot has purpose, framing, duration, camera behavior and continuity notes"
+      ],
+      "approval": {
+        "required": false,
+        "status": "not_required",
+        "decided_by": null,
+        "decided_at": null,
+        "note": "Approved as part of the storyboard and preview review"
+      },
+      "evidence": [],
+      "notes": ""
+    },
+    {
+      "id": "animation",
+      "department": "Animation",
+      "title": "Implement and test shot animation",
+      "status": "pending",
+      "depends_on": [
+        "asset-build",
+        "cinematography"
+      ],
+      "inputs": [
+        "production/asset-manifest.json",
+        "production/shot-list.md"
+      ],
+      "outputs": [
+        "src/animation/",
+        "production/animation-cues.json"
+      ],
+      "acceptance_criteria": [
+        "Representative timestamps render without timing or continuity defects"
+      ],
+      "approval": {
+        "required": false,
+        "status": "not_required",
+        "decided_by": null,
+        "decided_at": null,
+        "note": "Validated through preview review"
+      },
+      "evidence": [],
+      "notes": ""
+    },
+    {
+      "id": "post-production",
+      "department": "Post-production",
+      "title": "Assemble preview and final composition",
+      "status": "pending",
+      "depends_on": [
+        "animation"
+      ],
+      "inputs": [
+        "src/animation/",
+        "production/shot-list.md"
+      ],
+      "outputs": [
+        "renders/preview.mp4",
+        "renders/final.mp4"
+      ],
+      "acceptance_criteria": [
+        "Preview is inspected before final render; final render matches configured media settings"
+      ],
+      "approval": {
+        "required": true,
+        "status": "pending",
+        "decided_by": null,
+        "decided_at": null,
+        "note": "First preview approval checkpoint"
+      },
+      "evidence": [],
+      "notes": ""
+    },
+    {
+      "id": "qa-delivery",
+      "department": "QA & Delivery",
+      "title": "Verify final media and package editable project",
+      "status": "pending",
+      "depends_on": [
+        "post-production"
+      ],
+      "inputs": [
+        "renders/final.mp4"
+      ],
+      "outputs": [
+        "production/qa/technical-report.md",
+        "production/completion-report.md"
+      ],
+      "acceptance_criteria": [
+        "Final file opens; metadata, visual, audio and delivery checks are recorded"
+      ],
+      "approval": {
+        "required": true,
+        "status": "pending",
+        "decided_by": null,
+        "decided_at": null,
+        "note": "Final delivery approval checkpoint"
+      },
+      "evidence": [],
+      "notes": ""
+    }
+  ]
 }
