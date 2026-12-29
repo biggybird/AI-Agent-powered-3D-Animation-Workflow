@@ -1,0 +1,171 @@
+#!/usr/bin/env python3
+"""Create a structured animation project from repository templates."""
+from __future__ import annotations
+
+import argparse
+import json
+import re
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+SLUG_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
+STYLES = {"3d-cartoon", "anime-inspired", "stickman-3d-world", "low-poly", "realistic"}
+
+
+def read_json(path: Path) -> dict:
+    try:
+        return json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as exc:
+        raise ValueError(f"Cannot read template {path}: {exc}") from exc
+
+
+def write_text(path: Path, content: str) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(content.rstrip() + "\n", encoding="utf-8")
+
+
+def build_parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--name", required=True, help="Project folder slug, e.g. robot-space-garden")
+    parser.add_argument("--title", required=True, help="Human-readable project title")
+    parser.add_argument("--description", default="", help="One-sentence project premise")
+    parser.add_argument("--style", choices=sorted(STYLES), default="3d-cartoon")
+    parser.add_argument("--duration", type=int, default=30, help="Target duration in seconds")
+    parser.add_argument("--fps", type=int, default=30)
+    parser.add_argument("--width", type=int, default=1920)
+    parser.add_argument("--height", type=int, default=1080)
+    parser.add_argument("--projects-dir", type=Path, default=ROOT / "projects")
+    parser.add_argument("--force", action="store_true", help="Allow creation inside an existing empty directory only")
+    return parser
+
+
+def main() -> int:
+    args = build_parser().parse_args()
+    if not SLUG_RE.fullmatch(args.name):
+        print("ERROR: --name must be a lowercase kebab-case slug.", file=sys.stderr)
+        return 2
+    if args.duration < 1 or args.fps < 1 or args.width < 1 or args.height < 1:
+        print("ERROR: duration, FPS, width and height must all be positive integers.", file=sys.stderr)
+        return 2
+
+    project_dir = args.projects_dir.resolve() / args.name
+    if project_dir.exists():
+        if not args.force:
+            print(f"ERROR: {project_dir} already exists. Choose another name or inspect it; use --force only for an empty directory.", file=sys.stderr)
+            return 2
+        if not project_dir.is_dir() or any(project_dir.iterdir()):
+            print(f"ERROR: --force will not overwrite a non-empty directory: {project_dir}", file=sys.stderr)
+            return 2
+
+    try:
+        config = read_json(ROOT / "templates" / "project.config.example.json")
+        state = read_json(ROOT / "templates" / "production-state.example.json")
+    except ValueError as exc:
+        print(f"ERROR: {exc}", file=sys.stderr)
+        return 2
+
+    config["project"].update({"name": args.name, "description": args.description, "title": args.title})
+    config["style"].update({"pack": args.style, "selection": "manual", "manual_override": True})
+    config["video"].update({
+        "width": args.width, "height": args.height, "fps": args.fps,
+        "aspect_ratio": f"{args.width}:{args.height}",
+        "duration_seconds": args.duration,
+    })
+    state["project_id"] = args.name
+
+    try:
+        project_dir.mkdir(parents=True, exist_ok=True)
+        (project_dir / "production" / "storyboard").mkdir(parents=True)
+        (project_dir / "production" / "qa").mkdir(parents=True)
+        (project_dir / "characters").mkdir()
+        (project_dir / "assets").mkdir()
+        (project_dir / "src" / "scenes").mkdir(parents=True)
+        (project_dir / "src" / "animation").mkdir(parents=True)
+        (project_dir / "renders" / "preview").mkdir(parents=True)
+        (project_dir / "renders" / "final").mkdir(parents=True)
+
+        write_text(project_dir / "README.md", f"""# {args.title}
+
+{args.description or "Production workspace generated from AI-Agent-powered-3D-Animation-Workflow."}
+
+## Start here
+
+1. Read `project.config.json` and `production/brief.md`.
+2. Complete `production/tool-inventory.md` after checking actual runtimes and versions.
+3. Follow the repository root `instructions.md` and relevant specialist skills.
+4. Track tasks in `production/state.json`; do not mark outputs complete until inspected.
+5. Render and inspect a preview before final delivery.
+
+This workspace contains planning scaffolds, not generated characters, scenes, or renders.
+""")
+        write_text(project_dir / "project.config.json", json.dumps(config, indent=2))
+        write_text(project_dir / "production" / "state.json", json.dumps(state, indent=2))
+        write_text(project_dir / "production" / "brief.md", f"""# Production brief: {args.title}
+
+- **Project ID:** {args.name}
+- **Premise:** {args.description or "[To be developed]"}
+- **Visual style:** {args.style}
+- **Target duration:** {args.duration} seconds
+- **Frame rate:** {args.fps} FPS
+- **Resolution:** {args.width} × {args.height}
+- **Aspect ratio:** {args.width}:{args.height}
+- **Pipeline:** Sculta → Three.js → Shot Director → GSAP + Three.js → Remotion
+
+## Story and audience
+
+[Define the intended audience, story, tone, language and emotional arc.]
+
+## Characters and locations
+
+[List characters, locations and recurring props.]
+
+## Constraints and approvals
+
+- No Blender or Blender Python.
+- Verify tool availability and asset-format compatibility before production.
+- Obtain configured approvals before visual identity, preview and final delivery.
+- Do not install dependencies or use paid services without permission.
+""")
+        write_text(project_dir / "production" / "assumptions.md", """# Production assumptions
+
+Record every default or unresolved detail here. Distinguish confirmed user decisions from assumptions. Ask only when a missing detail blocks production.
+""")
+        write_text(project_dir / "production" / "tool-inventory.md", """# Tool inventory
+
+Record only verified environment facts.
+
+| Tool | Available? | Version | Invocation/interface verified? | Test evidence | Limitations |
+|---|---|---|---|---|---|
+| Sculta | Not checked | | | | |
+| Three.js | Not checked | | | | |
+| GSAP | Not checked | | | | |
+| Remotion | Not checked | | | | |
+| Shot Director skill | Check local skill files | | | | |
+""")
+        write_text(project_dir / "production" / "story.md", "# Story\n\n[Develop the story after reviewing the brief.]")
+        write_text(project_dir / "production" / "script.md", "# Script\n\n[Write dialogue, narration and action beats.]")
+        write_text(project_dir / "production" / "shot-list.md", "# Shot list\n\n[Populate after storyboard and Shot Director review.]")
+        write_text(project_dir / "production" / "asset-manifest.json", json.dumps({"assets": []}, indent=2))
+        write_text(project_dir / "production" / "character-registry.json", json.dumps({"characters": []}, indent=2))
+        write_text(project_dir / "production" / "qa" / "technical-report.md", "# Technical QA report\n\nStatus: not run. Record evidence for each check.")
+        write_text(project_dir / "production" / "completion-report.md", "# Completion report\n\nStatus: not started.")
+        write_text(project_dir / "production" / "storyboard" / "README.md", "# Storyboard\n\nAdd storyboard frames and shot references here.")
+        write_text(project_dir / "characters" / "README.md", "# Characters\n\nStore canonical character sources and verified exports in one folder per character.")
+        write_text(project_dir / "assets" / "README.md", "# Assets\n\nStore reusable props, environments, textures and verified exports here.")
+        write_text(project_dir / "src" / "README.md", "# Source\n\nThree.js scene and animation source belongs here after runtime setup.")
+        write_text(project_dir / "renders" / "README.md", "# Renders\n\nPreview and final render directories are intentionally empty until actual renders are produced.")
+    except OSError as exc:
+        print(f"ERROR: Could not create project workspace: {exc}", file=sys.stderr)
+        return 1
+
+    print(f"Created project: {project_dir}")
+    print(f"Style: {args.style} | {args.width}x{args.height} @ {args.fps} FPS | {args.duration}s")
+    print("Created planning documents, asset/source folders, configuration and 7-stage task graph.")
+    print("No assets were generated and no external tools or packages were invoked.")
+    print("Next: inspect production/brief.md, verify tools, then run the repository production orchestrator against this project's state.")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
