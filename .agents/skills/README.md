@@ -104,3 +104,7 @@ The imported packages are routed by `docs/skill-integration-matrix.md`. Use `doc
 | `threejs-textures` | [CloudAI-X/threejs-skills@0e181866f095](https://github.com/CloudAI-X/threejs-skills/tree/0e181866f095b5f06d005133876e926515390d95/skills/threejs-textures) | 1 |
 | `visual-style-direction` | [calesthio/generative-media-skills@8c85352d5d75](https://github.com/calesthio/generative-media-skills/tree/8c85352d5d75d4dcbe58480bd138e37b9742bab1/skills/production/creative-direction/visual-style-direction) | 1 |
 <!-- END AUTO-IMPORTED SKILLS -->
+
+## Production task orchestration
+
+The `animation-orchestrator` skill defines the coordinator role. The executable task-graph helper is `tools/production_orchestrator.py`; its lifecycle and state contract are documented in `docs/production-orchestrator.md`. Initialize `production/state.json` from `templates/production-state.example.json`. The helper validates dependencies and reports task readiness; it does not execute external tools.
