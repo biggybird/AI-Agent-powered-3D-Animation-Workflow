@@ -30,7 +30,7 @@ After dependencies are installed, from the project root:
 ~~~bash
 npx remotion compositions src/remotion/index.tsx
 npx remotion studio src/remotion/index.tsx
-npx remotion render src/remotion/index.tsx ThreeDScene renders/preview/diagnostic.mp4 --frames=0,30,60,90
+npx remotion render src/remotion/index.tsx ThreeDScene renders/preview/diagnostic-frames --frames=0,30,60,90 --image-format=png
 ~~~
 
 The last command renders selected diagnostic frames only. For a complete video, omit --frames and choose an output path under renders/final/.
