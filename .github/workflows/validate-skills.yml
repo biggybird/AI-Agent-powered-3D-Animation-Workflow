@@ -1,0 +1,34 @@
+name: Validate agent skills
+
+on:
+  push:
+    paths:
+      - ".agents/skills/**"
+      - "tools/skill-sources.json"
+      - "tools/validate_skills.py"
+      - ".github/workflows/validate-skills.yml"
+  pull_request:
+    paths:
+      - ".agents/skills/**"
+      - "tools/skill-sources.json"
+      - "tools/validate_skills.py"
+      - ".github/workflows/validate-skills.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Validate skill packages
+        run: python tools/validate_skills.py
