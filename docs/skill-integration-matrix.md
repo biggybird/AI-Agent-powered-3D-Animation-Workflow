@@ -11,7 +11,7 @@ This document defines how the imported specialist packages fit the repository's 
 | Cinematography | `shot-director`, `shot-direction` | `cinematic-shot-direction`, `lighting-direction`, `threejs-lighting` | Approved shot list, camera plan, lighting plan |
 | Scene assembly | `threejs-scene-composition` | `threejs-postprocessing`, `threejs-shaders`, `threejs-performance`, `threejs-loaders` | Reproducible Three.js scene and frame-capture contract |
 | Render bridge | `threejs-remotion-bridge` | `remotion-best-practices`, `remotion-create`, `remotion-render` | Frame-synchronized ThreeCanvas composition, diagnostic frames and repeatability evidence |
-| Animation | `animation`, `threejs-animation` | `performance-direction`, `gsap-core`, `gsap-timeline`, `gsap-utils`, `gsap-performance`; optional GSAP plugins/framework skills as required | Animation cues, deterministic shot timelines |
+| Animation | `animation-library`, `animation`, `threejs-animation` | `performance-direction`, `gsap-core`, `gsap-timeline`, `gsap-utils`, `gsap-performance`; optional GSAP plugins/framework skills as required | Frame-sampled character poses, rig mappings, deterministic shot timelines |
 | Post-production | `audio-and-compositing`, `editing-montage` | `music-supervision-scoring`, `sound-design-foley`, relevant Remotion skills | Edit plan, audio, captions, preview and final render |
 | QA & delivery | `quality-control`, `generated-media-qa` | `threejs-scene-composition`, relevant Remotion render/license skills | Evidence-backed QA report and verified deliverables |
 
