@@ -20,7 +20,7 @@ import {MOTION_LIBRARY, sampleClip, StickFigure} from "../animation";
 const frame = useCurrentFrame();
 const {fps} = useVideoConfig();
 const motion = sampleClip(MOTION_LIBRARY.walk, frame, fps);
-return <StickFigure pose={motion.pose} />;
+return <StickFigure pose={motion.pose} expression={motion.expression} />;
 ~~~
 
 Call React hooks at component top level. Do not call them in helpers or conditions.
@@ -33,7 +33,7 @@ const result = sampleTransition(MOTION_LIBRARY.idle, MOTION_LIBRARY.wave, frame,
 
 ## Rig mapping
 
-StickFigure is a lightweight procedural reference rig. Joint names are stable. A custom GLB character needs an adapter mapping JointPose values to actual bone names and axes. The semantic expression field is a cue for a separate face layer, not a facial rig.
+StickFigure is a lightweight procedural reference rig. Joint names are stable. A custom GLB character needs an adapter mapping JointPose values to actual bone names and axes. The expression field drives a simple procedural eye, mouth and eyebrow layer. It is a lightweight expression system, not detailed facial animation or lip sync.
 
 ## Extension rules
 
