@@ -28,9 +28,13 @@ The generator creates a folder under `projects/<name>/` by default. Use `--proje
 - `production/storyboard/`, `production/qa/`: storyboard and QA spaces.
 - `characters/_template/character.json`: canonical starter definition for each recurring character.
 - `characters/`, `assets/`, `src/`, `renders/`: asset, source and output folders.
+- `src/remotion/`: deterministic Three.js/Remotion starter composition, composition registration and local render config.
+- `public/assets/`: runtime copies of approved assets served by Remotion. Canonical source exports remain under `assets/`.
 
 Copy `characters/_template/` to `characters/<character-id>/`, edit the definition, and register it in `production/character-registry.json`. Validate the registry with `python tools/validate_characters.py projects/<project-id>`. See [Character production system](character-system.md).
 
 The generator creates scaffolding only. It does not generate 3D assets, claim tools are installed, install dependencies, invoke external tools, or produce renders. Follow root `instructions.md` for the actual production workflow.
 
 See [Sculta to Three.js Asset Integration](asset-integration.md) for asset storage, manifest fields and validation.
+
+See [Deterministic Three.js to Remotion render bridge](render-bridge.md) for runtime dependencies, frame rules and render acceptance checks. The generator copies source scaffolding only; it does not install Remotion or execute a render.
