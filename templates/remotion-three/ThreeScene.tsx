@@ -1,10 +1,10 @@
 import React from "react";
 import {ThreeCanvas} from "@remotion/three";
-import {useCurrentFrame, useVideoConfig} from "remotion";
+import {useCurrentFrame, useVideoConfig, staticFile} from "remotion";\nimport {GLTFLoader} from "three/addons/loaders/GLTFLoader.js";\nimport {useLoader} from "@react-three/fiber";
 import {MOTION_LIBRARY, sampleClip, StickFigure} from "../animation";
-export const ThreeScene: React.FC = () => {
+const ImportedAsset: React.FC<{src: string}> = ({src}) => {\n  const gltf = useLoader(GLTFLoader, staticFile(src));\n  return <primitive object={gltf.scene} />;\n};\n\nexport const ThreeScene: React.FC = () => {
   const frame = useCurrentFrame();
-  const {width, height, fps} = useVideoConfig();
+  const {width, height, fps} = useVideoConfig();\n  const seconds = frame / fps;
   let motion;
   let heroX: number;
   if (frame < 45) { motion = sampleClip(MOTION_LIBRARY.idle, frame, fps); heroX = -2.25; }
@@ -14,7 +14,7 @@ export const ThreeScene: React.FC = () => {
   else if (frame < 270) { motion = sampleClip(MOTION_LIBRARY.wave, frame - 210, fps); heroX = 0.5; }
   else { motion = sampleClip(MOTION_LIBRARY.idle, frame - 270, fps); heroX = 0.5; }
   const pose = {...motion.pose, root: [heroX, motion.pose.root?.[1] ?? 0, 0] as const};
-  const pulse = 1 + Math.sin((frame / fps) * Math.PI * 2) * 0.08;
+  const pulse = 1 + Math.sin(seconds * Math.PI * 2) * 0.08;
   return <ThreeCanvas width={width} height={height} camera={{position:[0,1.1,10],fov:38}} style={{backgroundColor:"#101827"}}>
     <ambientLight intensity={0.65}/>
     <directionalLight position={[-4,7,5]} intensity={1.6}/>
