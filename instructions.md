@@ -231,6 +231,10 @@ Keep source assets and runtime exports organized. Never overwrite user work with
 
 Use .agents/skills/asset-integration/SKILL.md and docs/asset-integration.md for every Sculta export. Prefer self-contained GLB and register each asset in production/asset-manifest.json. Preserve editable source, record source/export axes and units, and validate with python tools/validate_assets.py projects/<project-id>. The validator checks file structure and manifest consistency only. Never mark an asset import-tested until the pinned Three.js GLTFLoader has loaded it in the actual project and a preview has been visually inspected. Do not assume Sculta's Z-up coordinates were converted correctly by export; verify orientation and scale rather than applying a blanket rotation.
 
+## Three.js-to-Remotion render bridge
+
+Use `.agents/skills/threejs-remotion-bridge/SKILL.md`, `docs/render-bridge.md`, and the starter in `templates/remotion-three/`. Generated projects receive the starter under `src/remotion/`. Use `@remotion/three` ThreeCanvas, not a plain R3F Canvas, for frame-synchronized rendering. Derive every animated value from `useCurrentFrame()` and FPS. Avoid wall-clock timing, useFrame-driven animation, unseeded randomness and cumulative delta state in final capture. Keep Remotion packages on the same exact release and verify React/R3F/Three.js compatibility before installing anything. Copy approved GLBs into the Remotion public asset root without replacing canonical asset sources. Run `python tools/validate_render_bridge.py projects/<project-id>` for static checks, then perform actual composition discovery, Studio preview, diagnostic renders and repeatability checks. Static validation is not runtime evidence. Record evidence in `production/render-bridge-report.md`.
+
 ## Character identity and continuity
 
 Use `docs/character-system.md` and the canonical `templates/character-template.json` for every recurring character. Give each character a stable ID, canonical definition, rig-control contract, expression/action vocabulary and explicit continuity invariants. Register definitions in `production/character-registry.json`.
