@@ -86,7 +86,7 @@ def main() -> int:
         (project_dir / "characters").mkdir()
         (project_dir / "assets").mkdir()
         (project_dir / "src" / "scenes").mkdir(parents=True)
-        (project_dir / "src" / "animation").mkdir(parents=True)
+        shutil.copytree(ROOT / "templates" / "animation-library", project_dir / "src" / "animation")
         shutil.copytree(ROOT / "templates" / "remotion-three", project_dir / "src" / "remotion")
         (project_dir / "public" / "assets").mkdir(parents=True)
         (project_dir / "renders" / "preview").mkdir(parents=True)
