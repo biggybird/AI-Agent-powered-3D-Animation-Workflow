@@ -127,3 +127,4 @@ Generated projects include a Remotion/Three.js starter in src/remotion/. Use the
 ## Reusable animation library
 
 Generated projects include a frame-sampled animation package under src/animation/: procedural StickFigure, stable JointPose types, and idle/walk/run/wave/point/react clips. Use the animation-library skill and docs/animation-library.md. The sampler is deterministic; visual quality and runtime compatibility still require actual Remotion previews.
+\n| visual-qa | Reviews rendered frames and motion, records evidence and gates release |\n
