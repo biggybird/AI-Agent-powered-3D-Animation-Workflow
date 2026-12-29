@@ -7,6 +7,7 @@ on:
       - "templates/project.config.example.json"
       - "templates/production-state.example.json"
       - "templates/character-template.json"
+      - "templates/asset-manifest.example.json"
       - ".github/workflows/validate-project-generator.yml"
   pull_request:
     paths:
@@ -34,6 +35,9 @@ jobs:
           python tools/create_project.py --name ci-test-project --title "CI Test Project" --description "Temporary generator validation." --projects-dir "$RUNNER_TEMP/projects"
           python -m json.tool "$RUNNER_TEMP/projects/ci-test-project/project.config.json" > /dev/null
           python -m json.tool "$RUNNER_TEMP/projects/ci-test-project/production/state.json" > /dev/null
+          python -m json.tool "$RUNNER_TEMP/projects/ci-test-project/production/asset-manifest.json" > /dev/null
+          grep -q '"schema_version": 1' "$RUNNER_TEMP/projects/ci-test-project/production/asset-manifest.json"
+          grep -q '"project_id": "ci-test-project"' "$RUNNER_TEMP/projects/ci-test-project/production/asset-manifest.json"
           test -f "$RUNNER_TEMP/projects/ci-test-project/production/brief.md"
           test -f "$RUNNER_TEMP/projects/ci-test-project/characters/_template/character.json"
           python -m json.tool "$RUNNER_TEMP/projects/ci-test-project/characters/_template/character.json" > /dev/null
