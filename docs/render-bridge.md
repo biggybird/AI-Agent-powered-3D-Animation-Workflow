@@ -34,7 +34,7 @@ After dependency installation is approved:
 ~~~bash
 npx remotion compositions src/remotion/index.tsx
 npx remotion studio src/remotion/index.tsx
-npx remotion render src/remotion/index.tsx ThreeDScene renders/preview/diagnostic.mp4 --frames=0,30,60,90
+npx remotion render src/remotion/index.tsx ThreeDScene renders/preview/diagnostic-frames --frames=0,30,60,90 --image-format=png
 ~~~
 
 Render the full composition only after preview review and the configured approval checkpoint. For Remotion 4.x local WebGL rendering, generated config sets Chromium's OpenGL renderer to ANGLE. Direct renderMedia()/renderFrames() Node calls need chromiumOptions: {gl: "angle"} in API options; Node APIs do not read the config file.
