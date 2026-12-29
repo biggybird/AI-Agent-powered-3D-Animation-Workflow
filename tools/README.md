@@ -45,3 +45,22 @@ Use `--overwrite` only when intentionally refreshing local copies. Review the di
 ## Adding more sources
 
 Edit `tools/skill-sources.json` and add another source object. Use a pinned commit SHA for reproducibility. Set `skills_root` to the directory containing the selected skill folders, including nested paths such as `skills/production/audio-craft`. Leave `include` empty to discover all valid skills under that root, or list exact folder names to import only selected skills. Keep source licenses in the repository when redistributing imported packages.
+
+
+## Validate imported and local skills
+
+Run the validator after importing or editing skills:
+
+```bash
+python tools/validate_skills.py
+```
+
+It uses only the Python standard library and checks:
+- Required `SKILL.md` frontmatter fields (`name` and `description`).
+- Skill folder naming and agreement between folder name and metadata name.
+- Duplicate metadata names.
+- Broken relative Markdown links and image references within each skill package.
+- Local links and symlinks that escape the skill package.
+- Import manifest JSON structure, repository identifiers, pinned 40-character commit SHAs and safe skill roots.
+
+GitHub Actions runs the same validator on relevant pushes, pull requests and manual dispatches. Warnings are reported separately from errors; the default CI policy fails on errors.
