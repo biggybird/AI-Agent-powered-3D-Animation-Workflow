@@ -19,6 +19,7 @@ The root `instructions.md` defines the workflow. The repository's skills are age
 | shot-director | Bundled cinematography skill: shot structure, camera language, movement, timing, continuity, and shot review |
 | style-sampling | Bundled HyperFrames style-template workflow; use only when the user requests it and its dependencies/plan are available |
 | animation | Project-level animation adapter for supported characters, props, and cameras with GSAP + Three.js |
+| threejs-fundamentals | Original Three.js Fundamentals skill imported from the supplied skill pack (targets r188) |
 | gsap-timeline | Original GSAP Timeline specialist skill imported from the supplied skill pack |
 | lighting-and-lookdev | Materials, lighting, and visual treatment |
 | audio-and-compositing | Composes scenes and renders the final video with Remotion |
