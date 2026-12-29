@@ -1,0 +1,38 @@
+name: Validate animation library
+on:
+  push:
+    paths:
+      - "templates/animation-library/**"
+      - "tools/validate_animation_library.py"
+      - "tools/create_project.py"
+      - ".agents/skills/animation-library/**"
+      - ".github/workflows/validate-animation-library.yml"
+  pull_request:
+    paths:
+      - "templates/animation-library/**"
+      - "tools/validate_animation_library.py"
+      - "tools/create_project.py"
+      - ".agents/skills/animation-library/**"
+      - ".github/workflows/validate-animation-library.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Compile validator and generator
+        run: python -m py_compile tools/validate_animation_library.py tools/create_project.py
+      - name: Validate canonical animation library
+        run: |
+          mkdir -p "$RUNNER_TEMP/animation-project/src"
+          cp -R templates/animation-library "$RUNNER_TEMP/animation-project/src/animation"
+          python tools/validate_animation_library.py "$RUNNER_TEMP/animation-project"
+      - name: Validate generated project animation library
+        run: |
+          python tools/create_project.py --name animation-ci --title "Animation CI" --projects-dir "$RUNNER_TEMP/projects"
+          python tools/validate_animation_library.py "$RUNNER_TEMP/projects/animation-ci"
