@@ -60,10 +60,10 @@ jobs:
           python tools/validate_visual_qa.py "$RUNNER_TEMP/projects/visual-qa-ci"
       - name: Reject passed frame without evidence
         run: |
-          python - <<'PY'
-          import json
+          PROJECT_ROOT="$RUNNER_TEMP/projects/visual-qa-ci" python - <<'PY'
+          import json, os
           from pathlib import Path
-          root = Path("$RUNNER_TEMP/projects/visual-qa-ci")
+          root = Path(os.environ["PROJECT_ROOT"])
           report_path = root / "production/qa/visual-report.json"
           report = json.loads(report_path.read_text())
           (root / report["frame_checks"][0]["image"]).unlink()
