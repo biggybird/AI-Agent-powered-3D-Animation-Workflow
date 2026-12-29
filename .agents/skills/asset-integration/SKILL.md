@@ -27,6 +27,10 @@ Approved asset design and stable ID, Sculta source, installed Sculta runtime, ta
 10. Capture a preview and record Three.js version, loader, test scene and result in the manifest.
 11. Advance to import-tested only after successful runtime load and visual check. Advance to approved only after the asset approval gate.
 
+## Rigged character boundary
+
+A GLB may be static or animated. Do not treat GLB export as proof of a working character rig. The repository's Sculta skill currently documents static geometry only and explicitly excludes skeletal animation and skinning. For animatable characters, obtain a separately verified skinned GLB, preserve rig/source provenance, verify its skin and clips with GLTFLoader, clone skinned instances with SkeletonUtils, and seek AnimationMixer to absolute Remotion time (`frame / fps`). See `docs/character-integration-test.md` for the reference runtime test. That test uses an external Khronos sample and does not claim Sculta created or rigged it.
+
 ## Outputs
 
 Editable Sculta source, self-contained GLB, updated manifest, validator report, actual Three.js import evidence, preview and known limitations.
