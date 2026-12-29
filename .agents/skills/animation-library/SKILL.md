@@ -16,7 +16,7 @@ Read the approved character rig map, performance direction beats, shot timing an
 5. Blend poses at explicit transition boundaries. Do not let two systems write the same property.
 6. Use StickFigure for the supplied procedural rig. For custom GLB rigs, write a mapping adapter for actual bone names and axes.
 7. Derive root travel from shot blocking, not hidden cumulative movement inside a looping walk cycle.
-8. Treat expression labels as semantic cues until a facial rig is implemented.
+8. Pass the sampled expression into StickFigure for its simple procedural eyes, mouth and eyebrow layer. Do not claim detailed facial animation or lip-sync.
 
 ## Camera moves
 Use camera.ts for reusable frame-sampled camera moves. The shot plan determines start/end frames. Choose one owner for camera transforms: either the camera sampler or a seeked GSAP timeline, never both.
