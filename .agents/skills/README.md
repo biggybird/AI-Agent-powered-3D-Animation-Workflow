@@ -21,6 +21,7 @@ The root `instructions.md` defines the workflow. The repository's skills are age
 | shot-direction | Project adapter that invokes the bundled `shot-director` skill and translates its approved output into Three.js camera behavior |
 | shot-director | Bundled cinematography skill: shot structure, camera language, movement, timing, continuity, and shot review |
 | style-sampling | Bundled HyperFrames style-template workflow; use only when the user requests it and its dependencies/plan are available |
+| universal-video-reference-analysis | Analyzes accessible user-provided videos into timestamped scene, shot, camera, motion, and style blueprints; does not promise universal website access |
 | animation | Project-level animation adapter for supported characters, props, and cameras with GSAP + Three.js |
 | threejs-fundamentals | Original Three.js Fundamentals skill imported from the supplied skill pack (targets r188) |
 | threejs-geometry | Original Three.js Geometry skill imported from the supplied skill pack (targets r188) |
