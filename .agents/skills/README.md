@@ -50,6 +50,28 @@ Blender and Blender Python are excluded from this workflow.
 
 | Skill | Source | Files |
 |---|---|---:|
+| `gsap-core` | [greensock/gsap-skills@aed9cfd32777](https://github.com/greensock/gsap-skills/tree/aed9cfd3277740755f6bfc1155c7aa645403b760/skills/gsap-core) | 1 |
+| `gsap-frameworks` | [greensock/gsap-skills@aed9cfd32777](https://github.com/greensock/gsap-skills/tree/aed9cfd3277740755f6bfc1155c7aa645403b760/skills/gsap-frameworks) | 1 |
+| `gsap-performance` | [greensock/gsap-skills@aed9cfd32777](https://github.com/greensock/gsap-skills/tree/aed9cfd3277740755f6bfc1155c7aa645403b760/skills/gsap-performance) | 1 |
+| `gsap-plugins` | [greensock/gsap-skills@aed9cfd32777](https://github.com/greensock/gsap-skills/tree/aed9cfd3277740755f6bfc1155c7aa645403b760/skills/gsap-plugins) | 1 |
+| `gsap-react` | [greensock/gsap-skills@aed9cfd32777](https://github.com/greensock/gsap-skills/tree/aed9cfd3277740755f6bfc1155c7aa645403b760/skills/gsap-react) | 1 |
+| `gsap-scrolltrigger` | [greensock/gsap-skills@aed9cfd32777](https://github.com/greensock/gsap-skills/tree/aed9cfd3277740755f6bfc1155c7aa645403b760/skills/gsap-scrolltrigger) | 1 |
+| `gsap-timeline` | [greensock/gsap-skills@aed9cfd32777](https://github.com/greensock/gsap-skills/tree/aed9cfd3277740755f6bfc1155c7aa645403b760/skills/gsap-timeline) | 1 |
+| `gsap-utils` | [greensock/gsap-skills@aed9cfd32777](https://github.com/greensock/gsap-skills/tree/aed9cfd3277740755f6bfc1155c7aa645403b760/skills/gsap-utils) | 1 |
+| `remotion-best-practices` | [remotion-dev/skills@f5a5c35113cc](https://github.com/remotion-dev/skills/tree/f5a5c35113cc558a1cadb5c2c1201adbdba368e3/skills/remotion-best-practices) | 130 |
+| `remotion-captions` | [remotion-dev/skills@f5a5c35113cc](https://github.com/remotion-dev/skills/tree/f5a5c35113cc558a1cadb5c2c1201adbdba368e3/skills/remotion-captions) | 6 |
+| `remotion-create` | [remotion-dev/skills@f5a5c35113cc](https://github.com/remotion-dev/skills/tree/f5a5c35113cc558a1cadb5c2c1201adbdba368e3/skills/remotion-create) | 5 |
+| `remotion-docs` | [remotion-dev/skills@f5a5c35113cc](https://github.com/remotion-dev/skills/tree/f5a5c35113cc558a1cadb5c2c1201adbdba368e3/skills/remotion-docs) | 3 |
+| `remotion-elements` | [remotion-dev/skills@f5a5c35113cc](https://github.com/remotion-dev/skills/tree/f5a5c35113cc558a1cadb5c2c1201adbdba368e3/skills/remotion-elements) | 3 |
+| `remotion-interactivity` | [remotion-dev/skills@f5a5c35113cc](https://github.com/remotion-dev/skills/tree/f5a5c35113cc558a1cadb5c2c1201adbdba368e3/skills/remotion-interactivity) | 5 |
+| `remotion-license` | [remotion-dev/skills@f5a5c35113cc](https://github.com/remotion-dev/skills/tree/f5a5c35113cc558a1cadb5c2c1201adbdba368e3/skills/remotion-license) | 3 |
+| `remotion-maps` | [remotion-dev/skills@f5a5c35113cc](https://github.com/remotion-dev/skills/tree/f5a5c35113cc558a1cadb5c2c1201adbdba368e3/skills/remotion-maps) | 21 |
+| `remotion-markup` | [remotion-dev/skills@f5a5c35113cc](https://github.com/remotion-dev/skills/tree/f5a5c35113cc558a1cadb5c2c1201adbdba368e3/skills/remotion-markup) | 57 |
+| `remotion-multimedia` | [remotion-dev/skills@f5a5c35113cc](https://github.com/remotion-dev/skills/tree/f5a5c35113cc558a1cadb5c2c1201adbdba368e3/skills/remotion-multimedia) | 6 |
+| `remotion-render` | [remotion-dev/skills@f5a5c35113cc](https://github.com/remotion-dev/skills/tree/f5a5c35113cc558a1cadb5c2c1201adbdba368e3/skills/remotion-render) | 5 |
+| `remotion-saas` | [remotion-dev/skills@f5a5c35113cc](https://github.com/remotion-dev/skills/tree/f5a5c35113cc558a1cadb5c2c1201adbdba368e3/skills/remotion-saas) | 6 |
+| `remotion-studio` | [remotion-dev/skills@f5a5c35113cc](https://github.com/remotion-dev/skills/tree/f5a5c35113cc558a1cadb5c2c1201adbdba368e3/skills/remotion-studio) | 4 |
+| `remotion-upgrade` | [remotion-dev/skills@f5a5c35113cc](https://github.com/remotion-dev/skills/tree/f5a5c35113cc558a1cadb5c2c1201adbdba368e3/skills/remotion-upgrade) | 3 |
 | `threejs-animation` | [CloudAI-X/threejs-skills@0e181866f095](https://github.com/CloudAI-X/threejs-skills/tree/0e181866f095b5f06d005133876e926515390d95/skills/threejs-animation) | 1 |
 | `threejs-asset-pipeline` | [CloudAI-X/threejs-skills@0e181866f095](https://github.com/CloudAI-X/threejs-skills/tree/0e181866f095b5f06d005133876e926515390d95/skills/threejs-asset-pipeline) | 1 |
 | `threejs-fundamentals` | [CloudAI-X/threejs-skills@0e181866f095](https://github.com/CloudAI-X/threejs-skills/tree/0e181866f095b5f06d005133876e926515390d95/skills/threejs-fundamentals) | 1 |
