@@ -21,12 +21,13 @@ This repository contains workflow instructions, modular repository skills/adapte
 The files under `.agents/skills/` include actual bundled skill instructions as well as project-specific adapters.
 
 For example:
-- `shot-director/` contains the actual Shot Director skill and its camera-direction methodology.
-- `shot-direction/` adapts that skill to the repository's Three.js/GSAP workflow.
-- `character-design/` is the project guide for Sculta. The supplied `.agents.zip` did not contain Sculta's actual skill file, so that one still needs to be added from its source.
-- Three.js, GSAP, and Remotion runtime packages must still be available in the project environment.
+- `shot-director/` contains the actual Shot Director skill.
+- `shot-direction/` is the project adapter that applies Shot Director output to Three.js.
+- `sculta/` contains Sculta skill instructions. The Sculta executable/MCP server remains an external runtime dependency.
+- `3d-cartoon-video-workflow/` contains the no-Blender end-to-end production method.
+- `blocky-story-animation/` adapts useful ideas from the supplied Roblox-style story-video package to this project's Three.js pipeline.
 
-The agent should read bundled skills directly from `.agents/skills/`, not search for duplicate installations. See [External skill integration](docs/external-skill-integration.md) and the [Shot Director example](docs/shot-director-example.md).
+Read bundled skills directly from `.agents/skills/`. These are instructions, not bundled executables or runtime packages. See [External skill integration](docs/external-skill-integration.md), the [Shot Director example](docs/shot-director-example.md), and the [Roblox-style skill audit](docs/roblox-style-skill-audit.md).
 
 ## What it does
 
@@ -44,7 +45,7 @@ The agent should read bundled skills directly from `.agents/skills/`, not search
 2. Open it in a compatible AI agent that can read project files and discover installed skills.
 3. Ask the agent to read `instructions.md` and the relevant files under `.agents/skills/`.
 4. Give it an animation brief.
-5. Let it discover your installed Sculta and Shot Director skills, then test the Sculta → Three.js → Shot Director → GSAP → Remotion handoffs.
+5. Read the bundled Sculta and Shot Director skills, verify the actual Sculta executable/MCP server and project packages, then test each handoff.
 6. Review the character and preview approval checkpoints.
 7. Let it render and verify the final video.
 
@@ -64,7 +65,7 @@ The agent should use scripts, code, and command-line workflows wherever practica
 
 The workflow's preferred tools are not guaranteed to be installed. Sculta export formats, Three.js loaders, Shot Director output, GSAP rig controls, and Remotion rendering integration must be verified in the target environment. Never claim a handoff works until it has been tested.
 
-Optional supporting skills include Style Sampling, Reverse Any Video, Still-to-Film, Viral Animated Shorts 3D, Hyperframes, and Three.js exporters. They are external optional helpers, not bundled repository skills.
+The repository also bundles a blocky-story adapter. Optional reference-analysis and composition skills such as Style Sampling, Reverse Any Video, Still-to-Film, Viral Animated Shorts 3D, HyperFrames, and Three.js exporters should be used only when their skill files and dependencies are available.
 
 ## Repository layout
 
