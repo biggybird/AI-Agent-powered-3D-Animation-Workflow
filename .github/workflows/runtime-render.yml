@@ -1,4 +1,4 @@
-name: Runtime render smoke test
+name: Runtime multi-format render smoke test
 
 on:
   push:
@@ -27,7 +27,7 @@ permissions:
 jobs:
   render:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -38,6 +38,10 @@ jobs:
           node-version: "22"
           cache: npm
           cache-dependency-path: templates/runtime/package.json
+      - name: Install FFmpeg metadata tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes ffmpeg
       - name: Generate the demo project
         run: python tools/create_demo.py --projects-dir "$RUNNER_TEMP/projects"
       - name: Install exact-pinned runtime dependencies
@@ -46,33 +50,44 @@ jobs:
       - name: Type-check the complete project
         working-directory: ${{ runner.temp }}/projects/glowing-orb-demo
         run: npx tsc --noEmit
-      - name: Discover Remotion composition
+      - name: Discover all Remotion compositions
         working-directory: ${{ runner.temp }}/projects/glowing-orb-demo
         run: npx remotion compositions src/remotion/index.tsx
-      - name: Render actual MP4
+      - name: Render landscape and portrait MP4s
         working-directory: ${{ runner.temp }}/projects/glowing-orb-demo
-        run: npx remotion render src/remotion/index.tsx GlowingOrbDemo renders/final/glowing-orb-demo.mp4 --codec=h264 --concurrency=1
-      - name: Verify MP4 stream and frame metadata
+        run: npm run render:all -- 16:9,9:16
+      - name: Verify both MP4 streams and frame metadata
         working-directory: ${{ runner.temp }}/projects/glowing-orb-demo
         run: |
-          ffprobe -v error -select_streams v:0 -show_entries stream=codec_name,width,height,r_frame_rate,nb_frames -show_entries format=duration -of json renders/final/glowing-orb-demo.mp4 > "$RUNNER_TEMP/video-probe.json"
-          python - "$RUNNER_TEMP/video-probe.json" <<'PY'
+          for video in renders/final/final-16x9.mp4 renders/final/final-9x16.mp4; do
+            ffprobe -v error -select_streams v:0 -show_entries stream=codec_name,width,height,r_frame_rate,nb_frames -show_entries format=duration -of json "$video" > "$RUNNER_TEMP/$(basename "$video").json"
+          done
+          python - "$RUNNER_TEMP" <<'PY'
           import json, sys
           from pathlib import Path
-          data = json.loads(Path(sys.argv[1]).read_text())
-          stream = data["streams"][0]
-          duration = float(data["format"]["duration"])
-          assert stream["codec_name"] == "h264", stream
-          assert (stream["width"], stream["height"]) == (1920, 1080), stream
-          assert stream["r_frame_rate"] == "30/1", stream
-          assert int(stream["nb_frames"]) == 300, stream
-          assert 9.9 <= duration <= 10.1, duration
-          print(f"Verified H.264 {stream['width']}x{stream['height']} at {stream['r_frame_rate']}, {stream['nb_frames']} frames, {duration:.3f}s")
+
+          root = Path(sys.argv[1])
+          expected = {
+              "final-16x9.mp4.json": (1920, 1080),
+              "final-9x16.mp4.json": (1080, 1920),
+          }
+          for filename, dimensions in expected.items():
+              data = json.loads((root / filename).read_text())
+              stream = data["streams"][0]
+              duration = float(data["format"]["duration"])
+              assert stream["codec_name"] == "h264", stream
+              assert (stream["width"], stream["height"]) == dimensions, stream
+              assert stream["r_frame_rate"] == "30/1", stream
+              assert int(stream["nb_frames"]) == 300, stream
+              assert 9.9 <= duration <= 10.1, duration
+              print(f"Verified {filename}: H.264 {stream['width']}x{stream['height']} at {stream['r_frame_rate']}, {stream['nb_frames']} frames, {duration:.3f}s")
           PY
-      - name: Upload rendered MP4
+      - name: Upload rendered MP4 variants
         uses: actions/upload-artifact@v4
         with:
-          name: glowing-orb-demo-mp4
-          path: ${{ runner.temp }}/projects/glowing-orb-demo/renders/final/glowing-orb-demo.mp4
+          name: glowing-orb-demo-multi-format-mp4
+          path: |
+            ${{ runner.temp }}/projects/glowing-orb-demo/renders/final/final-16x9.mp4
+            ${{ runner.temp }}/projects/glowing-orb-demo/renders/final/final-9x16.mp4
           if-no-files-found: error
           retention-days: 14
