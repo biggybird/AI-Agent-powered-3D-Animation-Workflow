@@ -1,0 +1,65 @@
+name: Validate character system
+
+on:
+  push:
+    paths:
+      - "tools/validate_characters.py"
+      - "tools/create_project.py"
+      - "templates/character-template.json"
+      - "docs/character-system.md"
+      - ".github/workflows/validate-characters.yml"
+  pull_request:
+    paths:
+      - "tools/validate_characters.py"
+      - "tools/create_project.py"
+      - "templates/character-template.json"
+      - "docs/character-system.md"
+      - ".github/workflows/validate-characters.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Compile tools
+        run: |
+          python -m py_compile tools/create_project.py
+          python -m py_compile tools/validate_characters.py
+      - name: Generate project and register a template character
+        run: |
+          python tools/create_project.py --name character-ci --title "Character CI" --projects-dir "$RUNNER_TEMP/projects"
+          PROJECT="$RUNNER_TEMP/projects/character-ci"
+          mkdir -p "$PROJECT/characters/test-character"
+          cp templates/character-template.json "$PROJECT/characters/test-character/character.json"
+          python - "$PROJECT" <<'PY'
+          import json, pathlib, sys
+          root = pathlib.Path(sys.argv[1])
+          character = root / "characters/test-character/character.json"
+          data = json.loads(character.read_text())
+          data["id"] = "test-character"
+          data["display_name"] = "Test Character"
+          data["metadata"]["design_status"] = "draft"
+          character.write_text(json.dumps(data, indent=2) + "\n")
+          registry = root / "production/character-registry.json"
+          registry.write_text(json.dumps({"characters": [{"id": "test-character", "name": "Test Character", "definition": "characters/test-character/character.json"}]}, indent=2) + "\n")
+          PY
+          python tools/validate_characters.py "$PROJECT"
+      - name: Reject an invalid character ID
+        run: |
+          PROJECT="$RUNNER_TEMP/projects/character-ci"
+          python - "$PROJECT" <<'PY'
+          import json, pathlib, sys
+          path = pathlib.Path(sys.argv[1]) / "production/character-registry.json"
+          path.write_text(json.dumps({"characters": [{"id": "../escape", "name": "Invalid", "definition": "characters/test-character/character.json"}]}))
+          PY
+          if python tools/validate_characters.py "$PROJECT"; then
+            echo "Expected invalid character registry to fail"
+            exit 1
+          fi
