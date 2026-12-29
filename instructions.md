@@ -34,6 +34,20 @@ Verified MP4 + editable project
 
 This is the preferred pipeline, not a claim that every tool is installed or that every asset format is compatible. Verify each handoff before relying on it.
 
+## Repository skills vs. installed external skills
+
+The files under `.agents/skills/` are workflow instructions and adapters maintained by this repository. They are not the external tools they describe.
+
+For example:
+- `.agents/skills/character-design/` tells the agent how this project should use **Sculta**. It does not bundle Sculta.
+- `.agents/skills/shot-direction/` tells the agent how to discover and use the installed **Shot Director** skill. It is not Shot Director itself.
+- `.agents/skills/3d-scene-building/` describes this project's Three.js scene workflow. It does not install Three.js.
+- The animation and compositing skills coordinate **GSAP** and **Remotion**, but do not bundle those packages.
+
+At the start of a project, discover the user's actual installed skills/tools through the agent platform's documented mechanism. Read each external skill's own instructions and examples. Invoke it only through its documented interface. Never invent a command, class, API, or output format.
+
+Optional external skills such as Style Sampling, Reverse Any Video, Still-to-Film, Viral Animated Shorts 3D, Hyperframes, and Three.js exporters are not included merely because they are mentioned in this repository. Use them only if discovered and relevant. See `docs/external-skill-integration.md`.
+
 ## 1. Understand the brief
 
 Extract premise, audience, tone, language, duration, characters, locations, visual style, aspect ratio, frame rate, output quality, references, and constraints. Use sensible defaults for non-blocking details and record them in `production/assumptions.md`. Ask only when a missing detail blocks production.
@@ -43,12 +57,14 @@ Create `production/brief.md`. Identify whether this is a new project, revision, 
 ## 2. Inspect skills and tools
 
 Before production:
-1. Read the root instructions and relevant `SKILL.md` files.
-2. Discover the installed Sculta, Three.js, Shot Director, GSAP, Remotion, and supporting skills.
-3. Inspect actual package versions, runtimes, commands, APIs, export formats, and available examples.
-4. Check whether Sculta exports an asset format that the selected Three.js pipeline can load.
-5. Verify how Three.js scenes will be rendered or captured by Remotion.
-6. Record verified capabilities, versions, limitations, and test results in `production/tool-inventory.md`.
+1. Read the root instructions and relevant repository `SKILL.md` files.
+2. Discover the installed Sculta, Three.js, Shot Director, GSAP, Remotion, and optional supporting skills/tools.
+3. Separate repository adapters from external installed skills. A local adapter is not proof that the external tool exists.
+4. Read the actual installed skill instructions, invocation method, examples, input requirements, output contract, and limitations.
+5. Inspect actual package versions, runtimes, commands, APIs, export formats, and available examples.
+6. Check whether Sculta exports an asset format that the selected Three.js pipeline can load.
+7. Verify how Three.js scenes will be rendered or captured by Remotion.
+8. Record verified capabilities, versions, limitations, and test results in `production/tool-inventory.md`.
 
 Do not assume that a named skill exists just because it is listed in this repository. Prefer installed tools and skills. If a required tool is unavailable, report the blocker and ask before changing the pipeline or installing anything.
 
@@ -85,21 +101,22 @@ Use supporting skills when relevant and installed:
 - Hyperframes: support composition workflows where compatible.
 - Three.js exporters: prepare assets only for formats actually supported.
 
-These are optional helpers. Read their installed instructions and verify outputs before integrating them.
+These are optional external helpers, not repository-bundled skills. Discover and read their real instructions before use.
 
 ## 5. Create characters with Sculta
 
 Use Sculta for character shapes, proportions, visual details, and reusable 3D character assets where supported.
 
-1. Read the installed Sculta skill documentation and inspect examples.
-2. Create the character from the approved design brief.
-3. Verify available export formats, geometry, materials, rigging, and animation support.
-4. Export to a format that the chosen Three.js loader supports. Do not assume a format.
-5. Store the canonical source and exports under `characters/<character-id>/`.
-6. Record stable identity traits, proportions, palette, materials, rig interface, and approved variants in `character.json` and `identity.md`.
-7. Preserve character identity across shots and future episodes.
+1. Discover the actual installed Sculta skill/tool.
+2. Read its instructions and inspect its examples.
+3. Create the character from the approved design brief using its documented invocation method.
+4. Verify available export formats, geometry, materials, rigging, and animation support.
+5. Export to a format that the chosen Three.js loader supports. Do not assume a format.
+6. Store the canonical source and exports under `characters/<character-id>/`.
+7. Record stable identity traits, proportions, palette, materials, rig interface, and approved variants in `character.json` and `identity.md`.
+8. Preserve character identity across shots and future episodes.
 
-If Sculta cannot export a compatible asset, do not silently fabricate a successful handoff. Explain the limitation and propose a tested alternative for approval.
+If Sculta is not installed, report the missing dependency. If it cannot export a compatible asset, do not silently fabricate a successful handoff. Explain the limitation and propose a tested alternative for approval.
 
 ## 6. Build the 3D world with Three.js
 
@@ -115,23 +132,26 @@ Use Three.js as the primary 3D scene technology.
 
 Do not replace this stage with Blender.
 
-## 7. Direct shots with Shot Director
+## 7. Direct shots with the installed Shot Director
 
-Use the installed Shot Director skill to plan every shot.
+The repository's `.agents/skills/shot-direction/SKILL.md` is an adapter, not the external Shot Director skill itself.
 
-For each shot define:
-- narrative purpose and action;
-- shot size, angle, framing, and composition;
-- camera position, target, movement, and duration;
-- subject visibility, eyelines, and screen direction;
-- transitions and continuity with neighboring shots.
+1. Discover the actual installed Shot Director skill/tool.
+2. Read its full instructions and examples. Identify the documented invocation method and output format.
+3. Give it the approved script/storyboard, scene context, character positions, visual style, aspect ratio, and timing.
+4. Ask it to define each shot's purpose, framing, angle, composition, camera movement, duration, subject visibility, and continuity.
+5. Preserve its raw output when practical, then normalize the plan into `production/shot-list.md`.
+6. Present the shot plan at the configured approval checkpoint.
+7. Translate the approved plan into actual Three.js camera positions, targets, FOV, movement, and timing using the real scene API.
+8. Render representative frames and verify composition.
 
-Translate the approved shot plan into actual Three.js camera controls and scene blocking. If the Shot Director skill produces a specific data format, inspect and validate it before writing an adapter. Keep the shot plan as a durable project artifact.
+Do not invent a Shot Director command or assume its output is JSON. Adapt the example in `docs/shot-director-example.md` to the installed skill's real interface. If the external skill is missing, stop and ask before using a fallback.
 
 ## 8. Animate with GSAP + Three.js
 
 Use GSAP timelines with Three.js for coordinated animation where supported.
 
+- Discover and verify the installed GSAP package/version and the actual character control interface.
 - Animate character transforms, supported rig controls, props, and cameras.
 - Coordinate actions against a shared scene timeline.
 - Use deliberate easing, timing, anticipation, and follow-through.
@@ -146,6 +166,7 @@ Do not assume a Sculta character is rigged or that every rig can be controlled b
 
 Use Remotion for final video composition and export.
 
+- Verify Remotion is installed and inspect its version and project conventions.
 - Integrate the Three.js scene output using a verified Remotion-compatible approach.
 - Combine shots in the approved sequence.
 - Add titles, captions, transitions, and overlays when needed.
