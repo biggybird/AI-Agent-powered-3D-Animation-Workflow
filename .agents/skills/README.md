@@ -21,6 +21,7 @@ The root `instructions.md` defines the workflow. The repository's skills are age
 | animation | Project-level animation adapter for supported characters, props, and cameras with GSAP + Three.js |
 | threejs-fundamentals | Original Three.js Fundamentals skill imported from the supplied skill pack (targets r188) |
 | threejs-geometry | Original Three.js Geometry skill imported from the supplied skill pack (targets r188) |
+| threejs-materials | Original Three.js Materials skill imported from CloudAI-X/threejs-skills (targets r188) |
 | gsap-timeline | Original GSAP Timeline specialist skill imported from the supplied skill pack |
 | lighting-and-lookdev | Materials, lighting, and visual treatment |
 | audio-and-compositing | Composes scenes and renders the final video with Remotion |
