@@ -54,7 +54,7 @@ def read_description(content: bytes) -> str:
     text = content.decode("utf-8", errors="replace")
     match = re.search(r"(?ms)^description:\s*(.+?)(?:\n[A-Za-z_-]+:|\n---)", text)
     if match:
-        return " ".join(match.group(1).strip().strip('"\\'').split())[:240]
+        return " ".join(match.group(1).strip().strip('"').strip("'").split())[:240]
     for line in text.splitlines():
         line = line.strip()
         if line and not line.startswith("#") and line != "---":
