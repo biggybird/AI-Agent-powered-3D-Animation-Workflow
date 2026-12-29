@@ -17,6 +17,7 @@ on:
       - "templates/production-state.example.json"
       - "templates/character-template.json"
       - "templates/asset-manifest.example.json"
+      - "templates/remotion-three/**"
       - ".github/workflows/validate-project-generator.yml"
   workflow_dispatch:
 
