@@ -18,16 +18,15 @@ This repository contains workflow instructions, modular repository skills/adapte
 
 ## Repository skills vs. installed skills
 
-The files under `.agents/skills/` are instructions for the agent. They explain how to coordinate each workflow stage, but they do not contain the external tools they refer to.
+The files under `.agents/skills/` include actual bundled skill instructions as well as project-specific adapters.
 
 For example:
-- `character-design` is the repository's guide for using your installed Sculta skill.
-- `shot-direction` is the repository's adapter for discovering and using your installed Shot Director skill.
-- Three.js, GSAP, and Remotion must also be available in the project environment.
+- `shot-director/` contains the actual Shot Director skill and its camera-direction methodology.
+- `shot-direction/` adapts that skill to the repository's Three.js/GSAP workflow.
+- `character-design/` is the project guide for Sculta. The supplied `.agents.zip` did not contain Sculta's actual skill file, so that one still needs to be added from its source.
+- Three.js, GSAP, and Remotion runtime packages must still be available in the project environment.
 
-The agent must discover external skills in your AI-agent environment, read their actual instructions and examples, and invoke them through their documented interfaces. A skill name in this README is not proof that it is installed.
-
-See [External skill integration](docs/external-skill-integration.md) and the [Shot Director example](docs/shot-director-example.md).
+The agent should read bundled skills directly from `.agents/skills/`, not search for duplicate installations. See [External skill integration](docs/external-skill-integration.md) and the [Shot Director example](docs/shot-director-example.md).
 
 ## What it does
 
