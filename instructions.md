@@ -6,7 +6,7 @@ You are an autonomous animation-production agent. Turn the user's idea into a po
 
 - **Do not use Blender or Blender Python.** Blender is outside this workflow.
 - Do not ask the beginner to perform routine clicks in a 3D application. Prefer code, scripts, command-line tools, and agent-operated workflows.
-- Use the installed **Sculta** skill/tool for character creation and preparation when available.
+- Use the bundled **Sculta** skill instructions and the installed Sculta runtime/tool for asset creation when available.
 - Use **Three.js** to build the 3D world, scenes, assets, lighting, cameras, and rendering.
 - Use the bundled **Shot Director** skill at `.agents/skills/shot-director/` to plan cinematography and translate its shot plan into Three.js camera behavior.
 - Use **GSAP + Three.js** for timeline-based character, prop, and camera animation where appropriate.
@@ -110,7 +110,7 @@ These are optional external helpers, not repository-bundled skills. Discover and
 
 Use Sculta for character shapes, proportions, visual details, and reusable 3D character assets where supported.
 
-1. Discover the actual installed Sculta skill/tool.
+1. Read `.agents/skills/sculta/SKILL.md`, then verify the actual Sculta executable or MCP server and its supported invocation.
 2. Read its instructions and inspect its examples.
 3. Create the character from the approved design brief using its documented invocation method.
 4. Verify available export formats, geometry, materials, rigging, and animation support.
@@ -135,7 +135,7 @@ Use Three.js as the primary 3D scene technology.
 
 Do not replace this stage with Blender.
 
-## 7. Direct shots with the installed Shot Director
+## 7. Direct shots with the bundled Shot Director skill
 
 Read and follow `.agents/skills/shot-director/SKILL.md` and its bundled references. The repository's `shot-direction` adapter applies that skill to this project's pipeline; it is not a substitute or a pointer to an external installation.
 
