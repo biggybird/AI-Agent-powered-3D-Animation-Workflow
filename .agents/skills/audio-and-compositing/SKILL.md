@@ -1,31 +1,37 @@
 ---
 name: audio-and-compositing
-description: Prepares audio tracks and assembles rendered shots into a synchronized video.
+description: Uses Remotion to compose Three.js animation shots, audio, titles, and final MP4 output.
 ---
 
-# Audio and Compositing
+# Remotion Video Production
 
 ## Purpose
-Turn approved scene renders and audio assets into a coherent edit and final video.
+Assemble the animation into a complete video and render the final MP4 using Remotion.
 
 ## Inputs
-Rendered shots, edit order, script timing, audio assets, project configuration, and available media tools.
+Three.js scene/shot implementation, GSAP timelines, shot order and durations, audio assets, project configuration, and installed Remotion documentation.
 
 ## Procedure
-1. Inspect available compositors and media utilities.
-2. Verify source media properties.
-3. Arrange shots in approved order and apply intended transitions.
-4. Place dialogue, voiceover, music, and effects on separate tracks where possible.
-5. Synchronize audio to action and dialogue.
-6. Export and inspect a rough cut.
-7. Render final output using configured dimensions, frame rate, and format.
-8. Probe or open the final file to verify it.
+1. Inspect the installed Remotion version, project structure, renderer, and available Three.js integration approach.
+2. Verify that the scene can be rendered deterministically at requested frame numbers.
+3. Build or update the Remotion composition with configured width, height, FPS, and duration.
+4. Integrate each shot using a tested Remotion-compatible Three.js rendering approach.
+5. Assemble shots in approved order with transitions, titles, captions, and overlays as required.
+6. Add voiceover, music, and sound effects when available and permitted. Record provenance and licensing.
+7. Synchronize GSAP timeline progress to Remotion frame/time rather than uncontrolled real-time playback.
+8. Render a low-resolution or short preview first.
+9. Inspect representative frames, transitions, duration, and audio synchronization.
+10. Render the final MP4 and verify that it opens and matches configured media properties.
+
+Do not assume Three.js and Remotion integration works automatically. Test a minimal composition before full production.
 
 ## Outputs
-Rough cut, final video, audio mix, and render settings.
+Remotion project source, composition, preview render, final MP4, audio mix, and render metadata.
 
 ## Acceptance checks
-- [ ] Shot order and durations match edit.
-- [ ] Required audio is present and synchronized.
-- [ ] Output metadata matches configuration.
-- [ ] Final file is readable and non-empty.
+- [ ] Three.js content renders correctly through the verified Remotion integration.
+- [ ] Output dimensions, FPS, and duration match configuration.
+- [ ] Shot order and transitions are correct.
+- [ ] Audio is synchronized when present.
+- [ ] Final MP4 is readable and verified.
+- [ ] Editable source and reproduction notes are preserved.
