@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "id": "character-id",
+  "display_name": "Character Display Name",
+  "role": "protagonist",
+  "medium": "2d-vector-in-3d",
+  "visual_identity": {
+    "silhouette": "Describe the recognizable outer shape.",
+    "proportions": {
+      "head_to_total_height": 0.22,
+      "limb_style": "simple rounded line segments",
+      "notes": "Use project-approved graphic proportions; keep them stable."
+    },
+    "palette": [
+      { "name": "outline", "hex": "#202020", "usage": "primary linework" },
+      { "name": "accent", "hex": "#F4C542", "usage": "small identifying detail" }
+    ],
+    "materials": [
+      { "part": "linework", "type": "flat-color", "notes": "Consistent thickness and color." }
+    ],
+    "face": {
+      "eye_style": "simple dots",
+      "mouth_style": "small shape or line",
+      "facial_features": ["eyes", "mouth"]
+    },
+    "distinctive_features": ["one stable identifying feature"],
+    "wardrobe": [],
+    "props": []
+  },
+  "rig": {
+    "rig_type": "svg-joint-rig",
+    "coordinate_space": "character-local",
+    "root_control": "root",
+    "controls": ["root", "head", "left_arm", "right_arm", "left_leg", "right_leg"],
+    "capabilities": ["translate", "rotate", "scale"],
+    "unsupported_features": ["skeletal skinning unless separately implemented"],
+    "implementation_notes": "Confirm the actual rig adapter before animation."
+  },
+  "continuity": {
+    "canonical_height_units": 1.0,
+    "ground_contact": "feet align to the scene ground plane",
+    "screen_orientation": "face the intended camera or declared look target",
+    "identity_invariants": ["silhouette", "proportions", "palette", "face style", "distinctive features"],
+    "allowed_variations": ["expression", "pose", "temporary prop state"],
+    "forbidden_unapproved_changes": ["head/body proportion drift", "palette changes", "unmotivated wardrobe changes"]
+  },
+  "expressions": [
+    { "id": "neutral", "description": "Default resting expression", "visual_changes": ["neutral mouth"] },
+    { "id": "happy", "description": "Clearly pleased", "visual_changes": ["raised mouth corners", "slightly lifted brows"] },
+    { "id": "surprised", "description": "Sudden realization", "visual_changes": ["open mouth", "raised brows"] }
+  ],
+  "actions": [
+    { "id": "idle", "description": "Subtle breathing or settling", "controls": ["root", "head"] },
+    { "id": "walk", "description": "Looping walk cycle with planted foot contacts", "controls": ["root", "left_arm", "right_arm", "left_leg", "right_leg"] },
+    { "id": "point", "description": "Gesture toward a target", "controls": ["right_arm", "head"] },
+    { "id": "react", "description": "Readable reaction pose", "controls": ["root", "head", "left_arm", "right_arm"] }
+  ],
+  "asset_files": {
+    "source": null,
+    "exports": [],
+    "references": []
+  },
+  "metadata": {
+    "design_status": "template",
+    "approved": false,
+    "notes": "Replace all template values and obtain approval before production."
+  }
+}
