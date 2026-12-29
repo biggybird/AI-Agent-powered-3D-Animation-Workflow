@@ -70,7 +70,7 @@ Use the imported specialist packages as real production guidance, not as a flat 
 - **Creative:** `story-development`, `character-design`, `visual-style-direction`, `production-design-direction`, and `storyboard-previsualization`. Add `performance-direction` when character acting, gesture, expression, or dialogue beats matter.
 - **Asset:** `sculta`, `3d-asset-production`, the relevant `threejs-*` asset skills, and `threejs-scene-composition` for complete scene assembly. Scene composition does not replace standalone asset preparation.
 - **Cinematography:** `shot-director` remains the project's primary shot-planning authority. Use `cinematic-shot-direction` as complementary shot-coverage and editorial-language guidance. Use `lighting-direction` for motivated lighting plans and continuity; implement approved lighting in Three.js.
-- **Animation:** use `performance-direction` for what a character should act, and `threejs-animation` plus the applicable GSAP skills for how that performance is implemented. Do not confuse acting direction with a rig or animation runtime.
+- **Animation:** use `performance-direction` for what a character should act, `animation-library` for reusable frame-sampled character actions, `threejs-animation` for native clip/rig concepts, and applicable GSAP skills for shot-level orchestration. Do not confuse acting direction with a rig or animation runtime.
 - **Post-production:** use `editing-montage` for edit structure and rhythm, `music-supervision-scoring` for music and rights planning, `sound-design-foley` for effects/ambience, and the applicable Remotion skills for composition and rendering.
 - **QA and delivery:** use `generated-media-qa` alongside the project `quality-control` skill. The imported QA skill supplies broad media acceptance guidance; project checks must still verify the actual MP4, source project, assets, audio and configured delivery contract.
 
@@ -230,6 +230,10 @@ Keep source assets and runtime exports organized. Never overwrite user work with
 ## Sculta-to-Three.js asset handoff
 
 Use .agents/skills/asset-integration/SKILL.md and docs/asset-integration.md for every Sculta export. Prefer self-contained GLB and register each asset in production/asset-manifest.json. Preserve editable source, record source/export axes and units, and validate with python tools/validate_assets.py projects/<project-id>. The validator checks file structure and manifest consistency only. Never mark an asset import-tested until the pinned Three.js GLTFLoader has loaded it in the actual project and a preview has been visually inspected. Do not assume Sculta's Z-up coordinates were converted correctly by export; verify orientation and scale rather than applying a blanket rotation.
+
+## Reusable animation library
+
+Use `.agents/skills/animation-library/SKILL.md`, `docs/animation-library.md`, and `templates/animation-library/`. Generated projects receive the library under `src/animation/`. It provides a stable JointPose contract, a procedural stick-figure reference rig, and deterministic idle, walk, run, wave, point and react clips. Sample clips from absolute Remotion frames with `sampleClip()`. Keep root travel and camera blocking in the shot timeline, not inside a looping gait. For custom GLB characters, verify bone names/axes and write a mapping adapter. Expression labels are semantic cues, not a complete facial rig. Run `python tools/validate_animation_library.py projects/<project-id>` for static checks; actual motion quality requires Remotion preview and frame inspection.
 
 ## Three.js-to-Remotion render bridge
 
