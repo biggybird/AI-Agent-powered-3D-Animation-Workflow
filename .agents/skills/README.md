@@ -1,18 +1,24 @@
 # Skill Catalog
 
-The root instructions.md is the universal workflow authority. The orchestrator selects relevant specialist skills based on the brief and current project state.
+The root `instructions.md` defines the workflow. The orchestrator follows the preferred production chain:
+
+`Sculta → Three.js → Shot Director → GSAP + Three.js → Remotion`
 
 | Skill | Responsibility |
 |---|---|
-| animation-orchestrator | End-to-end coordination, task graph, approvals, delivery |
+| animation-orchestrator | Coordinates the full pipeline, dependencies, approvals, and delivery |
 | story-development | Story, script, beats, and scene breakdown |
-| character-design | Canonical character identity and variants |
-| asset-and-environment | Reusable props, environments, and asset contracts |
-| shot-direction | Cinematic framing, camera movement, and continuity |
-| 3d-scene-building | Assemble assets into renderable 3D scenes |
-| animation | Character and object motion |
+| character-design | Creates canonical characters with Sculta and prepares verified exports |
+| asset-and-environment | Plans reusable props and environments |
+| 3d-scene-building | Builds the 3D world and imports character assets with Three.js |
+| shot-direction | Uses Shot Director and implements camera plans in Three.js |
+| animation | Animates supported characters, props, and cameras with GSAP + Three.js |
 | lighting-and-lookdev | Materials, lighting, and visual treatment |
-| audio-and-compositing | Audio preparation and video assembly |
-| quality-control | Technical, visual, continuity, and delivery checks |
+| audio-and-compositing | Composes scenes and renders the final video with Remotion |
+| quality-control | Technical, visual, continuity, audio, and delivery checks |
 
-Skills are modular. A project may use only the relevant subset. Each skill must inspect available tools and avoid assuming a particular application is installed.
+## Optional supporting skills
+
+Style Sampling, Reverse Any Video, Still-to-Film, Viral Animated Shorts 3D, Hyperframes, and Three.js exporters may support specific projects. Use them only if actually installed, relevant, and understood.
+
+Do not assume a listed skill is available in every agent environment. Read its installed instructions before invoking it. Blender and Blender Python are excluded from this workflow.
