@@ -131,4 +131,17 @@ New project workspaces include a frame-driven ThreeCanvas starter under src/remo
 ## Reusable animation library
 
 Generated workspaces include frame-sampled character clips, procedural expressions and camera moves under src/animation/. The starter focuses on 2D stick figures in a 3D world and includes idle, walk, run, wave, point, react, push-in, pan-left and crane-up. See [Animation library docs](docs/animation-library.md). Static checks do not replace a real Remotion preview and visual inspection.
-\n## Visual QA\n\nThe project generator seeds a visual QA report. Review rendered diagnostic frames and the complete preview, record motion checks, and run the report validator. Optional ffprobe metadata inspection is available. See [Visual QA guide](docs/visual-qa.md).\n
+
+## Visual QA
+
+The project generator seeds a visual QA report. Review rendered diagnostic frames and the complete preview, record motion checks, and run the report validator. Optional ffprobe metadata inspection is available. See [Visual QA guide](docs/visual-qa.md).
+
+## End-to-end demo
+
+Generate the reproducible Glowing Orb demo workspace:
+
+~~~bash
+python tools/create_demo.py --projects-dir projects
+~~~
+
+The demo composes the bundled procedural stick figure and frame-sampled idle, walk, react, point and wave clips in a Three.js world, then registers the scene as a 10-second Remotion composition. Follow examples/glowing-orb-demo/README.md for the story beats and render commands. The repository provides source and static validation; a real MP4 still requires the approved runtime dependencies and actual render/visual QA.
