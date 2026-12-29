@@ -28,7 +28,7 @@ For example:
 - `blocky-story-animation/` adapts useful ideas from the supplied Roblox-style story-video package to this project's Three.js pipeline.
 - `viral-animated-shorts-3d/` supports original 2D-character-in-3D short videos and visual QA.
 
-Read bundled skills directly from `.agents/skills/`. These are instructions, not bundled executables or runtime packages. See [External skill integration](docs/external-skill-integration.md), the [Shot Director example](docs/shot-director-example.md), and the [Roblox-style skill audit](docs/roblox-style-skill-audit.md).
+Read bundled skills directly from `.agents/skills/`. These are instructions, not bundled executables or runtime packages. See [External skill integration](docs/external-skill-integration.md), the [uploaded skill-pack review](docs/uploaded-skill-pack-review.md), the [Shot Director example](docs/shot-director-example.md), and the [Roblox-style skill audit](docs/roblox-style-skill-audit.md).
 
 ## What it does
 
