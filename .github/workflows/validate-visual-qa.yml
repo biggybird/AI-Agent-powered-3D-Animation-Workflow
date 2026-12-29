@@ -40,10 +40,10 @@ jobs:
           test "$status" -eq 2
       - name: Test approval requires real frame evidence
         run: |
-          python - <<'PY'
-          import json
+          PROJECT_ROOT="$RUNNER_TEMP/projects/visual-qa-ci" python - <<'PY'
+          import json, os
           from pathlib import Path
-          root = Path("$RUNNER_TEMP/projects/visual-qa-ci")
+          root = Path(os.environ["PROJECT_ROOT"])
           report_path = root / "production/qa/visual-report.json"
           report = json.loads(report_path.read_text())
           report["review"].update({"reviewer":"CI test","date":"2026-12-29","verdict":"pass"})
