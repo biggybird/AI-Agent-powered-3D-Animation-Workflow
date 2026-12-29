@@ -5,25 +5,21 @@ description: Discovers and delegates to the user's installed Shot Director skill
 
 # Shot Direction with the External Shot Director
 
-## Important distinction
+## Bundled skill
 
-This repository's `shot-direction` skill is a **workflow adapter**. It does not contain, replace, or pretend to be the external **Shot Director** skill/tool. The external skill must already be installed in the agent environment.
-
-Never tell the user that Shot Director is available just because this adapter exists in the repository.
+The actual Shot Director skill is bundled in the sibling directory `.agents/skills/shot-director/`. This `shot-direction` skill is the project-specific adapter that applies it to this repository's Three.js/GSAP/Remotion pipeline. Do not search the user's installed skills for another copy.
 
 ## Purpose
 
 Use the actual installed Shot Director skill to plan cinematic shots, then implement its approved direction in the project's Three.js scene.
 
-## Discovery and invocation
+## Invocation
 
-1. Inspect the agent's installed skills/tools using the agent platform's documented discovery mechanism.
-2. Search for the exact installed skill named `Shot Director` or a clearly equivalent shot/camera direction skill.
-3. Read its complete instructions and any referenced examples before invoking it.
-4. Identify its real invocation method, required input fields, output format, and limitations. Do not invent a slash command, Python API, class name, or JSON schema.
-5. Invoke it through the exact mechanism documented by the installed skill. Supply the approved script/storyboard, scene context, character positions, style, duration, and aspect ratio.
-6. Save the external skill's raw output under `production/shot-direction/source-output/` when practical. Normalize it into `production/shot-list.md` without discarding useful direction.
-7. If the skill is missing, stop at this stage and report that the external dependency is unavailable. Do not silently pretend this repository adapter can perform its job.
+1. Read `.agents/skills/shot-director/SKILL.md` and the relevant bundled reference files in its `references/` directory.
+2. Follow its six-layer shot specification, move-selection guidance, shot-list format, and review checklist.
+3. Supply the approved script/storyboard, scene context, character positions, style, duration, and aspect ratio.
+4. Create the shot plan directly using the bundled skill. Do not search the user's installed skills for another copy or invent an external command/API.
+5. Save the plan under `production/shot-list.md` and retain any detailed direction notes under `production/shot-direction/`.
 
 ## Inputs
 
