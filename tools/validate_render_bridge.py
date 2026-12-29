@@ -6,7 +6,7 @@ from pathlib import Path
 
 REQUIRED = {
     "ThreeScene.tsx": ["ThreeCanvas", "useCurrentFrame", "useVideoConfig", "width={width}", "height={height}", "frame / fps", "GLTFLoader", "staticFile"],
-    "Root.tsx": ["Composition", "durationInFrames", "fps=", "width=", "height="],
+    "Root.tsx": ["Composition", "durationInFrames", "fps=", "width=", "height=", "ThreeDScene-9x16", "ThreeDScene-1x1"],
     "index.tsx": ["registerRoot", "RemotionRoot"],
     "remotion.config.ts": ["setChromiumOpenGlRenderer", '"angle"'],
 }
@@ -31,6 +31,14 @@ def main() -> int:
         for token in FORBIDDEN:
             if token in content:
                 errors.append(f"{path}: forbidden non-deterministic API {token!r}")
+    renderer = parser.parse_args().project / "tools" / "render_all.mjs"
+    if not renderer.is_file():
+        errors.append(f"missing multi-format renderer: {renderer}")
+    else:
+        renderer_content = renderer.read_text(encoding="utf-8")
+        for token in ["16:9", "9:16", "1:1", "output_formats", "renders/final"]:
+            if token not in renderer_content:
+                errors.append(f"{renderer}: missing multi-format contract token {token!r}")
     if errors:
         print("Render bridge validation FAILED:")
         for error in errors:
