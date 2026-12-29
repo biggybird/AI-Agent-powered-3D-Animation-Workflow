@@ -156,6 +156,7 @@ Record only verified environment facts.
         write_text(project_dir / "production" / "asset-manifest.json", json.dumps(asset_manifest, indent=2))
         write_text(project_dir / "production" / "character-registry.json", json.dumps({"characters": []}, indent=2))
         write_text(project_dir / "production" / "qa" / "technical-report.md", "# Technical QA report\n\nStatus: not run. Record evidence for each check.")
+        write_text(project_dir / "production" / "qa" / "visual-report.json", json.dumps(visual_qa_report, indent=2))
         write_text(project_dir / "production" / "render-bridge-report.md", "# Render bridge report\n\nStatus: not run. Record package versions, composition discovery, Studio preview, diagnostic frame renders, repeatability comparison and final render evidence. Static scaffold validation is not runtime evidence.")
         write_text(project_dir / "production" / "completion-report.md", "# Completion report\n\nStatus: not started.")
         write_text(project_dir / "production" / "storyboard" / "README.md", "# Storyboard\n\nAdd storyboard frames and shot references here.")
