@@ -163,10 +163,16 @@ def validate_asset(project: Path, entry: dict, seen: set[str], errors: list[str]
     info = inspect_glb(exported, asset_id, errors)
     if info is None:
         return
-    if info["meshes"] < expected.get("meshes_min", 0):
-        errors.append(f"{asset_id}: found {info['meshes']} meshes, expected at least {expected.get('meshes_min')}")
-    if info["materials"] < expected.get("materials_min", 0):
-        errors.append(f"{asset_id}: found {info['materials']} materials, expected at least {expected.get('materials_min')}")
+    meshes_min = expected.get("meshes_min")
+    materials_min = expected.get("materials_min")
+    if not isinstance(meshes_min, int) or isinstance(meshes_min, bool) or meshes_min < 0:
+        meshes_min = 0
+    if not isinstance(materials_min, int) or isinstance(materials_min, bool) or materials_min < 0:
+        materials_min = 0
+    if info["meshes"] < meshes_min:
+        errors.append(f"{asset_id}: found {info['meshes']} meshes, expected at least {meshes_min}")
+    if info["materials"] < materials_min:
+        errors.append(f"{asset_id}: found {info['materials']} materials, expected at least {materials_min}")
     integrity = entry.get("integrity", {})
     if isinstance(integrity, dict):
         if integrity.get("sha256") and integrity["sha256"].lower() != info["sha256"]:
