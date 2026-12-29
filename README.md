@@ -1,80 +1,83 @@
 # AI-Agent-powered-3D-Animation-Workflow
 
-An open, modular workflow for compatible AI agents to plan, create, inspect, and package 3D animated videos using tools available in the user's environment.
+A beginner-friendly, agent-operated workflow for producing 3D cartoon videos through reusable skills, code-driven scene building, shot direction, animation timelines, and video composition.
 
-**One workflow. Any compatible agent. Flexible tools. Reproducible projects.**
+**Sculta → Three.js → Shot Director → GSAP + Three.js → Remotion → MP4**
 
-This repository is a collection of workflow instructions, reusable skills, visual-style packs, templates, and examples. It is not a standalone animation application and does not bundle an AI model or renderer.
+This repository contains instructions, modular skills, style packs, templates, and examples. It is not a standalone animation application and does not bundle an AI model or renderer.
+
+## The production pipeline
+
+1. **Sculta:** create 3D cartoon characters and verify their supported exports.
+2. **Three.js:** build the 3D world, import characters, create props, materials, lighting, and scenes.
+3. **Shot Director:** plan camera angles, framing, movement, and transitions; implement the plan in Three.js.
+4. **GSAP + Three.js:** animate supported character controls, props, and cameras with reusable timelines.
+5. **Remotion:** assemble shots, audio, titles, and transitions; render the final MP4.
+
+**Blender and Blender Python are not part of this workflow.** The agent should operate programmatically wherever possible, so beginners do not need to perform routine application clicks.
 
 ## What it does
 
 - Turns a natural-language idea into a brief, script, storyboard, and shot list.
-- Inspects available tools before selecting a pipeline.
-- Detects a visual style and allows manual override.
+- Inspects installed skills and tools before production.
 - Maintains reusable character identities and continuity.
-- Builds scenes with camera, lighting, and animation direction.
-- Parallelizes independent tasks while respecting dependencies and file ownership.
+- Builds reusable 3D environments and scene components.
+- Directs cameras and coordinates animation.
 - Renders previews, inspects results, and performs quality checks.
 - Packages final video, editable source, reusable assets, and production documentation.
-
-## Design principles
-
-1. Universal core in instructions.md.
-2. Modular specialist skills under .agents/skills/.
-3. Tool-aware, not tool-locked.
-4. Hybrid autonomy with approval checkpoints.
-5. Persistent character identity and reusable assets.
-6. Reproducible project structure and honest verification.
-
-## Repository layout
-
-    instructions.md
-    .agents/skills/
-    styles/
-    adapters/
-    templates/
-    examples/
-    docs/
-
-Read docs/architecture.md and docs/workflow.md for the system design.
 
 ## Quick start
 
 1. Clone or download this repository.
-2. Open it in an AI agent that can read project files.
-3. Ask the agent to read instructions.md and inspect available skills and tools.
+2. Open it in a compatible AI agent that can read project files.
+3. Ask the agent to read `instructions.md` and the relevant files under `.agents/skills/`.
 4. Give it an animation brief.
-5. Let it generate project configuration and a production plan.
-6. Review approval checkpoints, then let production proceed.
+5. Let it inspect the installed tools and test the Sculta → Three.js → Shot Director → GSAP → Remotion handoffs.
+6. Review the character and preview approval checkpoints.
+7. Let it render and verify the final video.
 
 Example prompt:
 
-> Create a 30-second 3D short about a tiny robot discovering a glowing garden. Use a stylized cartoon look, 16:9 framing, and 30 FPS. Inspect my available tools first. Work autonomously, but ask me to approve the character design and first preview. Deliver the editable project and final video.
+> Create a 20-second 3D cartoon short about a tiny robot discovering a glowing garden. Use 16:9 framing at 30 FPS. Follow this repository's Sculta, Three.js, Shot Director, GSAP, and Remotion workflow. Do not use Blender. Inspect installed skills and test asset/render handoffs before production. Ask me to approve the character design and first preview. Deliver the final MP4 and editable source.
+
+## Beginner-first operation
+
+The agent should use scripts, code, and command-line workflows wherever practical. It should explain errors and technical decisions in simple language, avoid asking the user to click around in 3D applications, and ask permission before installing dependencies or changing the pipeline.
 
 ## Agent compatibility
 
-instructions.md is the universal source of truth. Skills use the SKILL.md convention under .agents/skills/. Agent products have different discovery rules. Do not assume that .agents/ automatically activates skills in every agent. If needed, explicitly point the agent to instructions.md and relevant SKILL.md files. See docs/agent-compatibility.md.
+`instructions.md` is the universal source of truth. Skills use the `SKILL.md` convention under `.agents/skills/`. Agent products have different discovery rules, so do not assume this folder is automatically loaded in every environment. See `docs/agent-compatibility.md`.
 
-## Tool philosophy
+## Tool handoffs and limitations
 
-Blender is not required. The workflow discovers tools at runtime. Three.js, Remotion, Sculta, FFmpeg, and other applications are possible choices, not guaranteed dependencies. See docs/tool-selection.md.
+The workflow's preferred tools are not guaranteed to be installed. Sculta export formats, Three.js loaders, Shot Director output, GSAP rig controls, and Remotion rendering integration must be verified in the target environment. Never claim a handoff works until it has been tested. See `docs/tool-selection.md`.
 
-## Style packs
+Optional supporting skills include Style Sampling, Reverse Any Video, Still-to-Film, Viral Animated Shorts 3D, Hyperframes, and Three.js exporters. They are used only when installed and relevant.
 
-Initial packs cover 3D cartoon, anime-inspired 3D, stickman in a 3D world, low-poly, and realistic 3D. They provide broad original visual direction, not instructions to copy a living artist or existing franchise.
+## Repository layout
+
+```text
+instructions.md
+.agents/skills/
+styles/
+adapters/
+templates/
+examples/
+docs/
+```
 
 ## Project output
 
-Projects should include final video, editable source, reusable assets, configuration, storyboard, shot list, continuity notes, dependencies, and a quality report. See docs/project-structure.md and templates/project-template/.
+Projects should preserve the final MP4, editable Three.js and Remotion source, character source/exports where permitted, reusable environments and props, configuration, storyboard, shot list, dependencies, reproduction notes, and QA report.
 
 ## Status
 
-Early workflow foundation. The core instructions, starter skills, style packs, and templates are being established. Tool integrations and end-to-end examples must be validated in the target environment.
+The workflow instructions and specialist skills are being aligned to the preferred pipeline. Full end-to-end compatibility still needs to be tested in each target agent environment.
 
 ## Contributing
 
-See CONTRIBUTING.md. Keep skills focused, document inputs and outputs, avoid hard dependencies, and include verification steps.
+See `CONTRIBUTING.md`. Keep skills focused, document inputs and outputs, avoid unverified assumptions, and include acceptance checks.
 
 ## License
 
-MIT. See LICENSE.
+MIT. See `LICENSE`.
