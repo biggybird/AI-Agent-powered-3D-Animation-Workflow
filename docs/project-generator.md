@@ -26,6 +26,9 @@ The generator creates a folder under `projects/<name>/` by default. Use `--proje
 - `production/state.json`: seven-stage task graph for the orchestrator.
 - `production/asset-manifest.json`, `character-registry.json`: structured registries.
 - `production/storyboard/`, `production/qa/`: storyboard and QA spaces.
+- `characters/_template/character.json`: canonical starter definition for each recurring character.
 - `characters/`, `assets/`, `src/`, `renders/`: asset, source and output folders.
+
+Copy `characters/_template/` to `characters/<character-id>/`, edit the definition, and register it in `production/character-registry.json`. Validate the registry with `python tools/validate_characters.py projects/<project-id>`. See [Character production system](character-system.md).
 
 The generator creates scaffolding only. It does not generate 3D assets, claim tools are installed, install dependencies, invoke external tools, or produce renders. Follow root `instructions.md` for the actual production workflow.
