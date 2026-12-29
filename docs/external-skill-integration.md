@@ -46,17 +46,16 @@ Only Sculta and Shot Director are named as preferred specialized skills in the c
 
 ## Shot Director handoff
 
-The repository adapter `.agents/skills/shot-direction/SKILL.md` owns the project-side handoff:
+The actual Shot Director skill is bundled at `.agents/skills/shot-director/SKILL.md`; its reference files belong beside it. The project adapter `.agents/skills/shot-direction/SKILL.md` applies that skill to this workflow:
 
-1. Discover and read the external Shot Director skill.
-2. Send it the approved script/storyboard, scene context, character positions, style, aspect ratio, and timing.
+1. Read the bundled Shot Director instructions and relevant references.
+2. Give it the approved script/storyboard, scene context, character positions, style, aspect ratio, and timing.
 3. Request shot purpose, framing, angle, composition, camera movement, duration, subject visibility, and continuity.
-4. Preserve the returned source output.
-5. Normalize the direction into `production/shot-list.md`.
-6. Get approval when configured.
-7. Implement the approved camera plan in Three.js and inspect preview frames.
+4. Save the resulting shot plan in `production/shot-list.md`.
+5. Get approval when configured.
+6. Implement the approved camera plan in Three.js and inspect preview frames.
 
-Use [Shot Director example handoff](shot-director-example.md) as a conceptual example only. Adapt it to the external skill's actual interface and output schema.
+Use [Shot Director example handoff](shot-director-example.md) as a practical example of translating shot direction into camera work.
 
 ## Missing skill behavior
 
