@@ -6,7 +6,7 @@ from pathlib import Path
 
 REQUIRED = {
     "ThreeScene.tsx": ["ThreeCanvas", "useCurrentFrame", "useVideoConfig", "width={width}", "height={height}", "frame / fps", "GLTFLoader", "staticFile"],
-    "Root.tsx": ["Composition", "durationInFrames", "fps=", "width=", "height=", "ThreeDScene-9x16", "ThreeDScene-1x1"],
+    "Root.tsx": ["Composition", "durationInFrames", "fps=", "width=", "height=", "ThreeDScene-9x16", "ThreeDScene-1x1", "ThreeDScene-60fps", "ThreeDScene-9x16-60fps", "ThreeDScene-1x1-60fps"],
     "index.tsx": ["registerRoot", "RemotionRoot"],
     "remotion.config.ts": ["setChromiumOpenGlRenderer", '"angle"'],
 }
@@ -36,7 +36,7 @@ def main() -> int:
         errors.append(f"missing multi-format renderer: {renderer}")
     else:
         renderer_content = renderer.read_text(encoding="utf-8")
-        for token in ["16:9", "9:16", "1:1", "output_formats", "renders/final"]:
+        for token in ["16:9", "9:16", "1:1", "output_formats", "renders/final", "--fps=", "60"]:
             if token not in renderer_content:
                 errors.append(f"{renderer}: missing multi-format contract token {token!r}")
     if errors:
