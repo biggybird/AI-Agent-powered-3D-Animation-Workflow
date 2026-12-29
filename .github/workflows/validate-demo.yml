@@ -1,0 +1,55 @@
+name: Validate end-to-end demo
+
+on:
+  push:
+    paths:
+      - "examples/glowing-orb-demo/**"
+      - "tools/create_demo.py"
+      - "tools/create_project.py"
+      - "tools/validate_render_bridge.py"
+      - "tools/validate_animation_library.py"
+      - "templates/remotion-three/**"
+      - "templates/animation-library/**"
+      - ".github/workflows/validate-demo.yml"
+  pull_request:
+    paths:
+      - "examples/glowing-orb-demo/**"
+      - "tools/create_demo.py"
+      - "tools/create_project.py"
+      - "tools/validate_render_bridge.py"
+      - "tools/validate_animation_library.py"
+      - "templates/remotion-three/**"
+      - "templates/animation-library/**"
+      - ".github/workflows/validate-demo.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  demo:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Compile demo generator and validators
+        run: python -m py_compile tools/create_demo.py tools/create_project.py tools/validate_render_bridge.py tools/validate_animation_library.py
+      - name: Generate the demo workspace
+        run: python tools/create_demo.py --projects-dir "$RUNNER_TEMP/projects"
+      - name: Validate generated render bridge
+        run: python tools/validate_render_bridge.py "$RUNNER_TEMP/projects/glowing-orb-demo"
+      - name: Validate generated animation library
+        run: python tools/validate_animation_library.py "$RUNNER_TEMP/projects/glowing-orb-demo"
+      - name: Verify demo composition and project evidence
+        run: |
+          test -f "$RUNNER_TEMP/projects/glowing-orb-demo/DEMO.md"
+          test -f "$RUNNER_TEMP/projects/glowing-orb-demo/production/shot-list.md"
+          grep -q 'id="GlowingOrbDemo"' "$RUNNER_TEMP/projects/glowing-orb-demo/src/remotion/Root.tsx"
+          grep -q 'MOTION_LIBRARY.walk' "$RUNNER_TEMP/projects/glowing-orb-demo/src/remotion/ThreeScene.tsx"
+          grep -q 'MOTION_LIBRARY.react' "$RUNNER_TEMP/projects/glowing-orb-demo/src/remotion/ThreeScene.tsx"
+          grep -q 'MOTION_LIBRARY.point' "$RUNNER_TEMP/projects/glowing-orb-demo/src/remotion/ThreeScene.tsx"
+          grep -q 'MOTION_LIBRARY.wave' "$RUNNER_TEMP/projects/glowing-orb-demo/src/remotion/ThreeScene.tsx"
+          test ! -e "$RUNNER_TEMP/projects/glowing-orb-demo/renders/final/glowing-orb-demo.mp4"
+          echo "Demo source and static contracts passed. Runtime rendering was not performed."
