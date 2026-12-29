@@ -8,7 +8,10 @@ The root `instructions.md` defines the workflow. The repository's skills are age
 |---|---|
 | animation-orchestrator | Coordinates the full pipeline, discovers external dependencies, manages approvals, and delivers the project |
 | story-development | Story, script, beats, and scene breakdown |
-| character-design | Guides the agent in discovering and using the separately installed Sculta skill |
+| character-design | Project-specific character design and Sculta handoff guidance |
+| sculta | Bundled Sculta modeling skill instructions; the Sculta runtime remains external |
+| 3d-cartoon-video-workflow | Bundled no-Blender pipeline guide for Sculta, Three.js, Shot Director, GSAP and Remotion |
+| blocky-story-animation | Adapts character sheets, beat-timed gestures, storyboard gates, sound design and QA from the supplied Roblox-style package |
 | asset-and-environment | Plans reusable props and environments |
 | 3d-scene-building | Builds the 3D world and imports character assets with Three.js |
 | shot-direction | Project adapter that invokes the bundled `shot-director` skill and translates its approved output into Three.js camera behavior |
@@ -21,9 +24,9 @@ The root `instructions.md` defines the workflow. The repository's skills are age
 
 ## External dependencies and optional skills
 
-Sculta and Shot Director must be installed in the target agent environment. Three.js, GSAP, and Remotion must be available in the project runtime. This repository does not bundle them.
+The Sculta and Shot Director skill instructions are bundled in this repository. The Sculta runtime/MCP server and the Three.js, GSAP and Remotion runtime packages must still be available in the target environment. This repository does not bundle those executables or packages.
 
-Style Sampling, Reverse Any Video, Still-to-Film, Viral Animated Shorts 3D, Hyperframes, and Three.js exporters are optional external helpers. Discover each one before use. Read its actual instructions and validate its outputs.
+The blocky-story adapter is included as a local skill. Other optional helpers such as Style Sampling, Reverse Any Video, Still-to-Film, Viral Animated Shorts 3D, HyperFrames and Three.js exporters should be used only when their actual skill files and dependencies are present. Read their instructions and validate their outputs.
 
 The agent must not assume a listed external skill is available, and must not invent invocation commands, classes, APIs, or output formats. See `docs/external-skill-integration.md`.
 
