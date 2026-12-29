@@ -98,6 +98,8 @@ def main() -> int:
         shutil.copy2(ROOT / "templates" / "runtime" / "package.json", project_dir / "package.json")
         shutil.copy2(ROOT / "templates" / "runtime" / "tsconfig.json", project_dir / "tsconfig.json")
         shutil.copytree(ROOT / "templates" / "remotion-three", project_dir / "src" / "remotion")
+        (project_dir / "tools").mkdir()
+        shutil.copy2(ROOT / "templates" / "runtime" / "tools" / "render_all.mjs", project_dir / "tools" / "render_all.mjs")
         (project_dir / "public" / "assets").mkdir(parents=True)
         (project_dir / "renders" / "preview").mkdir(parents=True)
         (project_dir / "renders" / "final").mkdir(parents=True)
@@ -184,7 +186,8 @@ Record only verified environment facts.
         return 1
 
     print(f"Created project: {project_dir}")
-    print(f"Style: {args.style} | {args.width}x{args.height} @ {args.fps} FPS | {args.duration}s | formats: {", ".join(output_formats)}")
+    formats_label = ", ".join(output_formats)
+    print(f"Style: {args.style} | {args.width}x{args.height} @ {args.fps} FPS | {args.duration}s | formats: {formats_label}")
     print("Created planning documents, asset/source folders, Remotion/Three.js bridge starter, reusable animation library, visual QA report template, configuration and 7-stage task graph.")
     print("No assets were generated and no external tools or packages were invoked.")
     print("Next: inspect production/brief.md and src/remotion/README.md, verify tools, then run the repository production orchestrator against this project's state.")
