@@ -133,6 +133,7 @@ Select a style pack under `styles/`. The user can override automatic style selec
 Use supporting skills when relevant and installed:
 - Blocky Story Animation: use character sheets, word-timed gestures, readable staging, camera tracking, sound planning and measured QA. This is a local adapter, not a Roblox runtime.
 - Viral Animated Shorts 3D: use the bundled skill for original 2D-character-in-3D shorts and measurable visual QA.
+- Universal Video Reference Analysis: inspect user-provided video files or accessible public URLs, then create a timestamped scene/shot breakdown and original adaptation blueprint. It cannot access every website or private/restricted video.
 - Style Sampling: derive a consistent visual direction from permitted references, when available.
 - Reverse Any Video: analyze permitted reference-video structure, pacing, and shot language, when available.
 - Still-to-Film: develop motion concepts from still-image references, when available.
