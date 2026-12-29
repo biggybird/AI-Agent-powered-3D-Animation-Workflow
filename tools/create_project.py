@@ -13,6 +13,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 SLUG_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 STYLES = {"3d-cartoon", "anime-inspired", "stickman-3d-world", "low-poly", "realistic"}
+FORMAT_DIMENSIONS = {"16:9": (1920, 1080), "9:16": (1080, 1920), "1:1": (1080, 1080)}
 
 
 def read_json(path: Path) -> dict:
@@ -35,8 +36,6 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--style", choices=sorted(STYLES), default="3d-cartoon")
     parser.add_argument("--duration", type=int, default=30, help="Target duration in seconds")
     parser.add_argument("--fps", type=int, choices=(30, 60), default=30, help="Output frame rate: 30 or 60 FPS (default: 30)")
-    parser.add_argument("--width", type=int, default=1920)
-    parser.add_argument("--height", type=int, default=1080)
     parser.add_argument("--formats", default="16:9,9:16", help="Comma-separated render formats: 16:9, 9:16, 1:1")
     parser.add_argument("--projects-dir", type=Path, default=ROOT / "projects")
     parser.add_argument("--force", action="store_true", help="Allow creation inside an existing empty directory only")
@@ -48,8 +47,8 @@ def main() -> int:
     if not SLUG_RE.fullmatch(args.name):
         print("ERROR: --name must be a lowercase kebab-case slug.", file=sys.stderr)
         return 2
-    if args.duration < 1 or args.fps < 1 or args.width < 1 or args.height < 1:
-        print("ERROR: duration, FPS, width and height must all be positive integers.", file=sys.stderr)
+    if args.duration < 1:
+        print("ERROR: duration must be a positive integer.", file=sys.stderr)
         return 2
     output_formats = [value.strip() for value in args.formats.split(",") if value.strip()]
     supported_formats = {"16:9", "9:16", "1:1"}
@@ -57,6 +56,7 @@ def main() -> int:
         print("ERROR: --formats must be a comma-separated, unique selection of 16:9,9:16,1:1.", file=sys.stderr)
         return 2
 
+    primary_width, primary_height = FORMAT_DIMENSIONS[output_formats[0]]
     project_dir = args.projects_dir.resolve() / args.name
     if project_dir.exists():
         if not args.force:
@@ -78,8 +78,8 @@ def main() -> int:
     config["project"].update({"name": args.name, "description": args.description, "title": args.title})
     config["style"].update({"pack": args.style, "selection": "manual", "manual_override": True})
     config["video"].update({
-        "width": args.width, "height": args.height, "fps": args.fps,
-        "aspect_ratio": f"{args.width // math.gcd(args.width, args.height)}:{args.height // math.gcd(args.width, args.height)}",
+        "width": primary_width, "height": primary_height, "fps": args.fps,
+        "aspect_ratio": output_formats[0],
         "duration_seconds": args.duration, "output_formats": output_formats,
     })
     state["project_id"] = args.name
@@ -98,6 +98,12 @@ def main() -> int:
         shutil.copy2(ROOT / "templates" / "runtime" / "package.json", project_dir / "package.json")
         shutil.copy2(ROOT / "templates" / "runtime" / "tsconfig.json", project_dir / "tsconfig.json")
         shutil.copytree(ROOT / "templates" / "remotion-three", project_dir / "src" / "remotion")
+        root_entry = project_dir / "src" / "remotion" / "Root.tsx"
+        root_content = root_entry.read_text(encoding="utf-8")
+        duration_marker = "export const DURATION_SECONDS = 10;"
+        if duration_marker not in root_content:
+            raise RuntimeError("Remotion Root.tsx is missing the duration template marker.")
+        root_entry.write_text(root_content.replace(duration_marker, f"export const DURATION_SECONDS = {args.duration};"), encoding="utf-8")
         (project_dir / "tools").mkdir()
         shutil.copy2(ROOT / "templates" / "runtime" / "tools" / "render_all.mjs", project_dir / "tools" / "render_all.mjs")
         (project_dir / "public" / "assets").mkdir(parents=True)
@@ -127,8 +133,8 @@ This workspace contains planning scaffolds, a deterministic Remotion/Three.js st
 - **Visual style:** {args.style}
 - **Target duration:** {args.duration} seconds
 - **Frame rate:** {args.fps} FPS
-- **Resolution:** {args.width} × {args.height}
-- **Primary aspect ratio:** {args.width}:{args.height}
+- **Primary resolution:** {primary_width} × {primary_height}
+- **Primary aspect ratio:** {output_formats[0]}
 - **Render formats:** {", ".join(output_formats)}
 - **Pipeline:** Sculta → Three.js → Shot Director → GSAP + Three.js → Remotion
 
@@ -188,7 +194,7 @@ Record only verified environment facts.
 
     print(f"Created project: {project_dir}")
     formats_label = ", ".join(output_formats)
-    print(f"Style: {args.style} | {args.width}x{args.height} @ {args.fps} FPS | {args.duration}s | formats: {formats_label}")
+    print(f"Style: {args.style} | primary {primary_width}x{primary_height} @ {args.fps} FPS | {args.duration}s | formats: {formats_label}")
     print("Created planning documents, asset/source folders, Remotion/Three.js bridge starter, reusable animation library, visual QA report template, configuration and 7-stage task graph.")
     print("No assets were generated and no external tools or packages were invoked.")
     print("Next: inspect production/brief.md and src/remotion/README.md, verify tools, then run the repository production orchestrator against this project's state.")
