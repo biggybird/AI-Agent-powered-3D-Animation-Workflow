@@ -8,7 +8,7 @@ function sampleTrack(keys:MotionKey[]|undefined,frame:number):number{
  return last.value;
 }
 export function sampleClip(clip:MotionClip,absoluteFrame:number,fps:number):SampledMotion{
- if(!Number.isFinite(absoluteFrame)||!Number.isFinite(fps)||fps<=0)throw new Error("absoluteFrame must be finite and fps positive");
+ if(!Number.isFinite(absoluteFrame)||!Number.isFinite(fps)||fps<=0||clip.durationFrames<=0)throw new Error("absoluteFrame must be finite, fps and clip duration must be positive");
  const raw=Math.max(0,absoluteFrame),localFrame=clip.loop?raw%clip.durationFrames:clamp(raw,0,clip.durationFrames);
  const pose:Record<string,readonly [number,number,number]>={};
  for(const joint of JOINTS){const track:JointTrack|undefined=clip.tracks[joint];if(track)pose[joint]=[sampleTrack(track.x,localFrame),sampleTrack(track.y,localFrame),sampleTrack(track.z,localFrame)];}
@@ -20,6 +20,6 @@ export function blendPoses(a:JointPose,b:JointPose,amount:number):JointPose{
  return out as JointPose;
 }
 export function sampleTransition(from:MotionClip,to:MotionClip,absoluteFrame:number,fps:number,transitionFrames:number,startFrame=0):SampledMotion{
- const a=sampleClip(from,absoluteFrame,fps),b=sampleClip(to,absoluteFrame,fps),t=transitionFrames<=0?1:clamp((absoluteFrame-startFrame)/transitionFrames,0,1);
+ const elapsed=Math.max(0,absoluteFrame-startFrame),a=sampleClip(from,absoluteFrame,fps),b=sampleClip(to,elapsed,fps),t=transitionFrames<=0?1:clamp(elapsed/transitionFrames,0,1);
  return {pose:blendPoses(a.pose,b.pose,t),expression:t<0.5?a.expression:b.expression,localFrame:b.localFrame};
 }
