@@ -50,3 +50,13 @@ The generator copies `templates/animation-library/` into `src/animation/`. It in
 ## Reproducible demonstration
 
 Run `python tools/create_demo.py --projects-dir projects` to generate the Glowing Orb demo workspace with a filled shot list and a dedicated 10-second Remotion composition. The demo now registers landscape, portrait and square compositions and can be rendered through `npm run render:all`. See [the demo guide](../examples/glowing-orb-demo/README.md).
+
+
+## Known limitations and expectations
+
+- The starter's automatic portrait/square adjustment only scales horizontal subject spacing. It does not intelligently redesign every shot, camera move, or composition for each aspect ratio. Review every requested format and add shot-specific camera/blocking overrides where needed.
+- The starter currently registers a 10-second demonstration timeline (300 frames at 30 FPS or 600 frames at 60 FPS). A generated project's requested duration is recorded in its config/brief, but custom scene timelines must be updated to match that duration; do not assume the starter automatically expands or trims the story.
+- 60 FPS doubles the number of frames compared with 30 FPS for the same duration. It can increase render time, storage, and compute use; it does not make a video twice as long.
+- Frame-rate variants use the same frame-driven scene logic. They do not automatically create more detailed character animation or guarantee that every external asset/animation system samples correctly at 60 FPS. Verify motion and timing at both rates.
+- The project generator creates scaffolding only. It does not generate characters, install external tools, or guarantee that Sculta exports are compatible with the runtime.
+- Static validators check structure/contracts, not visual quality. Inspect rendered frames and full videos before claiming visual approval.
