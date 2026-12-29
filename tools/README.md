@@ -19,7 +19,9 @@ The default manifest is `tools/skill-sources.json`. Each source pins a repositor
 
 - Downloads each source repository archive once per source.
 - Discovers valid skill folders containing `SKILL.md`.
-- Preserves the complete folder, including references, scripts, assets, and other support files.
+- Preserves the complete runtime skill folder, including references, scripts, assets, and other support files.
+- Supports nested skill roots, so sources can be curated by department.
+- Excludes repository-only `EVAL.md` scoring guides from runtime imports.
 - Skips existing local skill folders unless `--overwrite` is supplied.
 - Rejects archive paths that could escape the destination directory.
 - Records per-file SHA-256 hashes and import outcomes in `tools/skill-import-report.json`.
@@ -42,4 +44,4 @@ Use `--overwrite` only when intentionally refreshing local copies. Review the di
 
 ## Adding more sources
 
-Edit `tools/skill-sources.json` and add another source object. Use a pinned commit SHA for reproducibility. Set `skills_root` to the directory containing the skill folders. Leave `include` empty to discover all valid skills, or list exact folder names to import only selected skills.
+Edit `tools/skill-sources.json` and add another source object. Use a pinned commit SHA for reproducibility. Set `skills_root` to the directory containing the selected skill folders, including nested paths such as `skills/production/audio-craft`. Leave `include` empty to discover all valid skills under that root, or list exact folder names to import only selected skills. Keep source licenses in the repository when redistributing imported packages.
