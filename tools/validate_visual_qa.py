@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate a visual-QA report and optionally probe its rendered video with ffprobe."""
+"""Validate a visual-QA report and optionally probe its rendered video with ffprobe."""\n# A successful verdict requires recorded frame evidence and completed motion review.
 from __future__ import annotations
 import argparse
 import json
