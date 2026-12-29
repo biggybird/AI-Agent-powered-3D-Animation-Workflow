@@ -52,17 +52,17 @@ Treat these as defaults and override them from the brief.
 - Physically plausible: heavy things stay heavy and still unless the story moves them.
 - Even, readable pacing; music-led. Add sound effects only when asked or when the story turns on a sound, and say so in the plan.
 
-## References
+## Shot-planning checklist
 
-Read the relevant bundled files in `references/`:
-- `foundations.md`: blocking, six layers, prompt order.
-- `moves.md`: camera move vocabulary and look-alike pairs.
-- `instructions.md`: move specification and choreography.
-- `templates.md`: fill-in prompts for common shot types.
-- `cheat-sheets.md`: choose moves by feeling or scene task.
-- `time-and-space.md`: scale, geography, screen direction, clocks, rhythm, and continuity.
-- `review.md`: shot-list and generated-clip review.
-- `depth-renderer.md`: mapping for still-image depth-parallax pipelines.
+For each shot, define all six layers:
+1. Subject and action.
+2. Shot size.
+3. Camera angle and height.
+4. Lens and focus.
+5. Camera move.
+6. Pace, timing, and limits.
+
+Choose camera movement by narrative purpose. Distinguish pan from truck, zoom from dolly, and POV from FPV. Specify a move's start, end, direction, speed, duration, and what must remain unchanged. For sequences, establish geography, scale references, screen direction, eyelines, foreground/midground/background, rhythm, and continuity. Review both each shot and the sequence as a whole before implementation.
 
 ## Three.js and Remotion handoff
 
