@@ -105,6 +105,10 @@ The imported packages are routed by `docs/skill-integration-matrix.md`. Use `doc
 | `visual-style-direction` | [calesthio/generative-media-skills@8c85352d5d75](https://github.com/calesthio/generative-media-skills/tree/8c85352d5d75d4dcbe58480bd138e37b9742bab1/skills/production/creative-direction/visual-style-direction) | 1 |
 <!-- END AUTO-IMPORTED SKILLS -->
 
+## Character production system
+
+Project workspaces include `characters/_template/character.json`. Copy and adapt it for each recurring character, register the definition in `production/character-registry.json`, and validate with `python tools/validate_characters.py projects/<project-id>`. See `docs/character-system.md`. Metadata validation does not replace runtime rig/import/visual tests.
+
 ## Production task orchestration
 
 The `animation-orchestrator` skill defines the coordinator role. The executable task-graph helper is `tools/production_orchestrator.py`; its lifecycle and state contract are documented in `docs/production-orchestrator.md`. Initialize `production/state.json` from `templates/production-state.example.json`. The helper validates dependencies and reports task readiness; it does not execute external tools.
