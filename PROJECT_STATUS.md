@@ -223,6 +223,26 @@ Acceptance criteria:
 - Seeking to a frame produces the expected state without relying on uncontrolled wall-clock playback.
 - CI verifies the rendered output.
 
+### P1.6: Character Acting & Performance System — PLANNED
+
+**Goal:** Stop characters from defaulting to camera-facing, stiff, presentation-like poses. Make acting, gaze, body mechanics, and interaction explicit production requirements.
+
+Tasks:
+- Add per-shot gaze targets and eye/head orientation controls; default gaze should follow story intent, not the camera.
+- Define body-facing direction separately from head and eye direction.
+- Add blocking and pose beats for discovery, attention shifts, hesitation, reach, contact, reaction, balance, and settling.
+- Add anticipation, weight shifts, overlapping action, follow-through, and secondary motion.
+- Add camera-aware staging rules: three-quarter views, profiles, over-the-shoulder shots, and motivated camera movement.
+- Require character performance notes in the shot plan and validate that animation source implements them.
+- Extend visual QA to flag unexplained direct-to-camera gaze, frozen poses, foot sliding, clipping, and repetitive gestures.
+- Preserve the 2D-stickman-in-3D-world style; improve rig controls before considering a fully 3D character redesign.
+
+Acceptance criteria:
+- A test scene demonstrates a character looking at and interacting with scene targets without defaulting to camera gaze.
+- Head, gaze, torso, and limb direction can be controlled independently where the rig supports it.
+- A short acting test includes anticipation, a clear action, reaction, and settle.
+- QA reports distinguish detectable technical issues from subjective acting-quality judgments.
+
 ### P2.1: Autonomous production execution
 
 **Goal:** Move from task-graph validation to real stage execution.
@@ -371,8 +391,8 @@ The project has completed important foundational work:
 - Generator configuration behavior improved for duration and preset formats.
 
 The next near-term priorities are:
-1. Finish the post-merge main-branch runtime render verification.
-2. Complete P1.5 by passing and reviewing GSAP integration CI.
+1. Complete P1.5 by passing and reviewing GSAP integration CI.
+2. Build P1.6 Character Acting & Performance System to improve gaze, staging, and natural movement.
 3. Build the autonomous stage executor and asset/shot handoffs.
 4. Prove the complete prompt-to-video workflow with inspectable evidence.
 5. Add meaningful visual QA, recovery, and a permanent public demo.
