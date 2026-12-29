@@ -1,30 +1,36 @@
 ---
 name: animation
-description: Creates readable character and object motion with consistent timing, rig behavior, and continuity.
+description: Animates Three.js characters, props, and cameras with GSAP timelines.
 ---
 
-# Animation
+# GSAP + Three.js Animation
 
 ## Purpose
-Animate characters and objects according to script, shot direction, and style pack.
+Create reusable, synchronized animation timelines for the Three.js scenes.
 
 ## Inputs
-Character profiles, rigs or procedural models, shot list, scene source, and style pack.
+Three.js scene objects, supported character rig interfaces, approved shot list, timing notes, and project configuration.
 
 ## Procedure
-1. Inspect available rig, runtime, and supported motion methods.
-2. Define action beats, key poses, timing, and transitions.
-3. Block motion before refinement.
-4. Preserve proportions, rig constraints, and contact relationships.
-5. Add anticipation, follow-through, and secondary motion when useful.
-6. Check motion at representative frames and normal playback speed.
-7. Record reusable animation profiles where useful.
+1. Inspect the installed GSAP version and Three.js project conventions.
+2. Inspect character assets and confirm which transforms, bones, morph targets, or controls can actually be animated.
+3. Build one timeline per shot or clearly scoped sequence.
+4. Animate supported character controls, props, and cameras with GSAP.
+5. Coordinate multiple timelines against the shot's duration and Remotion frame timeline.
+6. Use deliberate easing, readable poses, anticipation, follow-through, and secondary motion where appropriate.
+7. Keep timelines deterministic and seekable by time or frame. Avoid uncontrolled wall-clock animation.
+8. Create reusable action functions and timeline templates.
+9. Test start, middle, end, and transition timestamps.
+10. Check drift, intersections, snapping, timing, and continuity.
+
+Do not assume every Sculta asset has a rig or that GSAP can control a feature until verified.
 
 ## Outputs
-Animation source, clips or keyframe data, timing notes, and previews.
+GSAP timeline source, reusable animation functions, rig-control notes, timing metadata, and preview captures.
 
 ## Acceptance checks
-- [ ] Action is readable at normal speed.
-- [ ] Character proportions remain stable.
-- [ ] Timing matches shot plan.
-- [ ] No obvious unintended intersections remain.
+- [ ] Timelines control the intended Three.js objects.
+- [ ] Supported character rig controls work.
+- [ ] Timeline progress is deterministic and seekable.
+- [ ] Representative timestamps have been inspected.
+- [ ] Motion matches the shot plan and preserves character identity.
