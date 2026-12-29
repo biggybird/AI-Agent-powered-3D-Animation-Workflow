@@ -1,0 +1,373 @@
+# AI-Agent-powered-3D-Animation-Workflow
+## Project context, progress, and remaining roadmap
+
+**Repository:** https://github.com/biggybird/AI-Agent-powered-3D-Animation-Workflow  
+**Snapshot date:** 29 December 2026  
+**Status:** Strong workflow foundation; not yet self-sufficient end to end.
+
+---
+
+## 1. Project purpose
+
+This repository is an AI-agent-operated workflow framework for producing 3D cartoon videos. It is intended to let an AI coding/production agent take a creative brief, plan a story, create or integrate assets, direct shots, animate scenes, render videos, and verify the outputs.
+
+The target visual direction includes **2D stickmen inside a 3D world**, with room for broader 3D cartoon characters and scenes.
+
+The preferred production pipeline is:
+
+```text
+Creative brief
+    ↓
+Story / script / shot planning
+    ↓
+Asset creation or import (Sculta where suitable)
+    ↓
+Three.js scene construction
+    ↓
+Shot Director / camera planning
+    ↓
+GSAP + Three.js animation
+    ↓
+Remotion composition and rendering
+    ↓
+MP4 outputs + technical and visual QA
+```
+
+The repo is a **workflow and skill framework**, not a standalone animation application. It does not bundle an AI model, Sculta runtime/MCP server, Three.js, GSAP, Remotion, or a complete rendering environment. It relies on an AI agent and external tools/runtime dependencies.
+
+### Architecture principles
+
+- Separate creative planning, assets, cinematography, animation, rendering, and QA.
+- Prefer programmatic production over routine GUI clicking.
+- Do not pretend a stage ran when it was skipped or unavailable.
+- Keep limitations and external dependencies visible in documentation.
+- Validate outputs with evidence, not merely successful process exit codes.
+- Keep runtime versions explicit and verify imported skill examples against the installed runtime.
+
+### Important technology decision
+
+The preferred stack is **Sculta → Three.js → Shot Director → GSAP + Three.js → Remotion → MP4**.
+
+Blender and Blender Python are not part of the intended production path.
+
+---
+
+## 2. Current capabilities and verified progress
+
+### P0: CI render-bridge repair — COMPLETE
+
+**Problem:** The render-bridge CI fixture did not copy `render_all.mjs` into the temporary project, causing the validation workflow to fail.
+
+**Change:** Updated `.github/workflows/validate-render-bridge.yml` so the fixture includes the required runtime render script.
+
+**Verification:**
+- Commit: `b9b8f7cf4653a505fcade21d08ec83744024472a`
+- CI run: https://github.com/biggybird/AI-Agent-powered-3D-Animation-Workflow/actions/runs/52497657727
+- Result: successful.
+
+### P1.1: Three.js runtime compatibility policy — COMPLETE
+
+**Problem:** Some imported skills target newer Three.js / React Three Fiber versions than the repo runtime.
+
+**Decision:** Keep the runtime on the existing pinned baseline rather than upgrade blindly. Agents must check compatibility against the installed runtime and adapt examples when needed.
+
+**Runtime baseline recorded:**
+- Three.js: `0.171.0` (r171)
+- `@types/three`: `0.171.0`
+- React Three Fiber: `9.1.2`
+- React / React DOM: `19.0.0`
+- Remotion: `4.0.552`
+
+**Changes:** Added `docs/threejs-version-compatibility.md` and updated relevant instructions, skill documentation, render-bridge documentation, and CI triggers.
+
+**Verification:**
+- Commit: `7c85a8e985d712035436055ca76a6cd7ed726953`
+- CI run: https://github.com/biggybird/AI-Agent-powered-3D-Animation-Workflow/actions/runs/52498497987
+- Result: successful.
+
+### P1.2: Real rigged-character asset-to-render test — COMPLETE
+
+**Goal:** Prove that an animated, rigged GLB can travel through the Three.js and Remotion runtime. A static GLB import is not sufficient evidence.
+
+**Implementation:**
+- Added:
+  - `templates/remotion-three/RiggedCharacterScene.tsx`
+  - `templates/remotion-three/RiggedCharacterRoot.tsx`
+  - `templates/remotion-three/rigged-character-index.tsx`
+  - `docs/character-integration-test.md`
+- Test fixture: Khronos glTF Sample Assets Fox GLB, pinned to an immutable source revision and checked by blob hash.
+- The test uses `GLTFLoader`, `SkeletonUtils.clone`, `SkinnedMesh`, the `Walk` animation clip, and `AnimationMixer`.
+- CI renders a 1280×720, 30fps, 120-frame Remotion composition, checks output metadata and frame differences, creates a contact sheet, and uploads evidence.
+- Attribution for the model, rigging, animation, and conversion is documented.
+
+**Verification:**
+- CI run: https://github.com/biggybird/AI-Agent-powered-3D-Animation-Workflow/actions/runs/52499800994
+- User reported the run succeeded; all 16 steps passed.
+- Contact-sheet review showed the fox and its motion were relatively small/subtle. The test demonstrates technical integration, not production-quality acting or cinematography.
+
+**Explicit boundary:** This test does **not** prove that Sculta can create rigs, skin characters, or generate skeletal animation. It also does not prove arbitrary GLB compatibility, strong character identity continuity, foot contact, deformation quality, or cinematic quality.
+
+### P1.3: Project-generator configuration correctness — IMPLEMENTED; CI CHECKS WERE STARTED
+
+**Changes:**
+- Removed `--width` and `--height` options because the renderer supports fixed preset dimensions rather than arbitrary custom dimensions.
+- Added fixed format dimensions:
+  - `16:9` → 1920×1080
+  - `9:16` → 1080×1920
+  - `1:1` → 1080×1080
+- Project metadata now derives primary width, height, and aspect ratio from the first selected format.
+- `--duration` now updates the generated Remotion duration marker, rather than only recording a requested value.
+- Updated generator documentation and demo-generation arguments.
+- Expanded generator validation to test a 45-second, 60fps project with portrait and square formats.
+
+**CI runs:**
+- Generator validation: https://github.com/biggybird/AI-Agent-powered-3D-Animation-Workflow/actions/runs/52501073545
+- Demo validation: https://github.com/biggybird/AI-Agent-powered-3D-Animation-Workflow/actions/runs/52501173741
+- Runtime render: https://github.com/biggybird/AI-Agent-powered-3D-Animation-Workflow/actions/runs/52501173632
+
+**Status note:** At the last recorded poll, the runtime-render workflow was still running at the landscape/portrait/square MP4 render step. Do not mark the full P1.3 runtime verification complete until the final workflow result is checked. The implementation was pushed, but that last runtime run's final outcome was not established in the available project notes.
+
+---
+
+## 3. Current runtime and repository capabilities
+
+| Area | Current status |
+|---|---|
+| Project generation | Implemented |
+| Production task-graph / readiness validation | Implemented, but not a full execution engine |
+| Three.js + Remotion rendering | Working in CI |
+| Landscape, portrait, and square formats | Implemented; runtime verification should be checked for the latest run |
+| 30fps and 60fps output variants | Implemented in runtime workflow |
+| Rigged GLB animation render | Demonstrated with a pinned Fox fixture |
+| Sculta-generated rigged character | Not demonstrated |
+| GSAP integration | Not yet integrated into runtime dependencies and proven |
+| Autonomous Shot Director execution | Not yet proven as an executed stage |
+| Prompt-to-video autonomous production | Not yet proven end to end |
+| Reproducible npm installation | Incomplete; lockfile missing at last inspection |
+| Automated visual-quality approval | Incomplete; current checks are mostly technical |
+
+### Important implementation detail
+
+`tools/production_orchestrator.py` is currently a **task-graph validator/readiness helper**, not a true autonomous production engine. It does not itself call agents, operate Sculta, animate a scene, or manage the entire production process.
+
+The glowing-orb demo is also not proof of full autonomous workflow execution. `tools/create_demo.py` generates a project and copies hand-authored demo files; it explicitly does not install runtime packages or render a video.
+
+---
+
+## 4. Critique v2: findings and validation
+
+A second review scored the repo **8/10**, up from 7/10. The overall assessment is that the foundation is strong, but the repository still does not prove a dependable prompt-to-video workflow.
+
+| Critique item | Assessment | Notes |
+|---|---|---|
+| CI proves the stack, not the complete workflow | Valid | Existing demo is hand-authored; no complete agent-driven Sculta-to-shot-to-animation-to-render proof. |
+| GSAP is orphaned | Valid | Instructions require GSAP, but `gsap` was absent from the runtime `package.json` at last inspection. |
+| No lockfile | Valid | `templates/runtime/package-lock.json` returned 404 at last inspection; CI used `npm install`, not `npm ci`. |
+| Determinism claim is untested | Valid | Existing frame checks do not establish that two independent renders are identical. |
+| Character test is weak as a quality test | Mostly valid | It verifies a real rigged GLB animation path, but frame differences do not prove identity continuity or animation quality. The docs do state these limitations. |
+| README lacks a permanent watchable artifact | Partly valid | The README contains useful architecture and quick-start information, but a temporary CI artifact is not a durable public showcase. |
+| CI trigger coverage has gaps | Valid | Runtime workflow path filters do not cover every relevant skill and documentation area. |
+| Skill/runtime version skew | Valid concern | Many imported skill examples target newer Three.js versions than the pinned runtime. |
+| Operational gaps | Valid | A doctor/preflight tool, audio/caption pipeline, cost/time model, happy-path manifest, and simpler skill loading would improve usability. |
+| Repo hygiene / discoverability | Partly valid | Description, topics, visible demo, and PR gating can be improved; low star count alone is not a technical defect. |
+
+---
+
+## 5. Current blockers and why the repo is not self-sufficient yet
+
+The repo is **not self-sufficient yet**. It is a useful framework with working pieces, not a fully autonomous animation factory.
+
+1. **Reproducible dependencies:** The runtime lockfile was missing. A lockfile must be generated by npm in an environment with registry access. The previous attempt in the build environment could not reach the npm registry, so no fake lockfile was created and CI was not switched prematurely to `npm ci`.
+2. **GSAP:** The intended animation stack names GSAP, but the runtime dependency and a real GSAP-driven render path still need to be added and tested.
+3. **Autonomous production execution:** The task graph describes/validates stages, but the agent still needs to execute the stages and pass real outputs between them.
+4. **Asset pipeline:** Sculta is useful for static geometry/CAD tasks, but the current evidence does not show Sculta producing a rigged, animated character. A documented alternative asset route is required when Sculta cannot perform a stage.
+5. **Shot Director:** The repo needs a real handoff from shot/camera planning into scene and animation source, then into rendering.
+6. **End-to-end proof:** One creative prompt should produce a complete set of verified outputs without manually filling hidden gaps.
+7. **Visual QA and recovery:** Technical metadata and frame differences are not enough. The system needs meaningful visual checks, failure diagnosis, and controlled retries.
+8. **Public showcase:** A permanent, watchable demo should be easy for a new visitor to find.
+
+External requirements remain: an AI coding/production agent, appropriate Sculta integration/runtime where used, Node/npm, Remotion-compatible rendering dependencies, FFmpeg or equivalent media tooling, and any external assets or services the chosen workflow needs.
+
+---
+
+## 6. Remaining roadmap
+
+The roadmap below is a recommended sequence based on the audit. Items are not marked complete until implementation and verification evidence exist.
+
+### P1.4: Reproducible runtime installation
+
+**Goal:** Make the runtime dependency tree reproducible.
+
+Tasks:
+- Generate `templates/runtime/package-lock.json` using npm with registry access.
+- Inspect the generated lockfile and commit it.
+- Ensure `tools/create_project.py` copies the lockfile into generated projects wherever it copies the matching `package.json`.
+- Change CI from `npm install` to `npm ci`.
+- Validate clean install and render workflows using the committed lockfile.
+- Confirm generated projects can also use `npm ci`.
+
+Acceptance criteria:
+- Lockfile is committed and matches `package.json`.
+- Clean CI install succeeds with `npm ci`.
+- Generated projects contain the matching lockfile.
+- Render and validation workflows pass.
+
+**Current state:** Blocked on generating a genuine lockfile in an environment with npm registry access. Do not fabricate one.
+
+### P1.5: Real GSAP integration
+
+**Goal:** Prove that GSAP is part of the actual animation pipeline, not just named in instructions.
+
+Tasks:
+- Add and pin GSAP in runtime dependencies.
+- Add a small, deterministic GSAP + Three.js animation example.
+- Define lifecycle/cleanup and frame-seeking behavior compatible with Remotion's deterministic rendering.
+- Add a CI render that exercises the GSAP timeline.
+- Document when to use GSAP versus direct frame-based animation.
+
+Acceptance criteria:
+- GSAP is installed from the lockfile.
+- A Remotion render visibly uses GSAP-controlled animation.
+- Seeking to a frame produces the expected state without relying on uncontrolled wall-clock playback.
+- CI verifies the rendered output.
+
+### P2.1: Autonomous production execution
+
+**Goal:** Move from task-graph validation to real stage execution.
+
+Tasks:
+- Define stage input/output contracts and artifact locations.
+- Make the agent execute the stages in order.
+- Persist stage results, logs, and failure states.
+- Pass validated outputs from one stage to the next.
+- Prevent later stages from claiming success when an upstream stage failed or was skipped.
+
+Acceptance criteria:
+- A production run creates actual artifacts for each completed stage.
+- Stage status is evidence-backed.
+- Failures are reported clearly and do not silently become success.
+
+### P2.2: Complete asset pipeline
+
+**Goal:** Establish a practical asset creation/import path.
+
+Tasks:
+- Define the Sculta handoff for the operations it actually supports.
+- Validate exported assets and metadata.
+- Clearly distinguish static geometry generation from rigging/skinning/animation.
+- Provide a supported external rigged-character import route when Sculta cannot create the required rig.
+- Record asset provenance, license, scale, coordinate conventions, and animation clips.
+
+Acceptance criteria:
+- At least one asset is created through the documented asset workflow and consumed by the scene.
+- The manifest records how the asset was made and what it supports.
+- No stage claims Sculta rigging unless it is genuinely demonstrated.
+
+### P2.3: End-to-end prompt-to-video workflow test
+
+**Goal:** Run one creative brief through the complete workflow.
+
+Tasks:
+- Feed a single prompt to the agent.
+- Produce a script/brief and shot list.
+- Create or import assets.
+- Build the Three.js scene.
+- Produce camera and animation timelines.
+- Render 16:9 and 9:16 outputs.
+- Record metadata, logs, and QA evidence.
+
+Acceptance criteria:
+- Landscape and portrait MP4s are produced.
+- The outputs correspond to the same story and preserve character identity.
+- The run report identifies automated, manually reviewed, skipped, and unavailable stages.
+- Every claimed stage has evidence.
+
+### P2.4: Visual QA and recovery
+
+**Goal:** Detect bad outputs, not merely successful renders.
+
+Tasks:
+- Generate contact sheets and representative frame samples.
+- Check black/empty frames, missing assets, clipping, framing, and major continuity failures.
+- Add audio/video metadata checks when audio is supported.
+- Define retry rules for recoverable failures.
+- Keep human review for subjective quality judgments.
+
+Acceptance criteria:
+- QA report distinguishes technical checks from visual checks.
+- Known failure cases are detected.
+- Retries are bounded and logged.
+- The system never describes automated checks as proof of artistic quality.
+
+### P2.5: Public demo and documentation
+
+Tasks:
+- Produce a durable demo video or GIF and commit or host it in a stable public location.
+- Update README with a visible demo, verified quick start, supported features, and limitations.
+- Add repository description and relevant topics.
+- Broaden CI triggers or add skill/runtime compatibility checks.
+- Add a doctor/preflight command for tool and dependency availability.
+- Consider a compact skill-loading path to reduce overlap and context overhead.
+
+Acceptance criteria:
+- A new visitor can quickly understand and watch what the repo actually produces.
+- Quick-start commands are tested.
+- External dependencies and limitations are explicit.
+- Relevant changes trigger appropriate validation.
+
+---
+
+## 7. Suggested full-workflow test prompt
+
+Use this prompt with the AI agent once the relevant workflow stages are available. It is deliberately designed to expose skipped stages rather than reward a superficial render.
+
+### Test title: The Button Nobody Should Press
+
+Create a 10-second 3D cartoon video about two simple stick-figure characters in a futuristic laboratory. A large red button sits on a pedestal with a clear warning sign. One character points at the warning; the other presses the button. Gravity switches off, loose objects float, and a tiny robot gives a thumbs-up.
+
+Requirements:
+1. Follow the repository's documented production workflow from brief to final render.
+2. Create or register the characters and required assets. Use Sculta where it is suitable. If a stage requires a capability Sculta does not provide, use a documented alternative and state exactly what was used.
+3. Produce a script/brief and a shot list with camera intent.
+4. Build the scene in Three.js.
+5. Use a real GSAP timeline for the animation if the GSAP integration is available. Do not claim GSAP was used if it was not.
+6. Render both 16:9 and 9:16 versions at 30fps.
+7. Keep character appearance and identity consistent across shots and aspect ratios.
+8. Add sound effects only if the repository has a supported audio workflow. Otherwise list audio as not implemented.
+9. Do not silently skip unavailable stages or describe planned work as completed.
+10. Produce:
+    - creative brief / script
+    - shot list and camera plan
+    - asset manifest with provenance
+    - character definitions
+    - scene and animation source
+    - landscape and portrait MP4s
+    - render metadata and QA report
+    - a stage report listing completed, automated, manually reviewed, skipped, and unavailable work
+
+The final report must clearly separate:
+- what actually ran,
+- what was generated,
+- what was checked automatically,
+- what still requires human review,
+- what could not be completed and why.
+
+---
+
+## 8. Progress snapshot
+
+The project has completed important foundational work:
+- Render-bridge CI fixture repaired.
+- Three.js runtime compatibility policy documented.
+- A real rigged GLB animation path demonstrated through Three.js and Remotion.
+- Generator configuration behavior improved for duration and preset formats.
+
+The next near-term priorities are:
+1. Confirm the final outcome of the P1.3 runtime render CI run.
+2. Complete P1.4 with a genuine npm lockfile and `npm ci`.
+3. Complete P1.5 by integrating and testing GSAP.
+4. Build the autonomous stage executor and asset/shot handoffs.
+5. Prove the complete prompt-to-video workflow with inspectable evidence.
+6. Add meaningful visual QA, recovery, and a permanent public demo.
+
+**Overall verdict:** The repository has a credible technical foundation and useful working components. It is not yet self-sufficient. The key transition is from a documented collection of tools and skills to an agent that reliably executes the entire production pipeline and proves the result.
