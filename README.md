@@ -8,9 +8,9 @@ This repository contains workflow instructions, modular repository skills/adapte
 
 ## The production pipeline
 
-1. **Sculta:** use the separately installed Sculta skill/tool to create 3D cartoon characters and verify its supported exports.
+1. **Sculta:** follow the bundled Sculta skill instructions; verify that the Sculta executable/MCP server is available, then create and validate supported 3D assets.
 2. **Three.js:** build the 3D world, import characters, create props, materials, lighting, and scenes.
-3. **Shot Director:** use the separately installed Shot Director skill to plan camera angles, framing, movement, and transitions; implement the approved plan in Three.js.
+3. **Shot Director:** use the bundled Shot Director skill to plan camera angles, framing, movement, and transitions; implement the approved plan in Three.js.
 4. **GSAP + Three.js:** animate supported character controls, props, and cameras with reusable timelines.
 5. **Remotion:** assemble shots, audio, titles, and transitions; render the final MP4.
 
@@ -85,7 +85,7 @@ Projects should preserve the final MP4, editable Three.js and Remotion source, c
 
 ## Status
 
-This repository provides the workflow instructions and adapters. Actual availability and end-to-end compatibility of external skills/tools must be verified in each target agent environment.
+This repository bundles workflow and specialist skill instructions. Sculta's runtime and the Three.js, GSAP and Remotion packages remain environment dependencies; verify their availability and end-to-end compatibility in each target agent environment.
 
 ## Contributing
 
