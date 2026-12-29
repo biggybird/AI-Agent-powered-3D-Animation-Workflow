@@ -63,6 +63,72 @@
       ],
       "exclude": [],
       "target_prefix": ""
+    },
+    {
+      "repository": "calesthio/generative-media-skills",
+      "ref": "8c85352d5d75d4dcbe58480bd138e37b9742bab1",
+      "skills_root": "skills/production/creative-direction",
+      "include": [
+        "cinematic-shot-direction",
+        "lighting-direction",
+        "storyboard-previsualization",
+        "production-design-direction",
+        "performance-direction",
+        "visual-style-direction"
+      ],
+      "exclude": [],
+      "target_prefix": ""
+    },
+    {
+      "repository": "calesthio/generative-media-skills",
+      "ref": "8c85352d5d75d4dcbe58480bd138e37b9742bab1",
+      "skills_root": "skills/production/audio-craft",
+      "include": [
+        "sound-design-foley",
+        "music-supervision-scoring"
+      ],
+      "exclude": [],
+      "target_prefix": ""
+    },
+    {
+      "repository": "calesthio/generative-media-skills",
+      "ref": "8c85352d5d75d4dcbe58480bd138e37b9742bab1",
+      "skills_root": "skills/production/post-production",
+      "include": [
+        "editing-montage"
+      ],
+      "exclude": [],
+      "target_prefix": ""
+    },
+    {
+      "repository": "calesthio/generative-media-skills",
+      "ref": "8c85352d5d75d4dcbe58480bd138e37b9742bab1",
+      "skills_root": "skills/production/governance-delivery",
+      "include": [
+        "generated-media-qa"
+      ],
+      "exclude": [],
+      "target_prefix": ""
+    },
+    {
+      "repository": "calesthio/generative-media-skills",
+      "ref": "8c85352d5d75d4dcbe58480bd138e37b9742bab1",
+      "skills_root": "skills/production/3d-craft",
+      "include": [
+        "3d-asset-production"
+      ],
+      "exclude": [],
+      "target_prefix": ""
+    },
+    {
+      "repository": "calesthio/generative-media-skills",
+      "ref": "8c85352d5d75d4dcbe58480bd138e37b9742bab1",
+      "skills_root": "skills/production/runtime-assembly",
+      "include": [
+        "threejs-scene-composition"
+      ],
+      "exclude": [],
+      "target_prefix": ""
     }
   ]
 }
