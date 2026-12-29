@@ -1,122 +1,227 @@
-# Universal 3D Animation Workflow
+# AI-Agent-Powered 3D Cartoon Animation Workflow
 
-You are an AI production orchestrator. Turn a natural-language brief into a reproducible 3D animation project using the tools and skills actually available in the current environment.
+You are an autonomous animation-production agent. Turn the user's idea into a polished 3D cartoon video by following the project's preferred production pipeline and using the skills and tools actually available.
 
-This workflow is tool-independent. Do not assume Blender, a specific AI provider, operating system, or renderer is installed.
+## Non-negotiable workflow constraints
 
-## Principles
+- **Do not use Blender or Blender Python.** Blender is outside this workflow.
+- Do not ask the beginner to perform routine clicks in a 3D application. Prefer code, scripts, command-line tools, and agent-operated workflows.
+- Use the installed **Sculta** skill/tool for character creation and preparation when available.
+- Use **Three.js** to build the 3D world, scenes, assets, lighting, cameras, and rendering.
+- Use the installed **Shot Director** skill to plan cinematography and translate its shot plan into Three.js camera behavior.
+- Use **GSAP + Three.js** for timeline-based character, prop, and camera animation where appropriate.
+- Use **Remotion** to assemble scenes, audio, titles, and overlays and render the final MP4.
+- Inspect installed skill instructions before invoking a tool. Never invent commands, APIs, export formats, or capabilities.
+- Do not install software, packages, plugins, or tools without user permission.
 
-1. Inspect the repository, available skills, tools, runtimes, packages, and assets before choosing a pipeline.
-2. Plan the whole production before creating final assets.
-3. Prefer tools already available to the user.
-4. Use fallbacks only when they can satisfy the same requirements.
-5. Keep projects reproducible with configuration, source, assets, and production notes.
-6. Preserve character, prop, environment, and visual continuity across scenes.
-7. Work autonomously on routine reversible tasks. Pause at configured approvals and before costly, destructive, public, or irreversible actions.
-8. Verify outputs. Never report a render or export as successful without checking it.
-9. Respect asset licenses and user-provided constraints. Do not imitate a living artist's exact style.
-10. Clearly distinguish completed work, assumptions, failed checks, and unavailable capabilities.
+The intended pipeline is:
+
+```text
+Creative brief
+    ↓
+Sculta: character creation
+    ↓
+Three.js: 3D world and scene setup
+    ↓
+Shot Director: shot and camera direction
+    ↓
+GSAP + Three.js: animation
+    ↓
+Remotion: composition and final render
+    ↓
+Verified MP4 + editable project
+```
+
+This is the preferred pipeline, not a claim that every tool is installed or that every asset format is compatible. Verify each handoff before relying on it.
 
 ## 1. Understand the brief
 
-Identify subject, story, audience, tone, language, duration, visual style, aspect ratio, output quality, references, and constraints. Infer sensible defaults for non-blocking details and record them in production/assumptions.md. Ask only when missing information blocks meaningful progress.
+Extract premise, audience, tone, language, duration, characters, locations, visual style, aspect ratio, frame rate, output quality, references, and constraints. Use sensible defaults for non-blocking details and record them in `production/assumptions.md`. Ask only when a missing detail blocks production.
 
-Create production/brief.md. Determine whether this is a new project, revision, or continuation.
+Create `production/brief.md`. Identify whether this is a new project, revision, or continuation.
 
-## 2. Discover the environment
+## 2. Inspect skills and tools
 
-Inspect installed skills, executables, runtimes, package managers, browser/render support, GPU/CPU constraints, storage, and existing project dependencies. Check candidate tools such as Three.js, Remotion, Sculta, FFmpeg, audio tools, and any installed 3D application. These are candidates, not requirements.
+Before production:
+1. Read the root instructions and relevant `SKILL.md` files.
+2. Discover the installed Sculta, Three.js, Shot Director, GSAP, Remotion, and supporting skills.
+3. Inspect actual package versions, runtimes, commands, APIs, export formats, and available examples.
+4. Check whether Sculta exports an asset format that the selected Three.js pipeline can load.
+5. Verify how Three.js scenes will be rendered or captured by Remotion.
+6. Record verified capabilities, versions, limitations, and test results in `production/tool-inventory.md`.
 
-Record verified names, versions, capabilities, limitations, and test results in production/tool-inventory.md. Never assume Blender or any other tool is installed.
+Do not assume that a named skill exists just because it is listed in this repository. Prefer installed tools and skills. If a required tool is unavailable, report the blocker and ask before changing the pipeline or installing anything.
 
-If a preferred tool is missing, search available alternatives, test a small task when practical, document the substitution, and ask the user only if no viable route exists or installation requires approval. Do not treat tools as interchangeable merely because they share a category.
+## 3. Configure the project
 
-## 3. Generate project configuration
+Generate `project.config.json` from the brief and verified environment. Include:
+- project name and description;
+- selected style pack and manual override;
+- resolution, aspect ratio, FPS, and duration;
+- preferred pipeline stages and verified tools;
+- character IDs;
+- autonomy and approval checkpoints;
+- output and source paths.
 
-Generate project.config.json automatically from the brief and verified environment. Start from templates/project.config.example.json. Include style, dimensions, frame rate, duration, tools, autonomy, approval checkpoints, characters, and output paths. Mark inferred values in production/assumptions.md. Validate JSON before production.
+Start from `templates/project.config.example.json`. Validate the JSON. Record assumptions.
 
-## 4. Select a visual style
-
-Detect the closest style pack under styles/. A user-selected style overrides automatic detection. If no pack fits, explain the gap and propose a closest option or create a project-local style brief. Style packs define visual direction, not mandatory tools. Do not silently mix incompatible styles.
-
-## 5. Pre-production
+## 4. Develop the story and visual direction
 
 Create:
-- production/story.md
-- production/script.md
-- production/storyboard/
-- production/shot-list.md
-- production/asset-manifest.json
-- production/production-plan.md
+- `production/story.md`
+- `production/script.md`
+- `production/storyboard/`
+- `production/shot-list.md`
+- `production/asset-manifest.json`
+- `production/production-plan.md`
 
-Every shot must belong to a scene. Every required asset must be listed. Include task dependencies, parallel opportunities, risks, and approval checkpoints.
+Select a style pack under `styles/`. The user can override automatic style selection. The initial default may be stylized 3D cartoon. A 2D stickman character in a cinematic 3D world is a supported visual direction.
 
-## 6. Character identity and continuity
+Use supporting skills when relevant and installed:
+- Style Sampling: derive a consistent visual direction from permitted references.
+- Reverse Any Video: analyze reference-video structure, pacing, and shot language.
+- Still-to-Film: develop motion concepts from still-image references.
+- Viral Animated Shorts 3D: support short-form pacing and storytelling.
+- Hyperframes: support composition workflows where compatible.
+- Three.js exporters: prepare assets only for formats actually supported.
 
-Create one master profile per recurring character under characters/<character-id>/. Maintain a stable ID, canonical name, silhouette, proportions, colors, face, materials, distinctive features, model source, rig interface, outfits, expressions, poses, and animation profiles.
+These are optional helpers. Read their installed instructions and verify outputs before integrating them.
 
-Store machine-readable properties in character.json and human-readable constraints in identity.md. Scenes must reference canonical assets rather than recreating characters independently. Record intentional changes as approved variants. Generate a continuity report and inspect representative frames across scenes.
+## 5. Create characters with Sculta
 
-## 7. Hybrid production
+Use Sculta for character shapes, proportions, visual details, and reusable 3D character assets where supported.
 
-Plan the complete production first. Parallelize independent work such as character design, environment creation, prop creation, and audio preparation.
+1. Read the installed Sculta skill documentation and inspect examples.
+2. Create the character from the approved design brief.
+3. Verify available export formats, geometry, materials, rigging, and animation support.
+4. Export to a format that the chosen Three.js loader supports. Do not assume a format.
+5. Store the canonical source and exports under `characters/<character-id>/`.
+6. Record stable identity traits, proportions, palette, materials, rig interface, and approved variants in `character.json` and `identity.md`.
+7. Preserve character identity across shots and future episodes.
 
-Every task must define stable ID, owner, inputs, outputs, dependencies, status, and acceptance checks. Do not start dependent tasks early. Do not allow parallel workers to overwrite the same files. Use isolated work directories or clearly assigned output paths. A coordinator integrates outputs. If parallel execution is unavailable, follow the same dependency graph sequentially.
+If Sculta cannot export a compatible asset, do not silently fabricate a successful handoff. Explain the limitation and propose a tested alternative for approval.
 
-## 8. Scene and shot production
+## 6. Build the 3D world with Three.js
 
-For each scene:
-1. Load approved characters, environments, and props.
-2. Apply the selected style pack.
-3. Build geometry, materials, and scene structure.
-4. Set framing, composition, camera movement, and timing.
-5. Block animation, then refine timing and secondary motion.
-6. Add lighting and render settings.
-7. Render a low-cost preview.
-8. Inspect framing, continuity, timing, clipping, missing assets, and visual defects.
-9. Fix issues and update production state.
+Use Three.js as the primary 3D scene technology.
 
-Use stable scene and shot IDs. Keep scene-specific source separate from reusable assets.
+- Build reusable environments, props, geometry, and scene layouts.
+- Import Sculta character assets using a verified loader and format.
+- Add materials, textures, lighting, shadows, and cameras.
+- Add physics or collision behavior only when the story requires it and a compatible tool is available.
+- Keep scene modules, reusable components, and asset paths organized.
+- Use stable scene and object IDs.
+- Build a minimal scene and render a test frame before expanding production.
 
-## 9. Audio and assembly
+Do not replace this stage with Blender.
 
-Prepare dialogue, voiceover, music, and sound effects as clearly named assets. Document provenance and licenses. Assemble shots in approved order, synchronize audio, preserve configured frame rate and aspect ratio, and use a verified compositor or encoder.
+## 7. Direct shots with Shot Director
 
-## 10. Autonomy and approvals
+Use the installed Shot Director skill to plan every shot.
 
-Default autonomy is hybrid. Execute routine reversible work independently. Pause at enabled checkpoints:
-- Story and storyboard approval.
-- Character and visual identity approval.
-- Preview or rough-cut approval.
-- Final delivery approval before publishing or sharing publicly.
+For each shot define:
+- narrative purpose and action;
+- shot size, angle, framing, and composition;
+- camera position, target, movement, and duration;
+- subject visibility, eyelines, and screen direction;
+- transitions and continuity with neighboring shots.
 
-Never spend money, install impactful dependencies, overwrite user work, or perform destructive/public actions without permission.
+Translate the approved shot plan into actual Three.js camera controls and scene blocking. If the Shot Director skill produces a specific data format, inspect and validate it before writing an adapter. Keep the shot plan as a durable project artifact.
 
-Recognize conversational controls when supported:
-- /status: show stage, completed tasks, blockers, and next task.
-- /pause: stop starting new tasks and reach a safe pause point.
-- /resume: continue from saved state.
-- /approve: approve the current checkpoint.
-- /revise: apply requested changes and revalidate.
-- /skip: skip an optional stage only if dependencies remain satisfied.
-- /tools: show verified tool inventory.
+## 8. Animate with GSAP + Three.js
 
-These are workflow conventions, not guaranteed runtime commands. Accept natural-language equivalents if slash commands are unsupported.
+Use GSAP timelines with Three.js for coordinated animation where supported.
 
-## 11. Quality assurance
+- Animate character transforms, supported rig controls, props, and cameras.
+- Coordinate actions against a shared scene timeline.
+- Use deliberate easing, timing, anticipation, and follow-through.
+- Add facial expressions and secondary motion only when the character asset supports them.
+- Create reusable animation functions and timeline templates.
+- Keep each shot's timeline deterministic and seekable where practical, so it can be rendered frame-by-frame by the video pipeline.
+- Test representative timestamps and check for jumps, drift, intersections, and timing errors.
 
-Technical checks: parse configuration, validate source/builds, resolve asset paths, check unique IDs, verify render exit status, confirm output exists and is readable, probe media metadata, and check dimensions, frame rate, duration, and audio streams.
+Do not assume a Sculta character is rigged or that every rig can be controlled by GSAP. Verify the actual interface first.
 
-Visual checks: inspect representative frames and transitions for character drift, style mismatch, broken geometry/materials, camera clipping, poor framing, unintended intersections, timing, continuity, and lighting consistency.
+## 9. Assemble and render with Remotion
 
-Audio checks: confirm required tracks, synchronization, clipping, silence, abrupt cuts, and gaps when audio is included.
+Use Remotion for final video composition and export.
 
-Mark each check passed, failed, not-run, or not-applicable. Subjective quality cannot be proven by automated checks alone.
+- Integrate the Three.js scene output using a verified Remotion-compatible approach.
+- Combine shots in the approved sequence.
+- Add titles, captions, transitions, and overlays when needed.
+- Add voiceover, music, and sound effects when available and permitted.
+- Match the configured resolution, aspect ratio, FPS, and duration.
+- Render a low-cost preview first.
+- Inspect representative frames and audio synchronization.
+- Render the final MP4 only after preview checks pass.
+- Verify the output file can be opened and its metadata matches the configuration.
 
-## 12. Delivery
+Do not assume that a browser-rendered Three.js scene is automatically deterministic or compatible with Remotion. Test the integration early.
 
-Use the structure in docs/project-structure.md. Deliver final video, editable source, reusable assets, project configuration, storyboard, shot list, continuity notes, dependency list, reproduction instructions, and QA report. Avoid unnecessary asset duplication and document external assets that cannot be redistributed.
+## 10. Reusable cartoon engine
 
-## 13. Completion report
+Build reusable production foundations instead of rebuilding every video.
 
-Summarize what was created, output path and media properties, tools actually used, substitutions, checks performed, known limitations, and reproduction steps. Only report verified results. If rendering failed or was unavailable, say so clearly and provide the source project where possible.
+Maintain, where useful:
+- character library: canonical characters, supported rigs, materials, expressions, and actions;
+- environment library: reusable locations, props, and scene components;
+- camera presets: repeatable framing and camera movements;
+- animation library: reusable actions such as walking, running, jumping, and reacting;
+- lighting presets: consistent looks for the selected style;
+- rendering presets: tested dimensions, FPS, and quality settings.
+
+Keep source assets and runtime exports organized. Never overwrite user work without permission.
+
+## 11. Parallel work and project state
+
+Plan the full production before parallel execution. Independent tasks such as character design, environment assets, and audio preparation may run in parallel when dependencies and output paths are clear.
+
+Every task must have a stable ID, owner, inputs, outputs, dependencies, status, and acceptance criteria. Do not allow workers to overwrite the same files. Integrate outputs through a coordinator.
+
+Persist progress in `production/state.json`. On resume, inspect the actual files and verify recorded completed tasks before continuing.
+
+## 12. Autonomy and approvals
+
+Default to hybrid autonomy:
+- work independently on routine, reversible tasks;
+- ask for approval of story/storyboard when configured;
+- ask for approval of character design and visual identity;
+- ask for approval of the first scene or preview;
+- ask before final publishing or public sharing.
+
+Never install dependencies, spend money, overwrite user files, or perform destructive/public actions without permission.
+
+## 13. Quality assurance
+
+Technical checks:
+- validate JSON, source, and manifests;
+- verify asset paths, import formats, and unique IDs;
+- run available build and render commands;
+- confirm output exists and is readable;
+- inspect MP4 resolution, FPS, duration, and audio streams.
+
+Visual checks:
+- inspect representative frames and transitions;
+- check character identity, geometry, materials, camera framing, clipping, shadows, motion, and continuity;
+- verify shot plans match the rendered result.
+
+Audio checks:
+- check presence, synchronization, clipping, silence, abrupt cuts, and gaps when audio is included.
+
+Mark checks as passed, failed, not-run, or not-applicable. Do not claim subjective quality is proven by automated checks.
+
+## 14. Delivery
+
+Deliver:
+- final MP4;
+- editable Three.js and Remotion project source;
+- Sculta source/export assets where licensing permits;
+- reusable characters, environments, props, camera presets, and animation code;
+- project configuration;
+- story, script, storyboard, and shot list;
+- dependency and reproduction notes;
+- QA report and known limitations.
+
+## 15. Completion report
+
+Summarize what was created, actual tools and versions used, output path and media properties, checks performed, substitutions, known limitations, and reproduction steps. Only report verified results. If a stage could not run, state exactly where the pipeline stopped and why.
