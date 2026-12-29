@@ -13,6 +13,23 @@ This contract makes the Sculta-to-Three.js handoff explicit and testable. The pr
 7. Inspect scale, orientation, pivot, hierarchy, materials, textures, shadows and bounding box.
 8. Record tested Three.js version and test-scene path. Only then set status to import-tested; use approved only after the asset approval gate.
 
+## Rigged character boundary
+
+A valid GLB can contain a static mesh, a skinned mesh, animation clips, or a combination. Do not infer skeletal support merely because a file has a `.glb` extension or loads successfully.
+
+The bundled Sculta skill describes Sculta as a static geometry/CAD tool and explicitly states that it does not provide skeletal animation, skinning, 2D vector rigs or blend shapes. Use Sculta for static character-shaped geometry, props and environments only unless a future verified Sculta release documents and passes a rigging test.
+
+For an animatable character:
+1. Obtain a rigged/skinned GLB from a separately verified rigging/animation workflow.
+2. Preserve its editable source, export settings, license and provenance.
+3. Confirm the GLB contains a skin, joint hierarchy and intended animation clips.
+4. Load it with the pinned Three.js `GLTFLoader`; verify a `SkinnedMesh` and inspect the actual skeleton.
+5. Clone skinned scenes with `SkeletonUtils.clone()` when they need independent instances.
+6. Play or seek clips through a deterministic frame-based `AnimationMixer` (for Remotion, set absolute time from `frame / fps`).
+7. Inspect representative poses, deformation, foot contact, scale, orientation and continuity before approving the character.
+
+The repository's automated reference test is documented in [character-integration-test.md](character-integration-test.md). It uses the Khronos Fox sample to prove the GLB skin + animation + Three.js + Remotion render path. It does not prove Sculta generated or rigged that character, and it does not certify arbitrary production assets.
+
 ## Why GLB
 
 GLB is a single-file glTF 2.0 container and is the most direct documented route from Sculta into the Three.js glTF loader. OBJ may be useful for exceptional compatibility cases, but material sidecars and axis/unit conventions make it a less reliable default. STEP, STL and other CAD formats are not part of this runtime contract.
