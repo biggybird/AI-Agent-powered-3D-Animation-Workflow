@@ -34,7 +34,7 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--description", default="", help="One-sentence project premise")
     parser.add_argument("--style", choices=sorted(STYLES), default="3d-cartoon")
     parser.add_argument("--duration", type=int, default=30, help="Target duration in seconds")
-    parser.add_argument("--fps", type=int, default=30)
+    parser.add_argument("--fps", type=int, choices=(30, 60), default=30, help="Output frame rate: 30 or 60 FPS (default: 30)")
     parser.add_argument("--width", type=int, default=1920)
     parser.add_argument("--height", type=int, default=1080)
     parser.add_argument("--formats", default="16:9,9:16", help="Comma-separated render formats: 16:9, 9:16, 1:1")
