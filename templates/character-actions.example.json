@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "character_id": "character-id",
+  "actions": [
+    { "id": "idle", "description": "Subtle resting motion", "loop": true, "root_motion": false, "controls": ["root", "head"] },
+    { "id": "walk", "description": "Alternating steps with planted contacts", "loop": true, "root_motion": true, "controls": ["root", "left_arm", "right_arm", "left_leg", "right_leg"] },
+    { "id": "run", "description": "Faster alternating steps with clear anticipation and recovery", "loop": true, "root_motion": true, "controls": ["root", "left_arm", "right_arm", "left_leg", "right_leg"] },
+    { "id": "turn", "description": "Turn body and gaze toward a target", "loop": false, "root_motion": false, "controls": ["root", "head"] },
+    { "id": "point", "description": "Point toward a target while maintaining balance", "loop": false, "root_motion": false, "controls": ["right_arm", "head"] },
+    { "id": "react", "description": "Readable anticipation, reaction pose and settle", "loop": false, "root_motion": false, "controls": ["root", "head", "left_arm", "right_arm"] }
+  ]
+}
