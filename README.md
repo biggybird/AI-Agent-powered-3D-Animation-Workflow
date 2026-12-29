@@ -128,6 +128,10 @@ The Sculta-to-Three.js handoff uses self-contained GLB exports, a per-project as
 
 New project workspaces include a frame-driven ThreeCanvas starter under src/remotion/. It uses the official @remotion/three integration, includes a GLTFLoader example and has a static validator. See [Render bridge documentation](docs/render-bridge.md) and the threejs-remotion-bridge skill. The scaffold does not install dependencies or prove runtime rendering; test the actual Remotion environment and repeat diagnostic frames before treating the bridge as production-ready.
 
+## Multi-format video rendering
+
+Generated projects can render the same animation as landscape (1920×1080), portrait/Reels (1080×1920), and square (1080×1080) MP4s. By default, `npm run render:all` produces landscape and portrait versions. Add `1:1` when square output is needed: `npm run render:all -- 16:9,9:16,1:1`. Each format is registered as a Remotion composition and written as a separate file under `renders/final/`. See [Render bridge documentation](docs/render-bridge.md) for details and framing limitations.
+
 ## Reusable animation library
 
 Generated workspaces include frame-sampled character clips, procedural expressions and camera moves under src/animation/. The starter focuses on 2D stick figures in a 3D world and includes idle, walk, run, wave, point, react, push-in, pan-left and crane-up. See [Animation library docs](docs/animation-library.md). Static checks do not replace a real Remotion preview and visual inspection.
