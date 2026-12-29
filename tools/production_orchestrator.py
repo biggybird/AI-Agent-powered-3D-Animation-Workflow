@@ -9,6 +9,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import subprocess
 import sys
 from collections import Counter
 from datetime import datetime, timezone
@@ -349,6 +350,17 @@ def cmd_complete(state: dict, task: dict, project_root: Path, extra_evidence: li
         )
     if not task["outputs"]:
         raise ValueError(f"{task_id}: task declares no outputs")
+    if task_id == "qa-delivery" or "production/qa/visual-report.json" in task["outputs"]:
+        validator = ROOT / "tools" / "validate_visual_qa.py"
+        result = subprocess.run(
+            [sys.executable, str(validator), str(project_root)],
+            capture_output=True, text=True, check=False,
+        )
+        if result.returncode != 0:
+            detail = (result.stdout + result.stderr).strip().replace("\n", " | ")
+            raise ValueError(
+                f"{task_id}: QA release gate failed (validate_visual_qa.py exit {result.returncode}): {detail}"
+            )
     evidence: list[dict] = []
     for output in task["outputs"]:
         evidence.append(collect_evidence(project_root, output))

@@ -4,18 +4,24 @@ on:
   push:
     paths:
       - "tools/validate_visual_qa.py"
+      - "tools/qa_checks.py"
+      - "tools/test_visual_qa.py"
       - "tools/create_project.py"
       - "templates/remotion-three/**"
       - "templates/visual-qa-report.example.json"
       - ".agents/skills/visual-qa/**"
       - "docs/visual-qa.md"
+      - "docs/quality-assurance.md"
       - ".github/workflows/validate-visual-qa.yml"
   pull_request:
     paths:
       - "tools/validate_visual_qa.py"
+      - "tools/qa_checks.py"
+      - "tools/test_visual_qa.py"
       - "templates/visual-qa-report.example.json"
       - ".agents/skills/visual-qa/**"
       - "docs/visual-qa.md"
+      - "docs/quality-assurance.md"
       - ".github/workflows/validate-visual-qa.yml"
       - "tools/create_project.py"
       - "templates/remotion-three/**"
@@ -32,9 +38,13 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Compile validator and generator
-        run: python -m py_compile tools/validate_visual_qa.py tools/create_project.py
-      - name: Test incomplete report is not approved
+      - name: Install FFmpeg for real media checks
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - name: Compile QA tools and generator
+        run: python -m py_compile tools/validate_visual_qa.py tools/qa_checks.py tools/test_visual_qa.py tools/create_project.py
+      - name: Run visual QA unit and integration tests
+        run: python tools/test_visual_qa.py
+      - name: Confirm generated report is incomplete
         run: |
           python tools/create_project.py --name visual-qa-ci --title "Visual QA CI" --projects-dir "$RUNNER_TEMP/projects"
           set +e
@@ -42,38 +52,3 @@ jobs:
           status=$?
           set -e
           test "$status" -eq 2
-      - name: Test approval requires real frame evidence
-        run: |
-          PROJECT_ROOT="$RUNNER_TEMP/projects/visual-qa-ci" python - <<'PY'
-          import json, os
-          from pathlib import Path
-          root = Path(os.environ["PROJECT_ROOT"])
-          report_path = root / "production/qa/visual-report.json"
-          report = json.loads(report_path.read_text())
-          report["review"].update({"reviewer":"CI test","date":"2026-12-29","verdict":"pass"})
-          (root / "renders/preview").mkdir(parents=True, exist_ok=True)
-          for item in report["frame_checks"]:
-              image = root / item["image"]
-              image.write_bytes(bytes([137,80,78,71,13,10,26,10,0,0,0,0]))
-              item["status"] = "pass"
-          for key in report["motion_checks"]:
-              if key != "notes":
-                  report["motion_checks"][key] = "pass"
-          report_path.write_text(json.dumps(report, indent=2))
-          PY
-          python tools/validate_visual_qa.py "$RUNNER_TEMP/projects/visual-qa-ci"
-      - name: Reject passed frame without evidence
-        run: |
-          PROJECT_ROOT="$RUNNER_TEMP/projects/visual-qa-ci" python - <<'PY'
-          import json, os
-          from pathlib import Path
-          root = Path(os.environ["PROJECT_ROOT"])
-          report_path = root / "production/qa/visual-report.json"
-          report = json.loads(report_path.read_text())
-          (root / report["frame_checks"][0]["image"]).unlink()
-          report_path.write_text(json.dumps(report, indent=2))
-          PY
-          if python tools/validate_visual_qa.py "$RUNNER_TEMP/projects/visual-qa-ci"; then
-            echo "Expected missing frame evidence to fail"
-            exit 1
-          fi

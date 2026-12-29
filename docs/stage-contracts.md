@@ -61,10 +61,11 @@ If a checkpoint is disabled in the project configuration, update the task's `app
 
 ### QA & Delivery — verification and packaging (`qa-delivery`)
 
-- Inputs: final renders and all upstream artifacts.
-- Outputs: `production/qa/technical-report.md`, `production/completion-report.md`.
-- Complete when technical, visual and delivery checks are recorded and the completion report separates completed, automated, manually reviewed, skipped and unavailable work.
-- Requires the `final_delivery` approval before completion.
+- Inputs: final renders, repeat-render evidence and all upstream artifacts.
+- Outputs: `production/qa/technical-report.md`, `production/qa/visual-report.json`, `production/completion-report.md`.
+- Complete when all required `tools/qa_checks.py` checks passed, human frame/motion review and verdict are recorded, `tools/validate_visual_qa.py` exits 0, and the completion report separates completed, automated, manually reviewed, skipped and unavailable work.
+- Requires the `final_delivery` approval before completion. The orchestrator runs the visual QA validator during completion and rejects any non-zero exit, even when the approval and output files exist.
+- Repair attempts are bounded to 2 recorded attempts per check in `retry_log`; see [Visual QA](visual-qa.md).
 
 ## Evidence rules
 
@@ -73,7 +74,7 @@ If a checkpoint is disabled in the project configuration, update the task's `app
 - Files: path, size and SHA-256 digest, recorded at completion.
 - Directories: path and file count at completion.
 
-`verify` re-checks every completed task: evidence files must still exist with the same size and digest, directories must keep the same file count, declared outputs must exist and be non-empty, and required approvals must be approved. Changing an artifact after completion requires reopening the task, regenerating the outputs and re-completing it.
+`verify` re-checks every completed task: evidence files must still exist with the same size and digest, directories must keep the same file count, declared outputs must exist and be non-empty, and required approvals must be approved. Changing an artifact after completion requires reopening the task, regenerating the outputs and re-completing it. For `qa-delivery`, the recorded evidence includes the checksummed `production/qa/visual-report.json`; changing it invalidates verification.
 
 ## Failure and skip rules
 

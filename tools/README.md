@@ -78,3 +78,16 @@ python tools/validate_docs.py
 - `preflight.py` checks repository integrity, pinned runtime dependencies, required skills and external tool availability, and optionally a generated project.
 - `production_orchestrator.py` validates the v2 task graph, enforces approvals, records evidence when completing tasks and verifies completed artifacts.
 - `validate_docs.py` checks local Markdown links, duplicated paragraphs and literal escaped headings across repository documentation.
+
+
+## Visual QA tools
+
+```bash
+python tools/qa_checks.py projects/<id> --repeat-render renders/final/final-16x9-repeat.mp4
+python tools/validate_visual_qa.py projects/<id>
+python tools/test_visual_qa.py
+```
+
+- `qa_checks.py` records schema-v2 automated checks in `production/qa/visual-report.json`: ffprobe metadata, configured-format coverage, sampled near-blank frame detection, referenced asset existence and decoded-frame determinism against a repeat render.
+- `validate_visual_qa.py` validates the report structure and returns 0 only when automated checks, human frame/motion review, recorded verdict and required evidence are complete. It returns 2 for incomplete reports and 1 for failures or invalid structure.
+- `production_orchestrator.py complete qa-delivery` invokes the validator as a release gate.

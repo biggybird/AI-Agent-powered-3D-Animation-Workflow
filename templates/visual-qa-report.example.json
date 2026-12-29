@@ -1,15 +1,59 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "project_id": "replace-with-project-id",
-  "render_file": "renders/preview/diagnostic.mp4",
-  "review": {"reviewer":"agent-or-human-reviewer","date":"YYYY-MM-DD","target_size":"1920x1080","verdict":"not-reviewed"},
-  "technical": {"probe_tool":"ffprobe","probe_status":"not-run","video_codec":null,"width":null,"height":null,"fps":null,"duration_seconds":null,"frame_count":null,"audio_stream":null},
-  "frame_checks": [
-    {"frame":0,"image":"renders/preview/frame-0000.png","status":"not-reviewed","notes":""},
-    {"frame":30,"image":"renders/preview/frame-0030.png","status":"not-reviewed","notes":""},
-    {"frame":60,"image":"renders/preview/frame-0060.png","status":"not-reviewed","notes":""}
-  ],
-  "motion_checks": {"character_identity":"not-reviewed","pose_continuity":"not-reviewed","foot_contact":"not-reviewed","limb_intersections":"not-reviewed","camera_continuity":"not-reviewed","flicker_and_freeze":"not-reviewed","asset_visibility":"not-reviewed","notes":""},
-  "findings": [],
-  "limitations": ["Automated metadata checks do not replace visual inspection."]
+  "render_file": "renders/final/final-16x9.mp4",
+  "technical": {
+    "probe_tool": "ffprobe",
+    "probe_status": "not-run",
+    "video_codec": null,
+    "width": null,
+    "height": null,
+    "fps": null,
+    "duration_seconds": null,
+    "frame_count": null,
+    "audio_stream": null
+  },
+  "automated": {
+    "status": "not-run",
+    "tool": "tools/qa_checks.py",
+    "run_at": null,
+    "checks": {
+      "media_metadata": "not-run",
+      "format_match": "not-run",
+      "blank_frames": "not-run",
+      "missing_assets": "not-run",
+      "determinism": "not-run"
+    },
+    "details": {}
+  },
+  "visual": {
+    "frame_checks": [
+      {"frame": 0, "image": "renders/preview/frame-0000.png", "status": "not-reviewed", "notes": ""},
+      {"frame": 30, "image": "renders/preview/frame-0030.png", "status": "not-reviewed", "notes": ""},
+      {"frame": 60, "image": "renders/preview/frame-0060.png", "status": "not-reviewed", "notes": ""}
+    ],
+    "motion_checks": {
+      "character_identity": "not-reviewed",
+      "pose_continuity": "not-reviewed",
+      "foot_contact": "not-reviewed",
+      "limb_intersections": "not-reviewed",
+      "camera_continuity": "not-reviewed",
+      "flicker_and_freeze": "not-reviewed",
+      "asset_visibility": "not-reviewed",
+      "notes": ""
+    },
+    "findings": []
+  },
+  "human_review": {
+    "reviewer": "",
+    "date": "",
+    "target_size": "1920x1080",
+    "verdict": "not-reviewed"
+  },
+  "not_run": [],
+  "retry_log": [],
+  "limitations": [
+    "Automated metadata and image checks do not replace human visual inspection.",
+    "Human_review must record the reviewer, date and verdict after inspecting frames and the full preview."
+  ]
 }

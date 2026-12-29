@@ -5,7 +5,7 @@
 ## Repository checks
 
 - Python 3.10 or newer.
-- Required repository files, including the production state schema and orchestrator.
+- Required repository files, including the production state schema, orchestrator, asset/character validators and visual QA tools.
 - Required bundled skills under `.agents/skills/`.
 - Exact version pins for Three.js, GSAP, Remotion, React and React Three Fiber in `templates/runtime/package.json`.
 - Lockfile root dependencies matching the pinned `package.json`.
@@ -16,7 +16,7 @@ The tool reports availability and versions for Node.js, npm, FFmpeg, ffprobe and
 
 ## Project checks
 
-With `--project <dir>`, preflight validates `project.config.json`, runs the orchestrator's state validation and evidence verification, checks required planning files and warns when `node_modules` is not installed.
+With `--project <dir>`, preflight validates `project.config.json`, runs the orchestrator's state validation and evidence verification, checks required planning files and warns when `node_modules` is not installed. It does not run final-render QA or treat a scaffold report as reviewed.
 
 ## CLI
 

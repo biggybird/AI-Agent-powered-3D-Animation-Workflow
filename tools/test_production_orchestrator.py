@@ -78,6 +78,34 @@ class OrchestratorTests(unittest.TestCase):
         self.assertEqual(result.returncode, 1, "tampered evidence must fail verification")
         self.assertIn("checksum", result.stdout)
 
+    def test_qa_delivery_completion_enforces_release_gate(self) -> None:
+        state = json.loads(self.state.read_text(encoding="utf-8"))
+        for task in state["tasks"]:
+            if task["id"] == "post-production":
+                task["status"] = "skipped"
+        self.state.write_text(json.dumps(state, indent=2), encoding="utf-8")
+        report = json.loads((ROOT / "templates" / "visual-qa-report.example.json").read_text(encoding="utf-8"))
+        report["project_id"] = "demo"
+        qa_dir = self.project / "production" / "qa"
+        qa_dir.mkdir(parents=True, exist_ok=True)
+        (qa_dir / "visual-report.json").write_text(json.dumps(report, indent=2), encoding="utf-8")
+        (qa_dir / "technical-report.md").write_text("Technical QA\n", encoding="utf-8")
+        (self.project / "production" / "completion-report.md").write_text("Completion\n", encoding="utf-8")
+
+        result = run("start", "qa-delivery", "--state", str(self.state))
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        result = run(
+            "approve", "qa-delivery", "--state", str(self.state),
+            "--by", "Reviewer", "--note", "Final delivery approved",
+        )
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        result = run("complete", "qa-delivery", "--state", str(self.state))
+        self.assertEqual(result.returncode, 1, "incomplete visual QA must block completion")
+        self.assertIn("QA release gate", result.stderr)
+        updated = json.loads(self.state.read_text(encoding="utf-8"))
+        task = next(t for t in updated["tasks"] if t["id"] == "qa-delivery")
+        self.assertEqual(task["status"], "in_progress")
+
     def test_completion_rejects_unfinished_dependency_and_empty_output(self) -> None:
         result = run("complete", "creative-storyboard", "--state", str(self.state))
         self.assertEqual(result.returncode, 1)

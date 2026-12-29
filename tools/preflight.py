@@ -91,7 +91,10 @@ def check_repo(report: Report) -> None:
         "templates/runtime/package-lock.json",
         "templates/production-state.example.json",
         "templates/production-state.schema.json",
+        "templates/visual-qa-report.example.json",
         "tools/production_orchestrator.py",
+        "tools/validate_visual_qa.py",
+        "tools/qa_checks.py",
     ]
     missing = [path for path in required_paths if not (ROOT / path).exists()]
     if missing:

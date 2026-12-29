@@ -158,7 +158,8 @@
       ],
       "outputs": [
         "renders/preview.mp4",
-        "renders/final.mp4"
+        "renders/final/final-16x9.mp4",
+        "renders/final/final-9x16.mp4"
       ],
       "acceptance_criteria": [
         "Preview is inspected before final render; final render matches configured media settings"
@@ -182,14 +183,16 @@
         "post-production"
       ],
       "inputs": [
-        "renders/final.mp4"
+        "renders/final/",
+        "production/qa/visual-report.json"
       ],
       "outputs": [
         "production/qa/technical-report.md",
+        "production/qa/visual-report.json",
         "production/completion-report.md"
       ],
       "acceptance_criteria": [
-        "Final file opens; metadata, visual, audio and delivery checks are recorded"
+        "Final file opens; automated qa_checks.py checks pass; human visual review is recorded; validate_visual_qa.py exits 0"
       ],
       "approval": {
         "required": true,

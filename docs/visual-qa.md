@@ -1,38 +1,69 @@
 # Visual QA and release gate
 
-The visual QA stage combines technical metadata checks with explicit frame-by-frame and motion review. It does not pretend a script can judge whether a character looks good.
+Visual QA separates four kinds of evidence: automated checks, technical media probes, human frame/motion review, and explicit not-run items. The tools record and validate that evidence; they do not pretend a script can judge whether a character looks good.
 
-## Review sequence
+## Report structure (schema version 2)
 
-1. Render a short diagnostic video and selected frames at the intended output resolution.
-2. Probe codec, dimensions, frame rate, duration and audio presence with ffprobe.
-3. Review the first, middle, last and action-transition frames. Add entries for every important shot boundary.
-4. Watch the complete preview at normal speed, then scrub key actions.
-5. Review identity/wardrobe, pose continuity, foot contact, limb intersections, camera continuity, flicker/freeze and asset visibility.
-6. Record defects with severity, frame/time, evidence path, description, proposed fix and retest result.
-7. Resolve Critical/Major findings and rerun the review.
+`production/qa/visual-report.json` contains:
 
-## Commands
+| Section | Purpose |
+| --- | --- |
+| `technical` | ffprobe result for the primary render: codec, dimensions, FPS, duration, frame count and audio presence. |
+| `automated` | Status, tool, timestamp, required check statuses and supporting details from `tools/qa_checks.py`. |
+| `visual` | Human-reviewed frame evidence and motion checks plus findings. |
+| `human_review` | Reviewer, date, target size and final verdict (`not-reviewed`, `pass`, `pass-with-notes`, `revise`, `reject`). |
+| `not_run` | Checks not executed, each with a non-empty check name and reason. |
+| `retry_log` | Bounded repair attempts with attempt number, check, action and result. |
+| `limitations` | Human-readable scope limits of the review. |
 
-Validate the report and recorded verdict:
+Required automated checks are `media_metadata`, `format_match`, `blank_frames`, `missing_assets` and `determinism`. Each status is `pass`, `fail` or `not-run`; the section status is `passed`, `failed`, `incomplete` or `not-run`.
 
-~~~bash
-python tools/validate_visual_qa.py projects/<project-id>
-~~~
+## Automated final-render checks
 
-Probe the default preview with FFmpeg's ffprobe:
+Run from the repository root after producing final renders:
 
-~~~bash
-python tools/validate_visual_qa.py projects/<project-id> --probe
-~~~
+```bash
+python tools/qa_checks.py projects/<project-id>
+python tools/qa_checks.py projects/<project-id> --repeat-render renders/final/final-16x9-repeat.mp4
+python tools/qa_checks.py projects/<project-id> --render renders/final/final-16x9.mp4 --render renders/final/final-9x16.mp4 --repeat-render renders/final/final-16x9-repeat.mp4
+```
 
-Use another render:
+Without `--render`, the tool discovers `renders/final/final-<tag>[-60fps].mp4` for every configured format at the configured FPS (`-60fps` is used when `video.fps` is 60). `--render` can be repeated; all configured formats must be covered by the provided renders. Paths must stay inside the project.
 
-~~~bash
-python tools/validate_visual_qa.py projects/<project-id> --probe --render renders/preview/shot-01.mp4
-~~~
+What each check proves:
 
-The probe prints metadata. It does not rewrite the JSON report.
+- `media_metadata`: ffprobe opens each render and records codec, width, height, FPS, duration, frame count and audio presence.
+- `format_match`: each render matches a configured format's canonical resolution (16:9 = 1920×1080, 9:16 = 1080×1920, 1:1 = 1080×1080), configured FPS (±0.01) and configured duration (±0.25 seconds), and every configured format is present.
+- `blank_frames`: FFmpeg samples two 64×36 grayscale frames per second. A render fails when at least 90% of sampled frames are near-uniform or near-black; sample indexes and the blank ratio are recorded so brief intentional fades are not mistaken for a blank render.
+- `missing_assets`: every `exported_file` and non-null `source_file` in `production/asset-manifest.json` exists, and every file referenced by registered character definitions exists.
+- `determinism`: FFmpeg compares sampled decoded-frame MD5 sequences between the render and a repeat render of the same composition and settings. Supply one repeat render (checked against the first render) or one per render. Without a repeat render this check stays `not-run`, so QA is incomplete.
+
+Exit codes: `0` all automated checks passed, `2` incomplete because at least one check is `not-run` and none failed, `1` at least one check failed. The tool writes `technical`, `automated` and the `automated.*` entries in `not_run`; it never edits `visual`, `human_review`, `retry_log` or `limitations`.
+
+## Human review sequence
+
+1. Render diagnostic frames at intended output resolution, including first, middle, last frames and every important shot transition.
+2. Run `python tools/qa_checks.py projects/<project-id>` with repeat render evidence.
+3. Run `python tools/validate_visual_qa.py projects/<project-id> --probe` if you want an independent technical probe printed to the console.
+4. Inspect every referenced diagnostic frame image yourself, then record `frame_checks` statuses. A `pass` frame requires an existing image inside the project.
+5. Watch the complete preview at normal speed, then scrub key actions.
+6. Record identity/wardrobe, pose continuity, foot contact, limb intersections, camera continuity, flicker/freeze and asset visibility in `motion_checks`.
+7. Log findings with severity, frame/time, evidence path, description, proposed fix and retest result.
+8. Record `human_review` reviewer, date, target size and verdict. Set `pass` or `pass-with-notes` only when every required automated check passed and no Critical/Major finding remains open.
+9. Run `python tools/validate_visual_qa.py projects/<project-id>`.
+
+The validator exits `0` only for a fully recorded approval, `2` for an incomplete report (unreviewed visual checks, incomplete/not-run automated checks, missing technical probe or no human verdict), and `1` for structural errors, failed checks, failed frames/motion, open Critical/Major findings or a `revise`/`reject` verdict. `--probe` prints metadata and does not rewrite the report.
+
+## Retry and recovery rules
+
+- Fix every failed automated check, eyeball failure or Critical/Major finding before requesting another human review. Rerender the affected composition and regenerate the diagnostic frames.
+- Append one `retry_log` entry for each repair attempt: `attempt` (1 or 2), `check`, `action` and `result` (`passed`, `failed` or `pending`). The validator rejects duplicate attempt numbers and any check exceeding the bound of 2 recorded attempts.
+- After a repair, rerun `qa_checks.py`, the technical probe, the affected frame checks and a full-speed watch of the revised preview. Do not reset the report to the template and discard failed history.
+- If a check still fails after 2 attempts, stop, document the blocker in `production/state.json`, and resolve the cause before final delivery. If artifacts change after a passing review, reopen `qa-delivery`, rerun the checks and review again.
+
+## Orchestrator release gate
+
+`production_orchestrator.py complete qa-delivery` runs `tools/validate_visual_qa.py` before recording evidence. Any non-zero exit blocks completion, even when the delivery approval is recorded and output files exist. `qa-delivery` declares `production/qa/visual-report.json` as an output so the approved evidence is checksummed with the other delivery artifacts. Completing a task whose outputs include `production/qa/visual-report.json` triggers the same gate.
 
 ## Severity
 
@@ -43,4 +74,4 @@ The probe prints metadata. It does not rewrite the JSON report.
 
 ## Honest boundaries
 
-The validator checks report structure and can read video metadata through ffprobe. It does not watch video, inspect pixels, detect visual defects, evaluate aesthetics or verify licenses. A reviewer must actually inspect referenced frames and the full preview before setting statuses to pass. A passing report is evidence of a recorded review, not proof of automated visual inspection.
+`qa_checks.py` and the validator do not watch video, judge acting, evaluate aesthetics, verify rights or prove that a human actually looked at an image. Blank-frame sampling and decoded-frame hashes can catch specific mechanical failures, not subjective visual defects. A passing report is recorded evidence for review, not proof of automated visual inspection.

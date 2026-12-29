@@ -13,6 +13,7 @@ on:
       - "templates/asset-manifest.example.json"
       - "templates/visual-qa-report.example.json"
       - "tools/validate_visual_qa.py"
+      - "tools/qa_checks.py"
       - "templates/remotion-three/**"
       - "templates/animation-library/**"
       - "tools/validate_animation_library.py"
@@ -27,6 +28,8 @@ on:
       - "tools/preflight.py"
       - "templates/character-template.json"
       - "templates/asset-manifest.example.json"
+      - "templates/visual-qa-report.example.json"
+      - "tools/validate_visual_qa.py"
       - "templates/remotion-three/**"
       - ".github/workflows/validate-project-generator.yml"
   workflow_dispatch:
@@ -43,7 +46,7 @@ jobs:
         with:
           python-version: "3.12"
       - name: Compile generator
-        run: python -m py_compile tools/create_project.py
+        run: python -m py_compile tools/create_project.py tools/validate_visual_qa.py
       - name: Generate a temporary test project
         run: |
           python tools/create_project.py --name ci-test-project --title "CI Test Project" --description "Temporary generator validation." --duration 45 --fps 60 --formats 9:16,1:1 --projects-dir "$RUNNER_TEMP/projects"
@@ -66,6 +69,9 @@ jobs:
           python -m json.tool "$RUNNER_TEMP/projects/ci-test-project/production/asset-manifest.json" > /dev/null
           python -m json.tool "$RUNNER_TEMP/projects/ci-test-project/production/qa/visual-report.json" > /dev/null
           grep -q '"project_id": "ci-test-project"' "$RUNNER_TEMP/projects/ci-test-project/production/qa/visual-report.json"
+          grep -q '"schema_version": 2' "$RUNNER_TEMP/projects/ci-test-project/production/qa/visual-report.json"
+          grep -q '"automated"' "$RUNNER_TEMP/projects/ci-test-project/production/qa/visual-report.json"
+          grep -q '"human_review"' "$RUNNER_TEMP/projects/ci-test-project/production/qa/visual-report.json"
           grep -q '"schema_version": 2' "$RUNNER_TEMP/projects/ci-test-project/production/asset-manifest.json"
           grep -q '"project_id": "ci-test-project"' "$RUNNER_TEMP/projects/ci-test-project/production/asset-manifest.json"
           test -f "$RUNNER_TEMP/projects/ci-test-project/production/brief.md"
@@ -82,6 +88,13 @@ jobs:
           test -f "$RUNNER_TEMP/projects/ci-test-project/src/animation/clips.ts"
           python tools/production_orchestrator.py validate --state "$RUNNER_TEMP/projects/ci-test-project/production/state.json"
           python tools/preflight.py --project "$RUNNER_TEMP/projects/ci-test-project" --skip-external
+      - name: Confirm seeded QA report is incomplete
+        run: |
+          set +e
+          python tools/validate_visual_qa.py "$RUNNER_TEMP/projects/ci-test-project"
+          status=$?
+          set -e
+          test "$status" -eq 2
       - name: Confirm overwrite protection
         run: |
           if python tools/create_project.py --name ci-test-project --title "Should Not Overwrite" --projects-dir "$RUNNER_TEMP/projects"; then

@@ -82,6 +82,16 @@ def main() -> int:
         "duration_seconds": args.duration, "output_formats": output_formats,
     })
     state["project_id"] = args.name
+    final_suffix = "-60fps" if args.fps == 60 else ""
+    final_outputs = ["renders/preview.mp4"] + [
+        f"renders/final/final-{tag}{final_suffix}.mp4"
+        for tag in ("16x9" if fmt == "16:9" else "9x16" if fmt == "9:16" else "1x1" for fmt in output_formats)
+    ]
+    for task in state["tasks"]:
+        if task["id"] == "post-production":
+            task["outputs"] = final_outputs
+        elif task["id"] == "qa-delivery":
+            task["inputs"] = ["renders/final/", "production/qa/visual-report.json"]
     asset_manifest["project_id"] = args.name
     asset_manifest["assets"] = []
     visual_qa_report["project_id"] = args.name

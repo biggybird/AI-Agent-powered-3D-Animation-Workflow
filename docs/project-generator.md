@@ -29,9 +29,9 @@ The generator creates a folder under `projects/<name>/` by default. Use `--proje
 - `project.config.json`: project, style, video and pipeline configuration, including output formats.
 - `production/brief.md`, `assumptions.md`, `tool-inventory.md`: production planning.
 - `production/story.md`, `script.md`, `shot-list.md`: creative documents.
-- `production/state.json`: seven-stage task graph for the orchestrator using schema version 2, including approval state and evidence fields. See [Production orchestrator contract](production-orchestrator.md) and [Stage handoff contracts](stage-contracts.md).
+- `production/state.json`: seven-stage task graph for the orchestrator using schema version 2, including approval state and evidence fields. Post-production outputs use the generated format/FPS filenames (for example `renders/final/final-9x16.mp4` or `final-16x9-60fps.mp4`), and QA lists the visual report. See [Production orchestrator contract](production-orchestrator.md) and [Stage handoff contracts](stage-contracts.md).
 - `production/asset-manifest.json`, `character-registry.json`: structured registries.
-- `production/storyboard/`, `production/qa/`: storyboard and QA spaces.
+- `production/storyboard/`, `production/qa/`: storyboard and QA spaces; `production/qa/visual-report.json` is seeded unreviewed with schema version 2.
 - `characters/_template/character.json`: canonical starter definition for each recurring character.
 - `characters/`, `assets/`, `src/`, `renders/`: asset, source and output folders.
 - `src/remotion/`: deterministic Three.js/Remotion starter with landscape, portrait and square compositions.

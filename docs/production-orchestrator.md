@@ -10,6 +10,7 @@ The orchestrator is the control plane for one animation project. It tracks work 
 - Identify tasks that are ready without starting work itself.
 - Refuse to mark a task complete while dependencies, approvals, acceptance criteria or outputs are missing.
 - Record cryptographic evidence for completed outputs and detect post-completion changes.
+- Run `tools/validate_visual_qa.py` before completing `qa-delivery` (or any task whose outputs include `production/qa/visual-report.json`) and reject completion on a non-zero exit.
 - Preserve failure and blocker information for recovery.
 
 ## Task lifecycle
@@ -59,7 +60,7 @@ Use `--reject` to record a rejection. Revision then updates the artifact and req
 3. Cinematography hands off an approved shot list, camera plan and lighting plan.
 4. Animation hands off scene/animation source and representative timestamp checks.
 5. Post-production hands off preview, edit/audio/caption artifacts and final render.
-6. QA & Delivery checks the actual artifacts and records passed, failed, not-run or not-applicable results.
+6. QA & Delivery checks the actual artifacts with `tools/qa_checks.py`, records human frame/motion review and verdict, and passes the validator gate before completion records evidence.
 
 The detailed per-stage contract lives in `docs/stage-contracts.md`. Independent tasks may run in parallel only when their output paths do not overlap and their dependencies are satisfied.
 
@@ -83,7 +84,7 @@ python tools/production_orchestrator.py verify --state projects/<id>/production/
 
 The project root is inferred as the parent of the `production/` directory containing the state file. Use `--project-root` when the state file lives elsewhere.
 
-`complete` records evidence for every declared output plus any `--evidence` paths, then writes the state file atomically enough for local use (single JSON rewrite). It fails when the task is not pending or in progress, dependencies are unfinished, a required approval is not approved, the task has no outputs, an output is missing/empty, or an evidence path is unsafe.
+`complete` records evidence for every declared output plus any `--evidence` paths, then writes the state file atomically enough for local use (single JSON rewrite). It fails when the task is not pending or in progress, dependencies are unfinished, a required approval is not approved, the task has no outputs, an output is missing/empty, or an evidence path is unsafe. Completing `qa-delivery` also runs `tools/validate_visual_qa.py` against the project and fails unless the validator exits 0; see [Visual QA](visual-qa.md).
 
 `verify` exits non-zero when a completed task loses an approval, output or evidence file, or when file size/hash or directory file count changed.
 
