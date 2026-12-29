@@ -45,7 +45,7 @@ jobs:
         with:
           node-version: "22"
           cache: npm
-          cache-dependency-path: templates/runtime/package.json
+          cache-dependency-path: templates/runtime/package-lock.json
       - name: Install FFmpeg metadata tools
         run: |
           sudo apt-get update
@@ -54,7 +54,7 @@ jobs:
         run: python tools/create_demo.py --projects-dir "$RUNNER_TEMP/projects"
       - name: Install exact-pinned runtime dependencies
         working-directory: ${{ runner.temp }}/projects/glowing-orb-demo
-        run: npm install --no-audit --no-fund
+        run: npm ci --no-audit --no-fund
       - name: Download and verify pinned rigged character fixture
         working-directory: ${{ runner.temp }}/projects/glowing-orb-demo
         run: |
