@@ -1,0 +1,45 @@
+# Bulk skill importer
+
+Import complete skill packages in batches instead of creating one GitHub file per skill.
+
+## Quick start
+
+Requirements: Python 3.10+ and internet access. No third-party Python packages are required.
+
+From the repository root:
+
+```bash
+python tools/import_skills.py --dry-run
+python tools/import_skills.py
+```
+
+The default manifest is `tools/skill-sources.json`. Each source pins a repository to a ref (prefer an immutable commit SHA), identifies the skills directory, and can optionally include or exclude specific skill folders.
+
+## What it does
+
+- Downloads each source repository archive once per source.
+- Discovers valid skill folders containing `SKILL.md`.
+- Preserves the complete folder, including references, scripts, assets, and other support files.
+- Skips existing local skill folders unless `--overwrite` is supplied.
+- Rejects archive paths that could escape the destination directory.
+- Records per-file SHA-256 hashes and import outcomes in `tools/skill-import-report.json`.
+- Regenerates the marked imported-skills section in `.agents/skills/README.md`.
+- Returns a non-zero exit code if a source download fails.
+
+## Import a single source on demand
+
+```bash
+python tools/import_skills.py --source CloudAI-X/threejs-skills --ref 0e181866f095b5f06d005133876e926515390d95
+```
+
+Optional folder selection:
+
+```bash
+python tools/import_skills.py --source OWNER/REPO --ref COMMIT_SHA --skills skill-a skill-b
+```
+
+Use `--overwrite` only when intentionally refreshing local copies. Review the diff and generated report before committing. The importer copies skill instructions and assets; it does not install or execute external tools referenced by those skills.
+
+## Adding more sources
+
+Edit `tools/skill-sources.json` and add another source object. Use a pinned commit SHA for reproducibility. Set `skills_root` to the directory containing the skill folders. Leave `include` empty to discover all valid skills, or list exact folder names to import only selected skills.
