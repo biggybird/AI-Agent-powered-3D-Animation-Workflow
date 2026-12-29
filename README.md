@@ -4,17 +4,30 @@ A beginner-friendly, agent-operated workflow for producing 3D cartoon videos thr
 
 **Sculta → Three.js → Shot Director → GSAP + Three.js → Remotion → MP4**
 
-This repository contains instructions, modular skills, style packs, templates, and examples. It is not a standalone animation application and does not bundle an AI model or renderer.
+This repository contains workflow instructions, modular repository skills/adapters, style packs, templates, and examples. It is not a standalone animation application and does not bundle an AI model, Sculta, Shot Director, or a renderer.
 
 ## The production pipeline
 
-1. **Sculta:** create 3D cartoon characters and verify their supported exports.
+1. **Sculta:** use the separately installed Sculta skill/tool to create 3D cartoon characters and verify its supported exports.
 2. **Three.js:** build the 3D world, import characters, create props, materials, lighting, and scenes.
-3. **Shot Director:** plan camera angles, framing, movement, and transitions; implement the plan in Three.js.
+3. **Shot Director:** use the separately installed Shot Director skill to plan camera angles, framing, movement, and transitions; implement the approved plan in Three.js.
 4. **GSAP + Three.js:** animate supported character controls, props, and cameras with reusable timelines.
 5. **Remotion:** assemble shots, audio, titles, and transitions; render the final MP4.
 
 **Blender and Blender Python are not part of this workflow.** The agent should operate programmatically wherever possible, so beginners do not need to perform routine application clicks.
+
+## Repository skills vs. installed skills
+
+The files under `.agents/skills/` are instructions for the agent. They explain how to coordinate each workflow stage, but they do not contain the external tools they refer to.
+
+For example:
+- `character-design` is the repository's guide for using your installed Sculta skill.
+- `shot-direction` is the repository's adapter for discovering and using your installed Shot Director skill.
+- Three.js, GSAP, and Remotion must also be available in the project environment.
+
+The agent must discover external skills in your AI-agent environment, read their actual instructions and examples, and invoke them through their documented interfaces. A skill name in this README is not proof that it is installed.
+
+See [External skill integration](docs/external-skill-integration.md) and the [Shot Director example](docs/shot-director-example.md).
 
 ## What it does
 
@@ -29,16 +42,16 @@ This repository contains instructions, modular skills, style packs, templates, a
 ## Quick start
 
 1. Clone or download this repository.
-2. Open it in a compatible AI agent that can read project files.
+2. Open it in a compatible AI agent that can read project files and discover installed skills.
 3. Ask the agent to read `instructions.md` and the relevant files under `.agents/skills/`.
 4. Give it an animation brief.
-5. Let it inspect the installed tools and test the Sculta → Three.js → Shot Director → GSAP → Remotion handoffs.
+5. Let it discover your installed Sculta and Shot Director skills, then test the Sculta → Three.js → Shot Director → GSAP → Remotion handoffs.
 6. Review the character and preview approval checkpoints.
 7. Let it render and verify the final video.
 
 Example prompt:
 
-> Create a 20-second 3D cartoon short about a tiny robot discovering a glowing garden. Use 16:9 framing at 30 FPS. Follow this repository's Sculta, Three.js, Shot Director, GSAP, and Remotion workflow. Do not use Blender. Inspect installed skills and test asset/render handoffs before production. Ask me to approve the character design and first preview. Deliver the final MP4 and editable source.
+> Create a 20-second 3D cartoon short about a tiny robot discovering a glowing garden. Use 16:9 framing at 30 FPS. Follow this repository's Sculta, Three.js, Shot Director, GSAP, and Remotion workflow. First discover whether Sculta and Shot Director are installed and read their actual instructions. Do not use Blender. Test asset/render handoffs before production. Ask me to approve the character design and first preview. Deliver the final MP4 and editable source.
 
 ## Beginner-first operation
 
@@ -50,9 +63,9 @@ The agent should use scripts, code, and command-line workflows wherever practica
 
 ## Tool handoffs and limitations
 
-The workflow's preferred tools are not guaranteed to be installed. Sculta export formats, Three.js loaders, Shot Director output, GSAP rig controls, and Remotion rendering integration must be verified in the target environment. Never claim a handoff works until it has been tested. See `docs/tool-selection.md`.
+The workflow's preferred tools are not guaranteed to be installed. Sculta export formats, Three.js loaders, Shot Director output, GSAP rig controls, and Remotion rendering integration must be verified in the target environment. Never claim a handoff works until it has been tested.
 
-Optional supporting skills include Style Sampling, Reverse Any Video, Still-to-Film, Viral Animated Shorts 3D, Hyperframes, and Three.js exporters. They are used only when installed and relevant.
+Optional supporting skills include Style Sampling, Reverse Any Video, Still-to-Film, Viral Animated Shorts 3D, Hyperframes, and Three.js exporters. They are external optional helpers, not bundled repository skills.
 
 ## Repository layout
 
@@ -72,7 +85,7 @@ Projects should preserve the final MP4, editable Three.js and Remotion source, c
 
 ## Status
 
-The workflow instructions and specialist skills are being aligned to the preferred pipeline. Full end-to-end compatibility still needs to be tested in each target agent environment.
+This repository provides the workflow instructions and adapters. Actual availability and end-to-end compatibility of external skills/tools must be verified in each target agent environment.
 
 ## Contributing
 
