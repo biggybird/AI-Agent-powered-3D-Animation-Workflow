@@ -3,7 +3,7 @@
 
 **Repository:** https://github.com/biggybird/AI-Agent-powered-3D-Animation-Workflow  
 **Snapshot date:** 29 December 2026  
-**Status:** P1.4 and P1.5 are merged and CI-verified; workflow enforcement (Phase 0/Phase 1) is implemented and validated locally, awaiting CI. The workflow is still not self-sufficient end to end.
+**Status:** P1.4 and P1.5 are merged and CI-verified. Audit remediation Phases 0–4 (workflow enforcement, asset boundary, visual QA release gate, diagnostic frames/contact sheet) are implemented, validated locally and pushed through `300f530`; CI results for those later commits are not recorded in this snapshot. The workflow is still not self-sufficient end to end.
 
 ---
 
@@ -127,6 +127,32 @@ Blender and Blender Python are not part of the intended production path.
 
 **Verification:** Project-generator, demo, and runtime-render checks passed in the subsequent P1.4 pull-request validation set. The runtime render covered landscape, portrait, and square outputs, plus the rigged-character composition and output metadata checks.
 
+### Audit remediation phases 0–4 — IMPLEMENTED (local verification; pushed)
+
+These phases close trust and workflow gaps found in the audit. Their commits are pushed to `main`; CI results for these commits are not recorded in this snapshot.
+
+- **Phase 0/1 (`a35055a`): workflow enforcement.**
+  - Fixed documentation contradictions and stale content; added `tools/validate_docs.py` and a docs CI workflow.
+  - Added production-state schema v2 with approval and evidence fields; extended `tools/production_orchestrator.py` with `start`, `approve`, `complete` and `verify`, including dependency, approval, non-empty-output and checksum enforcement.
+  - Added `tools/preflight.py`, stage handoff contracts and orchestrator tests.
+- **License (`a465861`):** completed the standard MIT license text; GitHub detects MIT.
+- **Phase 2 (`c9c573c`): asset and character boundary.**
+  - Asset manifest schema v2 records provenance and capabilities.
+  - Sculta is treated as static-geometry only; rigged/skinned/animated Sculta claims are rejected.
+  - Rigged characters use a documented external-import route with verified runtime flags and animation-clip checks.
+  - Added `tools/test_validate_assets.py`.
+- **Phase 3 (`8a3b509`): visual QA release gate.**
+  - Visual QA report schema v2 separates `technical`, `automated`, `visual`, `human_review`, `not_run`, `retry_log` and `limitations`.
+  - Added `tools/qa_checks.py` for ffprobe metadata, configured-format coverage, sampled blank-frame ratio, referenced asset paths and repeat-render decoded-frame determinism.
+  - `tools/validate_visual_qa.py` returns 2 for incomplete evidence and 1 for failures/invalid structure; only fully recorded automated + human review returns 0.
+  - `production_orchestrator.py complete qa-delivery` now runs the validator and blocks completion on non-zero exit. Generated state outputs match selected render formats/FPS filenames and include the visual report.
+- **Phase 4 (`300f530`): diagnostic evidence.**
+  - Added `tools/make_diagnostics.py` to extract full-resolution frames, a tiled contact sheet and a JSON manifest; `--update-report` replaces frame checks with unreviewed entries for the new frames.
+  - Runtime-render CI extracts and uploads diagnostic frames and a contact sheet from the rendered demo.
+  - Added `tools/test_make_diagnostics.py` and updated QA docs, skill, preflight and CI.
+
+Local verification recorded for Phase 3/4 at implementation time: 10 visual QA tests, 3 diagnostics tests, 5 orchestrator tests and 3 asset tests passed; docs/skills validation and repository preflight passed.
+
 ---
 
 ## 3. Current runtime and repository capabilities
@@ -134,7 +160,7 @@ Blender and Blender Python are not part of the intended production path.
 | Area | Current status |
 |---|---|
 | Project generation | Implemented |
-| Production task-graph / readiness validation | Implemented; `complete`/`approve`/`verify` enforce evidence, outputs and approvals, but it is not a full execution engine |
+| Production task-graph / readiness validation | Implemented; `complete`/`approve`/`verify` enforce evidence, outputs, approvals and the `qa-delivery` QA gate, but it is not a full execution engine |
 | Three.js + Remotion rendering | Working in CI |
 | Landscape, portrait, and square formats | Implemented and verified in PR runtime CI |
 | 30fps and 60fps output variants | Implemented in runtime workflow |
@@ -145,7 +171,9 @@ Blender and Blender Python are not part of the intended production path.
 | Autonomous Shot Director execution | Not yet proven as an executed stage |
 | Prompt-to-video autonomous production | Not yet proven end to end |
 | Reproducible npm installation | Implemented and merged; PR CI verified template and generated-project `npm ci` |
-| Automated visual-quality approval | Incomplete; current checks are mostly technical |
+| Automated final-render QA | Implemented: `tools/qa_checks.py` records metadata, format coverage, blank-frame ratio, asset-path and repeat-render determinism checks in schema-v2 `visual-report.json` |
+| Visual QA release gate | Implemented: `tools/validate_visual_qa.py` distinguishes incomplete vs failed reports; orchestrator blocks `qa-delivery` completion without a passing report; human frame/motion review is still required |
+| Diagnostic frames and contact sheet | Implemented: `tools/make_diagnostics.py` extracts frames, tiled contact sheet and manifest; wired into runtime CI |
 | Environment preflight (`tools/preflight.py`) | Implemented; reports tool, dependency and skill readiness before production |
 
 ### Important implementation detail
@@ -163,14 +191,14 @@ A second review scored the repo **8/10**, up from 7/10. The overall assessment i
 | Critique item | Assessment | Notes |
 |---|---|---|
 | CI proves the stack, not the complete workflow | Valid | Existing demo is hand-authored; no complete agent-driven Sculta-to-shot-to-animation-to-render proof. |
-| GSAP is orphaned | Valid | Instructions require GSAP, but `gsap` was absent from the runtime `package.json` at last inspection. |
+| GSAP is orphaned | Resolved | P1.5 / PR #2 pinned `gsap` 3.13.0 and added a CI-verified, frame-seekable GSAP + Three.js composition. |
 | No lockfile | Resolved | P1.4 added a genuine npm lockfile, switched runtime CI to `npm ci`, and verified generated-project lockfile copying and clean installation. |
-| Determinism claim is untested | Valid | Existing frame checks do not establish that two independent renders are identical. |
+| Determinism claim is untested | Partly resolved | GSAP CI renders twice and compares sampled frame hashes; `qa_checks.py` compares sampled decoded frames against a supplied repeat render. Broad end-to-end production determinism is still not proven. |
 | Character test is weak as a quality test | Mostly valid | It verifies a real rigged GLB animation path, but frame differences do not prove identity continuity or animation quality. The docs do state these limitations. |
 | README lacks a permanent watchable artifact | Partly valid | The README contains useful architecture and quick-start information, but a temporary CI artifact is not a durable public showcase. |
 | CI trigger coverage has gaps | Valid | Runtime workflow path filters do not cover every relevant skill and documentation area. |
 | Skill/runtime version skew | Valid concern | Many imported skill examples target newer Three.js versions than the pinned runtime. |
-| Operational gaps | Valid | A doctor/preflight tool, audio/caption pipeline, cost/time model, happy-path manifest, and simpler skill loading would improve usability. |
+| Operational gaps | Partly addressed | `tools/preflight.py` now reports environment/dependency readiness; audio/caption pipeline, cost/time model, happy-path manifest and simpler skill loading remain open. |
 | Repo hygiene / discoverability | Partly valid | Description, topics, visible demo, and PR gating can be improved; low star count alone is not a technical defect. |
 
 ---
@@ -180,12 +208,12 @@ A second review scored the repo **8/10**, up from 7/10. The overall assessment i
 The repo is **not self-sufficient yet**. It is a useful framework with working pieces, not a fully autonomous animation factory.
 
 1. **Reproducible dependencies:** P1.4 is merged. The genuine npm lockfile is committed, the generator copies it, and CI uses `npm ci`.
-2. **GSAP:** The intended animation stack names GSAP, but the runtime dependency and a real GSAP-driven render path still need to be added and tested.
+2. **GSAP:** Resolved in the runtime and CI (pinned 3.13.0 with deterministic frame seeking). Project authors still must actually author and verify GSAP timelines where used.
 3. **Autonomous production execution:** The task graph describes/validates stages, but the agent still needs to execute the stages and pass real outputs between them.
 4. **Asset pipeline:** Sculta is useful for static geometry/CAD tasks, but the current evidence does not show Sculta producing a rigged, animated character. A documented alternative asset route is required when Sculta cannot perform a stage.
 5. **Shot Director:** The repo needs a real handoff from shot/camera planning into scene and animation source, then into rendering.
 6. **End-to-end proof:** One creative prompt should produce a complete set of verified outputs without manually filling hidden gaps.
-7. **Visual QA and recovery:** Technical metadata and frame differences are not enough. The system needs meaningful visual checks, failure diagnosis, and controlled retries.
+7. **Visual QA and recovery:** Phase 3/4 added automated final-render checks, diagnostic frames/contact sheets, bounded retry logging and an orchestrator release gate. Human visual review remains authoritative; audio QA and automated visual-defect detection are not implemented.
 8. **Public showcase:** A permanent, watchable demo should be easy for a new visitor to find.
 
 External requirements remain: an AI coding/production agent, appropriate Sculta integration/runtime where used, Node/npm, Remotion-compatible rendering dependencies, FFmpeg or equivalent media tooling, and any external assets or services the chosen workflow needs.
@@ -208,7 +236,7 @@ The roadmap below is a recommended sequence based on the audit. Items are not ma
 - All seven PR checks passed, including the multi-format runtime render.
 - Bootstrap validation passed clean `npm ci` in both the template and generated project.
 
-### P1.5: Real GSAP integration
+### P1.5: Real GSAP integration — COMPLETE (PR #2)
 
 **Goal:** Prove that GSAP is part of the actual animation pipeline, not just named in instructions.
 
@@ -296,7 +324,9 @@ Acceptance criteria:
 - The run report identifies automated, manually reviewed, skipped, and unavailable stages.
 - Every claimed stage has evidence.
 
-### P2.4: Visual QA and recovery
+### P2.4: Visual QA and recovery — PARTIALLY COMPLETE
+
+**Implemented in Phase 3/4:** schema-v2 QA report separating technical/automated/visual/human sections; `qa_checks.py` metadata, format, blank-frame ratio, asset-path and repeat-render checks; `make_diagnostics.py` frames/contact sheet/manifest; bounded retry logging; orchestrator release gate; runtime CI diagnostic artifact. Audio QA and automated subjective visual-quality judgment remain out of scope.
 
 **Goal:** Detect bad outputs, not merely successful renders.
 
