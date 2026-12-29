@@ -7,7 +7,7 @@ This document defines how the imported specialist packages fit the repository's 
 | Stage | Primary local skills | Supporting skills | Main handoff |
 |---|---|---|---|
 | Creative | `story-development`, `character-design` | `visual-style-direction`, `production-design-direction`, `storyboard-previsualization`, `performance-direction`, `viral-animated-shorts-3d`, `blocky-story-animation` | Approved brief, story, script, character bible, visual direction, storyboard |
-| Asset | `sculta`, `3d-asset-production` | `threejs-fundamentals`, `threejs-geometry`, `threejs-materials`, `threejs-textures`, `threejs-loaders`, `threejs-asset-pipeline`, `threejs-performance`, `asset-and-environment`, `3d-scene-building` | Validated assets, manifest, environment and prop packages |
+| Asset | `sculta`, `3d-asset-production`, `asset-integration` | `threejs-fundamentals`, `threejs-geometry`, `threejs-materials`, `threejs-textures`, `threejs-loaders`, `threejs-asset-pipeline`, `threejs-performance`, `asset-and-environment`, `3d-scene-building` | Validated assets, manifest, environment and prop packages |
 | Cinematography | `shot-director`, `shot-direction` | `cinematic-shot-direction`, `lighting-direction`, `threejs-lighting` | Approved shot list, camera plan, lighting plan |
 | Scene assembly | `threejs-scene-composition` | `threejs-postprocessing`, `threejs-shaders`, `threejs-performance`, `threejs-loaders` | Reproducible Three.js scene and frame-capture contract |
 | Animation | `animation`, `threejs-animation` | `performance-direction`, `gsap-core`, `gsap-timeline`, `gsap-utils`, `gsap-performance`; optional GSAP plugins/framework skills as required | Animation cues, deterministic shot timelines |
@@ -28,6 +28,8 @@ This document defines how the imported specialist packages fit the repository's 
 - `3d-asset-production` prepares individual assets for a receiving runtime. It may discuss DCC or interchange formats, but this project must not use Blender or Blender Python. Select only workflows supported by the available tools and target Three.js loader.
 - `threejs-scene-composition` builds and validates complete Three.js scenes. It consumes approved assets and does not replace mesh modeling, topology repair or rig authoring.
 - Sculta is an external runtime with bundled instructions. Verify its actual capabilities and exported file format before handoff.
+- `asset-integration` owns the Sculta-to-Three.js handoff contract: self-contained GLB, per-project manifest, structural validation, and real GLTFLoader/visual acceptance. Its validator is not a substitute for a runtime import test.
+- Sculta documents Z-up modeling coordinates while glTF uses Y-up. Verify the actual exporter conversion and record axes/units; never apply an unverified blanket rotation.
 
 ### Shot direction and lighting
 
