@@ -1,0 +1,75 @@
+name: Validate visual QA
+
+on:
+  push:
+    paths:
+      - "tools/validate_visual_qa.py"
+      - "templates/visual-qa-report.example.json"
+      - ".agents/skills/visual-qa/**"
+      - "docs/visual-qa.md"
+      - ".github/workflows/validate-visual-qa.yml"
+  pull_request:
+    paths:
+      - "tools/validate_visual_qa.py"
+      - "templates/visual-qa-report.example.json"
+      - ".agents/skills/visual-qa/**"
+      - "docs/visual-qa.md"
+      - ".github/workflows/validate-visual-qa.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Compile validator and generator
+        run: python -m py_compile tools/validate_visual_qa.py tools/create_project.py
+      - name: Test incomplete report is not approved
+        run: |
+          python tools/create_project.py --name visual-qa-ci --title "Visual QA CI" --projects-dir "$RUNNER_TEMP/projects"
+          set +e
+          python tools/validate_visual_qa.py "$RUNNER_TEMP/projects/visual-qa-ci"
+          status=$?
+          set -e
+          test "$status" -eq 2
+      - name: Test approval requires real frame evidence
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          root = Path("$RUNNER_TEMP/projects/visual-qa-ci")
+          report_path = root / "production/qa/visual-report.json"
+          report = json.loads(report_path.read_text())
+          report["review"].update({"reviewer":"CI test","date":"2026-12-29","verdict":"pass"})
+          (root / "renders/preview").mkdir(parents=True, exist_ok=True)
+          for item in report["frame_checks"]:
+              image = root / item["image"]
+              image.write_bytes(b"test-evidence")
+              item["status"] = "pass"
+          for key in report["motion_checks"]:
+              if key != "notes":
+                  report["motion_checks"][key] = "pass"
+          report_path.write_text(json.dumps(report, indent=2))
+          PY
+          python tools/validate_visual_qa.py "$RUNNER_TEMP/projects/visual-qa-ci"
+      - name: Reject passed frame without evidence
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          root = Path("$RUNNER_TEMP/projects/visual-qa-ci")
+          report_path = root / "production/qa/visual-report.json"
+          report = json.loads(report_path.read_text())
+          (root / report["frame_checks"][0]["image"]).unlink()
+          report_path.write_text(json.dumps(report, indent=2))
+          PY
+          if python tools/validate_visual_qa.py "$RUNNER_TEMP/projects/visual-qa-ci"; then
+            echo "Expected missing frame evidence to fail"
+            exit 1
+          fi
