@@ -317,3 +317,12 @@ Use `.agents/skills/animation-orchestrator/SKILL.md` as the coordinator's role d
 
 When starting a new animation, use `python tools/create_project.py` to create a project workspace from the canonical templates. Read `docs/project-generator.md` for arguments and generated layout. The generator creates scaffolding only; it does not create assets, install tools, or render video. After generation, inspect the project's brief and configuration, verify the actual tool inventory, and pass its state file explicitly to the production orchestrator, for example: `python tools/production_orchestrator.py validate --state projects/<project-id>/production/state.json`.
 \n## Visual QA release gate\n\nUse `.agents/skills/visual-qa/SKILL.md` and `docs/visual-qa.md` before approving a preview or final render. Generated projects contain `production/qa/visual-report.json`. Review diagnostic frames and the full preview, record frame/motion checks and findings, then run `python tools/validate_visual_qa.py projects/<project-id>`. Add `--probe` to inspect video metadata with ffprobe. The validator does not inspect pixels or judge visual quality; never mark a review passed unless the referenced images and video were actually inspected.\n
+## End-to-end demonstration project
+
+Use the reproducible Glowing Orb demonstration to exercise the frame-sampled character library and the Three.js/Remotion composition path:
+
+~~~bash
+python tools/create_demo.py --projects-dir projects
+~~~
+
+The demo covers a procedural stick figure, idle/walk/react/point/wave actions, a simple Three.js environment and a 10-second Remotion composition. It deliberately does not claim Sculta asset generation, GSAP orchestration, or a verified MP4. Verify those handoffs independently in the target environment. Run the static bridge and animation validators, then complete the actual runtime render, visual QA and final-file checks before marking end-to-end delivery complete.
