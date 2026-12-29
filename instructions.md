@@ -39,14 +39,16 @@ This is the preferred pipeline, not a claim that every tool is installed or that
 The files under `.agents/skills/` are workflow instructions and adapters maintained by this repository. They are not the external tools they describe.
 
 For example:
-- `.agents/skills/character-design/` tells the agent how this project should use **Sculta**. It does not bundle Sculta.
-- `.agents/skills/shot-direction/` tells the agent how to discover and use the installed **Shot Director** skill. It is not Shot Director itself.
-- `.agents/skills/3d-scene-building/` describes this project's Three.js scene workflow. It does not install Three.js.
-- The animation and compositing skills coordinate **GSAP** and **Remotion**, but do not bundle those packages.
+- `.agents/skills/sculta/` contains the Sculta skill instructions; the Sculta executable/MCP server is still an external dependency.
+- `.agents/skills/shot-director/` contains the actual Shot Director skill instructions.
+- `.agents/skills/shot-direction/` is the project adapter that applies Shot Director's plan to Three.js.
+- `.agents/skills/3d-cartoon-video-workflow/` defines the complete no-Blender pipeline.
+- `.agents/skills/blocky-story-animation/` adapts useful story-production and animation techniques from the supplied Roblox-style package.
+- Three.js, GSAP, and Remotion skill guidance does not bundle those runtime packages.
 
-At the start of a project, discover the user's actual installed skills/tools through the agent platform's documented mechanism. Read each external skill's own instructions and examples. Invoke it only through its documented interface. Never invent a command, class, API, or output format.
+Read bundled skills directly from `.agents/skills/`. Discover external executables and packages through the agent platform's documented mechanism. Invoke tools only through their documented interfaces. Never invent a command, class, API, or output format.
 
-Optional external skills such as Style Sampling, Reverse Any Video, Still-to-Film, Viral Animated Shorts 3D, Hyperframes, and Three.js exporters are not included merely because they are mentioned in this repository. Use them only if discovered and relevant. See `docs/external-skill-integration.md`.
+Optional skills should be used only when their files, dependencies and license terms are available and relevant. See `docs/external-skill-integration.md` and `docs/roblox-style-skill-audit.md`.
 
 ## 1. Understand the brief
 
@@ -58,9 +60,9 @@ Create `production/brief.md`. Identify whether this is a new project, revision, 
 
 Before production:
 1. Read the root instructions and relevant repository `SKILL.md` files.
-2. Discover the installed Sculta, Three.js, Shot Director, GSAP, Remotion, and optional supporting skills/tools.
-3. Separate repository adapters from external installed skills. A local adapter is not proof that the external tool exists.
-4. Read the actual installed skill instructions, invocation method, examples, input requirements, output contract, and limitations.
+2. Read the bundled Sculta, Shot Director, 3D workflow and relevant specialist skill files under `.agents/skills/`.
+3. Separately verify the Sculta executable/MCP server and Three.js, GSAP and Remotion runtime packages.
+4. Read each bundled skill's invocation guidance and inspect the actual installed tool versions, examples, input requirements, output contract and limitations.
 5. Inspect actual package versions, runtimes, commands, APIs, export formats, and available examples.
 6. Check whether Sculta exports an asset format that the selected Three.js pipeline can load.
 7. Verify how Three.js scenes will be rendered or captured by Remotion.
@@ -94,6 +96,7 @@ Create:
 Select a style pack under `styles/`. The user can override automatic style selection. The initial default may be stylized 3D cartoon. A 2D stickman character in a cinematic 3D world is a supported visual direction.
 
 Use supporting skills when relevant and installed:
+- Blocky Story Animation: use character sheets, word-timed gestures, readable staging, camera tracking, sound planning and measured QA. This is a local adapter, not a Roblox runtime.
 - Style Sampling: derive a consistent visual direction from permitted references.
 - Reverse Any Video: analyze reference-video structure, pacing, and shot language.
 - Still-to-Film: develop motion concepts from still-image references.
