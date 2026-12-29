@@ -227,6 +227,10 @@ Maintain, where useful:
 
 Keep source assets and runtime exports organized. Never overwrite user work without permission.
 
+## Sculta-to-Three.js asset handoff
+
+Use .agents/skills/asset-integration/SKILL.md and docs/asset-integration.md for every Sculta export. Prefer self-contained GLB and register each asset in production/asset-manifest.json. Preserve editable source, record source/export axes and units, and validate with python tools/validate_assets.py projects/<project-id>. The validator checks file structure and manifest consistency only. Never mark an asset import-tested until the pinned Three.js GLTFLoader has loaded it in the actual project and a preview has been visually inspected. Do not assume Sculta's Z-up coordinates were converted correctly by export; verify orientation and scale rather than applying a blanket rotation.
+
 ## Character identity and continuity
 
 Use `docs/character-system.md` and the canonical `templates/character-template.json` for every recurring character. Give each character a stable ID, canonical definition, rig-control contract, expression/action vocabulary and explicit continuity invariants. Register definitions in `production/character-registry.json`.
