@@ -104,7 +104,7 @@ def main() -> int:
 4. Track tasks in `production/state.json`; do not mark outputs complete until inspected.
 5. Inspect src/remotion/README.md, verify dependencies and render the diagnostic preview before final delivery.
 
-This workspace contains planning scaffolds and a deterministic Remotion/Three.js starter composition, not generated characters, scene assets, or renders.
+This workspace contains planning scaffolds, a deterministic Remotion/Three.js starter and a reusable frame-sampled animation library, not generated character assets or renders.
 """)
         write_text(project_dir / "project.config.json", json.dumps(config, indent=2))
         write_text(project_dir / "production" / "state.json", json.dumps(state, indent=2))
