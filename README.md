@@ -30,6 +30,19 @@ For example:
 
 Read bundled skills directly from `.agents/skills/`. These are instructions, not bundled executables or runtime packages. See [External skill integration](docs/external-skill-integration.md), the [uploaded skill-pack review](docs/uploaded-skill-pack-review.md), the [Shot Director example](docs/shot-director-example.md), and the [Roblox-style skill audit](docs/roblox-style-skill-audit.md).
 
+## Department structure
+
+Production is organized into five departments, followed by a cross-department QA and delivery gate:
+
+1. **Creative:** story development, brainstorming, character design, viral shorts.
+2. **Asset:** Sculta, Three.js fundamentals, geometry, materials, loaders, asset pipeline.
+3. **Cinematography:** Shot Director, shot direction, camera planning, continuity.
+4. **Animation:** GSAP Core, GSAP Timeline, Three.js animation, character actions.
+5. **Post-production:** Remotion, captions, audio, rendering. HyperFrames is optional.
+6. **QA & delivery:** visual QA, render verification, technical checks and final packaging.
+
+The department plan and required outputs are documented in [Department structure](docs/department-structure.md). Original specialist skill packages must be copied with their supporting files intact. Project orchestrators/adapters must be labelled separately and must never masquerade as imported skills.
+
 ## What it does
 
 - Turns a natural-language idea into a brief, script, storyboard, and shot list.
