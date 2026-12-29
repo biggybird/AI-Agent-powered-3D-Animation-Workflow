@@ -17,26 +17,28 @@ export const ThreeScene: React.FC = () => {
   // Recompose horizontally separated subjects for narrow formats without stretching geometry.
   const horizontalLayoutScale = Math.min(1, aspectRatio / (16 / 9));
   const seconds = frame / fps;
+  // Keep story beats at the same real-time timestamps at 30 and 60 FPS.
+  const timelineFrame = (frame * 30) / fps;
   let motion;
   let heroX: number;
 
-  if (frame < 45) {
-    motion = sampleClip(MOTION_LIBRARY.idle, frame, fps);
+  if (timelineFrame < 45) {
+    motion = sampleClip(MOTION_LIBRARY.idle, timelineFrame, 30);
     heroX = -2.25;
-  } else if (frame < 135) {
-    motion = sampleClip(MOTION_LIBRARY.walk, frame - 45, fps);
-    heroX = -2.25 + Math.min(1, (frame - 45) / 90) * 2.75;
-  } else if (frame < 165) {
-    motion = sampleClip(MOTION_LIBRARY.react, frame - 135, fps);
+  } else if (timelineFrame < 135) {
+    motion = sampleClip(MOTION_LIBRARY.walk, timelineFrame - 45, 30);
+    heroX = -2.25 + Math.min(1, (timelineFrame - 45) / 90) * 2.75;
+  } else if (timelineFrame < 165) {
+    motion = sampleClip(MOTION_LIBRARY.react, timelineFrame - 135, 30);
     heroX = 0.5;
-  } else if (frame < 210) {
-    motion = sampleClip(MOTION_LIBRARY.point, frame - 165, fps);
+  } else if (timelineFrame < 210) {
+    motion = sampleClip(MOTION_LIBRARY.point, timelineFrame - 165, 30);
     heroX = 0.5;
-  } else if (frame < 270) {
-    motion = sampleClip(MOTION_LIBRARY.wave, frame - 210, fps);
+  } else if (timelineFrame < 270) {
+    motion = sampleClip(MOTION_LIBRARY.wave, timelineFrame - 210, 30);
     heroX = 0.5;
   } else {
-    motion = sampleClip(MOTION_LIBRARY.idle, frame - 270, fps);
+    motion = sampleClip(MOTION_LIBRARY.idle, timelineFrame - 270, 30);
     heroX = 0.5;
   }
 
