@@ -123,3 +123,7 @@ See [Project generator documentation](docs/project-generator.md). The generator 
 ## Asset integration
 
 The Sculta-to-Three.js handoff uses self-contained GLB exports, a per-project asset manifest, and structural validation. See [Asset integration](docs/asset-integration.md) and the bundled asset-integration skill. Structural validation does not replace a real Three.js import test.
+
+## Deterministic Three.js and Remotion bridge
+
+New project workspaces include a frame-driven ThreeCanvas starter under src/remotion/. It uses the official @remotion/three integration, includes a GLTFLoader example and has a static validator. See [Render bridge documentation](docs/render-bridge.md) and the threejs-remotion-bridge skill. The scaffold does not install dependencies or prove runtime rendering; test the actual Remotion environment and repeat diagnostic frames before treating the bridge as production-ready.
