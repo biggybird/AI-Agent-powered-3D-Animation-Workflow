@@ -1,0 +1,42 @@
+name: Bootstrap P1.5 GSAP lockfile
+
+on:
+  push:
+    branches:
+      - automation/p1-5-gsap-integration
+    paths:
+      - "templates/runtime/package.json"
+
+permissions:
+  contents: write
+
+jobs:
+  lockfile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.WORKFLOW_PR_TOKEN }}
+          ref: automation/p1-5-gsap-integration
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: templates/runtime/package.json
+      - name: Generate and verify lockfile
+        working-directory: templates/runtime
+        run: |
+          npm install --package-lock-only --ignore-scripts --no-audit --no-fund
+          npm ci --ignore-scripts --no-audit --no-fund
+      - name: Commit generated lockfile
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add templates/runtime/package-lock.json
+          if git diff --cached --quiet; then
+            echo "Lockfile is already current."
+            exit 0
+          fi
+          git commit -m "build: update runtime lockfile for GSAP"
+          git push origin automation/p1-5-gsap-integration
