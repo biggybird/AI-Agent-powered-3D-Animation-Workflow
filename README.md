@@ -108,3 +108,13 @@ See `CONTRIBUTING.md`. Keep skills focused, document inputs and outputs, avoid u
 ## License
 
 MIT. See `LICENSE`.
+
+## Create a project workspace
+
+Generate a structured project folder from the canonical templates:
+
+```bash
+python tools/create_project.py --name robot-space-garden --title "Robot in the Space Garden" --description "A tiny robot discovers a glowing garden." --style stickman-3d-world --duration 45
+```
+
+See [Project generator documentation](docs/project-generator.md). The generator creates configuration, planning documents, registries, folders and the initial task graph; it does not create assets, install tools or render video.
