@@ -11,7 +11,9 @@ The root `instructions.md` defines the workflow. The repository's skills are age
 | character-design | Guides the agent in discovering and using the separately installed Sculta skill |
 | asset-and-environment | Plans reusable props and environments |
 | 3d-scene-building | Builds the 3D world and imports character assets with Three.js |
-| shot-direction | Adapter that discovers/invokes the separately installed Shot Director skill and translates its output into Three.js camera behavior |
+| shot-direction | Project adapter that invokes the bundled `shot-director` skill and translates its approved output into Three.js camera behavior |
+| shot-director | Bundled cinematography skill: shot structure, camera language, movement, timing, continuity, and shot review |
+| style-sampling | Bundled HyperFrames style-template workflow; use only when the user requests it and its dependencies/plan are available |
 | animation | Animates supported characters, props, and cameras with GSAP + Three.js |
 | lighting-and-lookdev | Materials, lighting, and visual treatment |
 | audio-and-compositing | Composes scenes and renders the final video with Remotion |
