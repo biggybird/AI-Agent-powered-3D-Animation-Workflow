@@ -32,6 +32,9 @@ jobs:
           fi
           python tools/import_skills.py "${args[@]}"
 
+      - name: Validate imported skill packages
+        run: python tools/validate_skills.py
+
       - name: Commit imported skills and catalog
         run: |
           if [ -z "$(git status --porcelain)" ]; then
