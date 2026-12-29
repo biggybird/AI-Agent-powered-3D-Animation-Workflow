@@ -16,7 +16,7 @@ When audio is required, confirm tracks are present, synchronized, and free of un
 ## Reporting
 Mark each check passed, failed, not-run, or not-applicable. Include evidence or a short explanation. Automated checks cannot fully prove subjective visual quality.
 
-`production/qa/visual-report.json` (schema version 2) separates `technical` probe data, `automated` checks, `visual` frame/motion review, `human_review`, `not_run` items with reasons, `retry_log` entries and explicit `limitations`.
+`production/qa/visual-report.json` (schema version 2) separates `technical` probe data, `automated` checks, `visual` frame/motion review, `human_review`, `not_run` items with reasons, `retry_log` entries and explicit `limitations`. Generate reviewable stills, a contact sheet and a frame manifest with `python tools/make_diagnostics.py projects/<project-id> --update-report`; the contact sheet is an overview and each full-resolution frame still requires inspection.
 
 Run `python tools/qa_checks.py projects/<project-id> --repeat-render <second-render>` after final renders exist. It records five required automated checks: ffprobe metadata, configured-format resolution/FPS/duration coverage, sampled blank-frame ratio detection, referenced asset-file existence and decoded-frame determinism against a repeat render. Missing a repeat render leaves determinism `not-run`, so the report is incomplete.
 

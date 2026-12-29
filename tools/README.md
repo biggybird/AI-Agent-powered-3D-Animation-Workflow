@@ -83,11 +83,14 @@ python tools/validate_docs.py
 ## Visual QA tools
 
 ```bash
+python tools/make_diagnostics.py projects/<id> --update-report
 python tools/qa_checks.py projects/<id> --repeat-render renders/final/final-16x9-repeat.mp4
 python tools/validate_visual_qa.py projects/<id>
 python tools/test_visual_qa.py
+python tools/test_make_diagnostics.py
 ```
 
+- `make_diagnostics.py` extracts full-resolution diagnostic frames, a tiled contact sheet and a JSON manifest from a rendered video; `--update-report` replaces `visual.frame_checks` with unreviewed entries for those frames.
 - `qa_checks.py` records schema-v2 automated checks in `production/qa/visual-report.json`: ffprobe metadata, configured-format coverage, sampled near-blank frame detection, referenced asset existence and decoded-frame determinism against a repeat render.
 - `validate_visual_qa.py` validates the report structure and returns 0 only when automated checks, human frame/motion review, recorded verdict and required evidence are complete. It returns 2 for incomplete reports and 1 for failures or invalid structure.
 - `production_orchestrator.py complete qa-delivery` invokes the validator as a release gate.

@@ -40,9 +40,22 @@ What each check proves:
 
 Exit codes: `0` all automated checks passed, `2` incomplete because at least one check is `not-run` and none failed, `1` at least one check failed. The tool writes `technical`, `automated` and the `automated.*` entries in `not_run`; it never edits `visual`, `human_review`, `retry_log` or `limitations`.
 
+## Diagnostic frames and contact sheet
+
+Generate representative full-resolution stills, a tiled contact sheet and a manifest from a rendered video:
+
+```bash
+python tools/make_diagnostics.py projects/<project-id>
+python tools/make_diagnostics.py projects/<project-id> --video renders/final/final-16x9.mp4 --frame 0 --frame 30 --frame 60 --update-report
+```
+
+Without `--video`, the tool uses the report's `render_file` (or the first existing configured final render). Default sampling selects six evenly spaced frames from first to last; use repeated `--frame` for exact zero-based frames, `--count` to change the default sample count and `--columns` to set contact-sheet columns. Outputs go to `renders/preview/diagnostics/<video-stem>/`: `frame-#####.png`, `contact-sheet.png` and `manifest.json` with probe metadata, frame/time/image mappings and grid layout.
+
+`--update-report` replaces `visual.frame_checks` with `not-reviewed` entries for the new frames while preserving motion checks, findings and human review fields. It never marks frames as passed and invalidates any earlier frame review. Use the contact sheet for an overview, but inspect each full-resolution frame before recording a verdict.
+
 ## Human review sequence
 
-1. Render diagnostic frames at intended output resolution, including first, middle, last frames and every important shot transition.
+1. Render the complete composition and any needed diagnostic frames. Run `python tools/make_diagnostics.py projects/<project-id> --update-report` to extract frames, contact sheet and manifest at intended output resolution.
 2. Run `python tools/qa_checks.py projects/<project-id>` with repeat render evidence.
 3. Run `python tools/validate_visual_qa.py projects/<project-id> --probe` if you want an independent technical probe printed to the console.
 4. Inspect every referenced diagnostic frame image yourself, then record `frame_checks` statuses. A `pass` frame requires an existing image inside the project.

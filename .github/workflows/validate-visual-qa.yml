@@ -5,7 +5,9 @@ on:
     paths:
       - "tools/validate_visual_qa.py"
       - "tools/qa_checks.py"
+      - "tools/make_diagnostics.py"
       - "tools/test_visual_qa.py"
+      - "tools/test_make_diagnostics.py"
       - "tools/create_project.py"
       - "templates/remotion-three/**"
       - "templates/visual-qa-report.example.json"
@@ -17,7 +19,9 @@ on:
     paths:
       - "tools/validate_visual_qa.py"
       - "tools/qa_checks.py"
+      - "tools/make_diagnostics.py"
       - "tools/test_visual_qa.py"
+      - "tools/test_make_diagnostics.py"
       - "templates/visual-qa-report.example.json"
       - ".agents/skills/visual-qa/**"
       - "docs/visual-qa.md"
@@ -41,9 +45,11 @@ jobs:
       - name: Install FFmpeg for real media checks
         run: sudo apt-get update && sudo apt-get install -y ffmpeg
       - name: Compile QA tools and generator
-        run: python -m py_compile tools/validate_visual_qa.py tools/qa_checks.py tools/test_visual_qa.py tools/create_project.py
+        run: python -m py_compile tools/validate_visual_qa.py tools/qa_checks.py tools/make_diagnostics.py tools/test_visual_qa.py tools/test_make_diagnostics.py tools/create_project.py
       - name: Run visual QA unit and integration tests
         run: python tools/test_visual_qa.py
+      - name: Run diagnostic frame and contact-sheet tests
+        run: python tools/test_make_diagnostics.py
       - name: Confirm generated report is incomplete
         run: |
           python tools/create_project.py --name visual-qa-ci --title "Visual QA CI" --projects-dir "$RUNNER_TEMP/projects"

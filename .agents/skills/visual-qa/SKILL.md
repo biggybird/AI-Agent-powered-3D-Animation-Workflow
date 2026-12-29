@@ -9,7 +9,7 @@ description: Runs the repository's visual quality review and release gate for Th
 Read the approved brief, project config, shot list, asset and character manifests, final renders, preview video, diagnostic frame images and the current `production/qa/visual-report.json`.
 
 ## Workflow
-1. Run `python tools/qa_checks.py projects/<project-id>` after final renders exist. Supply `--repeat-render` evidence for the determinism check; use repeated `--render` arguments to cover every configured format.
+1. Run `python tools/make_diagnostics.py projects/<project-id> --update-report` to extract full-resolution diagnostic frames, a contact sheet and manifest from the render. Use `--frame` for exact shot boundaries. Then run `python tools/qa_checks.py projects/<project-id>` after final renders exist; supply `--repeat-render` evidence for the determinism check and repeated `--render` arguments to cover every configured format.
 2. Inspect every diagnostic frame at intended display size, including first/middle/last frames and each shot transition. Record frame checks with existing evidence paths.
 3. Watch the complete preview once at normal speed, then scrub action and camera transitions.
 4. Review character identity, expression readability, pose continuity, foot contact, limb intersections, camera continuity, flicker/freeze and asset visibility.

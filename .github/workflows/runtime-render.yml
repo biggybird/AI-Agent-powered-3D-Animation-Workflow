@@ -13,6 +13,10 @@ on:
       - "instructions.md"
       - "tools/create_project.py"
       - "tools/create_demo.py"
+      - "tools/make_diagnostics.py"
+      - "tools/qa_checks.py"
+      - "tools/validate_visual_qa.py"
+      - "docs/visual-qa.md"
       - ".github/workflows/runtime-render.yml"
   pull_request:
     paths:
@@ -26,6 +30,10 @@ on:
       - "instructions.md"
       - "tools/create_project.py"
       - "tools/create_demo.py"
+      - "tools/make_diagnostics.py"
+      - "tools/qa_checks.py"
+      - "tools/validate_visual_qa.py"
+      - "docs/visual-qa.md"
       - ".github/workflows/runtime-render.yml"
   workflow_dispatch:
 
@@ -172,6 +180,19 @@ jobs:
               assert 9.9 <= duration <= 10.1, duration
               print(f"Verified {filename}: H.264 {stream['width']}x{stream['height']} at {stream['r_frame_rate']}, {stream['nb_frames']} frames, {duration:.3f}s")
           PY
+      - name: Extract diagnostic frames and contact sheet from the final render
+        working-directory: ${{ runner.temp }}/projects/glowing-orb-demo
+        run: |
+          python "$GITHUB_WORKSPACE/tools/make_diagnostics.py" . --video renders/final/final-16x9.mp4
+          test -f renders/preview/diagnostics/final-16x9/contact-sheet.png
+          test -f renders/preview/diagnostics/final-16x9/manifest.json
+      - name: Upload diagnostic frames and contact sheet
+        uses: actions/upload-artifact@v4
+        with:
+          name: glowing-orb-diagnostic-frames
+          path: ${{ runner.temp }}/projects/glowing-orb-demo/renders/preview/diagnostics/final-16x9/
+          if-no-files-found: error
+          retention-days: 14
       - name: Upload rigged character integration evidence
         uses: actions/upload-artifact@v4
         with:

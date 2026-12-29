@@ -149,7 +149,7 @@ Generated workspaces include frame-sampled character clips, procedural expressio
 
 ## Visual QA
 
-The project generator seeds a schema-version-2 visual QA report. After final renders exist, run `tools/qa_checks.py` to record probe metadata, configured-format coverage, sampled blank-frame detection, asset-file checks and repeat-render decoded-frame determinism. Record actual frame/motion review and the human verdict, then run `tools/validate_visual_qa.py`; the production orchestrator blocks `qa-delivery` completion unless the validator exits 0. See [Visual QA guide](docs/visual-qa.md).
+The project generator seeds a schema-version-2 visual QA report. After final renders exist, use `tools/make_diagnostics.py` to extract diagnostic frames, a contact sheet and manifest, then run `tools/qa_checks.py` to record probe metadata, configured-format coverage, sampled blank-frame detection, asset-file checks and repeat-render decoded-frame determinism. Record actual frame/motion review and the human verdict, then run `tools/validate_visual_qa.py`; the production orchestrator blocks `qa-delivery` completion unless the validator exits 0. See [Visual QA guide](docs/visual-qa.md).
 
 ## End-to-end demo
 

@@ -95,6 +95,7 @@ def check_repo(report: Report) -> None:
         "tools/production_orchestrator.py",
         "tools/validate_visual_qa.py",
         "tools/qa_checks.py",
+        "tools/make_diagnostics.py",
     ]
     missing = [path for path in required_paths if not (ROOT / path).exists()]
     if missing:
