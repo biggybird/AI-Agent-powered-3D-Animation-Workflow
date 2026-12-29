@@ -38,3 +38,7 @@ The generator creates scaffolding only. It does not generate 3D assets, claim to
 See [Sculta to Three.js Asset Integration](asset-integration.md) for asset storage, manifest fields and validation.
 
 See [Deterministic Three.js to Remotion render bridge](render-bridge.md) for runtime dependencies, frame rules and render acceptance checks. The generator copies source scaffolding only; it does not install Remotion or execute a render.
+
+## Animation starter
+
+The generator copies templates/animation-library/ into src/animation/. It includes deterministic stick-figure motion clips and camera moves. See [Animation library documentation](animation-library.md). It does not create character assets or prove the motions work in the target runtime.
