@@ -4,7 +4,7 @@ A beginner-friendly, agent-operated workflow for producing 3D cartoon videos thr
 
 **Sculta → Three.js → Shot Director → GSAP + Three.js → Remotion → MP4**
 
-This repository contains workflow instructions, modular repository skills/adapters, style packs, templates, and examples. It is not a standalone animation application and does not bundle an AI model, Sculta, Shot Director, or a renderer.
+This repository contains workflow instructions, modular repository skills/adapters, style packs, templates, and examples. It is not a standalone animation application and does not bundle an AI model, the Sculta executable/MCP server, Three.js, GSAP, Remotion, or a renderer.
 
 ## The production pipeline
 
@@ -52,7 +52,7 @@ Read bundled skills directly from `.agents/skills/`. These are instructions, not
 
 Example prompt:
 
-> Create a 20-second 3D cartoon short about a tiny robot discovering a glowing garden. Use 16:9 framing at 30 FPS. Follow this repository's Sculta, Three.js, Shot Director, GSAP, and Remotion workflow. First discover whether Sculta and Shot Director are installed and read their actual instructions. Do not use Blender. Test asset/render handoffs before production. Ask me to approve the character design and first preview. Deliver the final MP4 and editable source.
+> Create a 20-second 3D cartoon short about a tiny robot discovering a glowing garden. Use 16:9 framing at 30 FPS. Follow this repository's Sculta, Three.js, Shot Director, GSAP, and Remotion workflow. Read the bundled Sculta and Shot Director instructions, then verify the Sculta runtime and rendering dependencies. Do not use Blender. Test asset/render handoffs before production. Ask me to approve the character design and first preview. Deliver the final MP4 and editable source.
 
 ## Beginner-first operation
 
