@@ -130,4 +130,4 @@ New project workspaces include a frame-driven ThreeCanvas starter under src/remo
 
 ## Reusable animation library
 
-Generated workspaces include frame-sampled character clips and camera moves under src/animation/. The starter focuses on 2D stick figures in a 3D world and includes idle, walk, run, wave, point, react, push-in, pan-left and crane-up. See [Animation library docs](docs/animation-library.md). Static checks do not replace a real Remotion preview and visual inspection.
+Generated workspaces include frame-sampled character clips, procedural expressions and camera moves under src/animation/. The starter focuses on 2D stick figures in a 3D world and includes idle, walk, run, wave, point, react, push-in, pan-left and crane-up. See [Animation library docs](docs/animation-library.md). Static checks do not replace a real Remotion preview and visual inspection.
