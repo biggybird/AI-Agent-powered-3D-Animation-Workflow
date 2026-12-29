@@ -42,3 +42,7 @@ See [Deterministic Three.js to Remotion render bridge](render-bridge.md) for run
 ## Animation starter
 
 The generator copies templates/animation-library/ into src/animation/. It includes deterministic stick-figure motion clips and camera moves. See [Animation library documentation](animation-library.md). It does not create character assets or prove the motions work in the target runtime.
+
+## Reproducible demonstration
+
+Run `python tools/create_demo.py --projects-dir projects` to generate the Glowing Orb demo workspace with a filled shot list and a dedicated 10-second Remotion composition. See [the demo guide](../examples/glowing-orb-demo/README.md). The demo is a source-level integration example; it does not install dependencies or create an MP4.
