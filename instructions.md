@@ -155,7 +155,7 @@ Use Sculta for character shapes, proportions, visual details, and reusable 3D ch
 7. Record stable identity traits, proportions, palette, materials, rig interface, and approved variants in `character.json` and `identity.md`.
 8. Preserve character identity across shots and future episodes.
 
-If Sculta is not installed, report the missing dependency. If it cannot export a compatible asset, do not silently fabricate a successful handoff. Explain the limitation and propose a tested alternative for approval.
+If Sculta is not installed, report the missing dependency. If it cannot export a compatible asset, do not silently fabricate a successful handoff. Explain the limitation and propose a tested alternative for approval. Sculta's bundled skill currently documents static geometry only, not skeletal rigging or animation. For a rigged character, use a separately verified source and follow `docs/asset-integration.md`; the Khronos Fox integration test in `docs/character-integration-test.md` validates the imported skinned-GLB animation/render path, not Sculta rigging.If Sculta is not installed, report the missing dependency. If it cannot export a compatible asset, do not silently fabricate a successful handoff. Explain the limitation and propose a tested alternative for approval.
 
 ## 6. Build the 3D world with Three.js
 
