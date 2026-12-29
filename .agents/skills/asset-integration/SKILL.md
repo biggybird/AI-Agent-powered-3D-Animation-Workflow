@@ -1,0 +1,43 @@
+---
+name: asset-integration
+description: Moves Sculta exports into a Three.js project through a validated GLB manifest, real GLTFLoader tests, and documented scale, axis and material checks.
+---
+
+# Sculta to Three.js Asset Integration
+
+## Purpose
+
+Make every asset handoff traceable and testable. Use GLB as the primary interchange format. Sculta documents Z-up coordinates and default meters; glTF runtime assets must be Y-up and meters. Verify what the installed exporter actually writes.
+
+## Inputs
+
+Approved asset design and stable ID, Sculta source, installed Sculta runtime, target Three.js project and pinned runtime version, and templates/asset-manifest.example.json.
+
+## Procedure
+
+1. Inspect local Sculta documentation and confirm the actual export command or MCP tool schema. Never invent an invocation.
+2. Preserve editable Sculta source under assets/<asset-id>/source/.
+3. Export a self-contained .glb to assets/<asset-id>/exports/. Bundle textures and buffers where supported.
+4. Inspect GLB header/version and verify glTF JSON declares version 2.0.
+5. Register source/export paths, role, source/export axes, meters, scale, expected mesh/material counts and current status in production/asset-manifest.json.
+6. Run python tools/validate_assets.py projects/<project-id>.
+7. In the actual Three.js application, load with GLTFLoader from the same pinned Three.js release.
+8. Measure imported bounds and inspect origin, pivot, orientation, ground contact, hierarchy, mesh count, materials, textures and animation clips.
+9. Correct only the affected asset or export adapter. Never apply a blanket axis rotation or scale without evidence.
+10. Capture a preview and record Three.js version, loader, test scene and result in the manifest.
+11. Advance to import-tested only after successful runtime load and visual check. Advance to approved only after the asset approval gate.
+
+## Outputs
+
+Editable Sculta source, self-contained GLB, updated manifest, validator report, actual Three.js import evidence, preview and known limitations.
+
+## Acceptance checks
+
+- [ ] Stable unique asset ID.
+- [ ] Source and export paths exist inside project.
+- [ ] GLB v2 structure and embedded dependencies validate.
+- [ ] Export axis and meter units are recorded.
+- [ ] Mesh/material expectations are satisfied.
+- [ ] Actual pinned Three.js GLTFLoader succeeds.
+- [ ] Scale, orientation, pivot and appearance inspected.
+- [ ] Runtime evidence recorded before marking import-tested.
