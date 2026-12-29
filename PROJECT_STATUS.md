@@ -136,7 +136,7 @@ Blender and Blender Python are not part of the intended production path.
 | Project generation | Implemented |
 | Production task-graph / readiness validation | Implemented, but not a full execution engine |
 | Three.js + Remotion rendering | Working in CI |
-| Landscape, portrait, and square formats | Implemented; runtime verification should be checked for the latest run |
+| Landscape, portrait, and square formats | Implemented and verified in PR runtime CI |
 | 30fps and 60fps output variants | Implemented in runtime workflow |
 | Rigged GLB animation render | Demonstrated with a pinned Fox fixture |
 | Sculta-generated rigged character | Not demonstrated |
@@ -363,11 +363,10 @@ The project has completed important foundational work:
 - Generator configuration behavior improved for duration and preset formats.
 
 The next near-term priorities are:
-1. Confirm the final outcome of the P1.3 runtime render CI run.
-2. Complete P1.4 with a genuine npm lockfile and `npm ci`.
-3. Complete P1.5 by integrating and testing GSAP.
-4. Build the autonomous stage executor and asset/shot handoffs.
-5. Prove the complete prompt-to-video workflow with inspectable evidence.
-6. Add meaningful visual QA, recovery, and a permanent public demo.
+1. Finish the post-merge main-branch runtime render verification.
+2. Complete P1.5 by integrating and testing GSAP.
+3. Build the autonomous stage executor and asset/shot handoffs.
+4. Prove the complete prompt-to-video workflow with inspectable evidence.
+5. Add meaningful visual QA, recovery, and a permanent public demo.
 
 **Overall verdict:** The repository has a credible technical foundation and useful working components. It is not yet self-sufficient. The key transition is from a documented collection of tools and skills to an agent that reliably executes the entire production pipeline and proves the result.
