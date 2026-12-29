@@ -24,7 +24,7 @@ def main() -> int:
         "--title", "The Glowing Orb",
         "--description", "A curious stick figure discovers a mysterious glowing orb.",
         "--style", "stickman-3d-world",
-        "--duration", "10", "--fps", "30", "--width", "1920", "--height", "1080",
+        "--duration", "10", "--fps", "30", "--formats", "16:9,9:16,1:1",
         "--projects-dir", str(target_parent),
     ]
     if args.force:
