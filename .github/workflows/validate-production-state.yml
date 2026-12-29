@@ -1,0 +1,30 @@
+name: Validate production task graph
+
+on:
+  push:
+    paths:
+      - "tools/production_orchestrator.py"
+      - "templates/production-state.example.json"
+      - ".github/workflows/validate-production-state.yml"
+  pull_request:
+    paths:
+      - "tools/production_orchestrator.py"
+      - "templates/production-state.example.json"
+      - ".github/workflows/validate-production-state.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate example production graph
+        run: python tools/production_orchestrator.py validate --state templates/production-state.example.json
