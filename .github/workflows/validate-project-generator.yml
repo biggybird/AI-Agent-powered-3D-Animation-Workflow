@@ -9,6 +9,8 @@ on:
       - "templates/character-template.json"
       - "templates/asset-manifest.example.json"
       - "templates/remotion-three/**"
+      - "templates/animation-library/**"
+      - "tools/validate_animation_library.py"
       - ".github/workflows/validate-project-generator.yml"
   pull_request:
     paths:
@@ -51,6 +53,9 @@ jobs:
           test -f "$RUNNER_TEMP/projects/ci-test-project/src/remotion/index.tsx"
           test -f "$RUNNER_TEMP/projects/ci-test-project/production/render-bridge-report.md"
           python tools/validate_render_bridge.py "$RUNNER_TEMP/projects/ci-test-project"
+          python tools/validate_animation_library.py "$RUNNER_TEMP/projects/ci-test-project"
+          test -f "$RUNNER_TEMP/projects/ci-test-project/src/animation/StickFigure.tsx"
+          test -f "$RUNNER_TEMP/projects/ci-test-project/src/animation/clips.ts"
       - name: Confirm overwrite protection
         run: |
           if python tools/create_project.py --name ci-test-project --title "Should Not Overwrite" --projects-dir "$RUNNER_TEMP/projects"; then
