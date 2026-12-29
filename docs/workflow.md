@@ -3,7 +3,7 @@
 Follow the project's preferred pipeline. Blender and Blender Python are not used.
 
 1. **Intake:** analyze the creative brief and write `production/brief.md`.
-2. **Discovery:** inspect repository adapters and separately discover installed external skills/tools, including Sculta and Shot Director. Read their actual instructions, examples, invocation methods, versions, and limits. Record results in `production/tool-inventory.md`.
+2. **Discovery:** read the bundled Sculta, Shot Director and 3D workflow skills under `.agents/skills/`. Separately verify the Sculta runtime/MCP server and Three.js, GSAP and Remotion packages. Record versions, invocation methods and limits in `production/tool-inventory.md`.
 3. **Configuration:** generate and validate `project.config.json`; record assumptions.
 4. **Pre-production:** create story, script, storyboard, shot list, asset manifest, and dependency-aware task plan.
 5. **Sculta:** invoke the actual installed Sculta skill/tool to create canonical 3D cartoon characters; verify its real export formats.
@@ -15,13 +15,14 @@ Follow the project's preferred pipeline. Blender and Blender Python are not used
 
 ## Repository adapters and external skills
 
-The skills under `.agents/skills/` explain how this repository expects each stage to be performed. They do not bundle the external skills/tools named in those instructions. In particular, `shot-direction` is an adapter for the user's separately installed Shot Director skill.
+The repository bundles the Sculta and Shot Director skill instructions, the end-to-end no-Blender workflow and the blocky-story adapter. The Sculta executable/MCP server and Three.js, GSAP and Remotion runtime packages remain external dependencies. The `shot-direction` skill is the project adapter for the bundled Shot Director skill.
 
-The agent must discover external skills from the target agent environment, read their instructions, and invoke them only through their documented interface. Do not invent commands, classes, APIs, or output formats.
+The agent must read local skills from `.agents/skills/`, verify the external runtimes, and invoke tools only through documented interfaces. Do not invent commands, classes, APIs, or output formats.
 
 See:
 - [External skill integration](external-skill-integration.md)
 - [Shot Director example handoff](shot-director-example.md)
+- [Roblox-style skill audit](roblox-style-skill-audit.md)
 
 Use optional supporting skills only when installed and relevant. Do not assume asset formats or tool integrations are compatible without testing.
 
