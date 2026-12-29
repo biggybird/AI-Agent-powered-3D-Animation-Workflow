@@ -1,12 +1,66 @@
 {
   "version": 1,
-  "description": "Pinned source repositories for the bulk skill importer. Add verified sources here; use immutable commit SHAs for reproducible imports.",
+  "description": "Pinned source repositories for the bulk skill importer. Only verified, relevant skill folders are included; refs are immutable commit SHAs.",
   "sources": [
     {
       "repository": "CloudAI-X/threejs-skills",
       "ref": "0e181866f095b5f06d005133876e926515390d95",
       "skills_root": "skills",
-      "include": [],
+      "include": [
+        "threejs-animation",
+        "threejs-asset-pipeline",
+        "threejs-fundamentals",
+        "threejs-geometry",
+        "threejs-interaction",
+        "threejs-lighting",
+        "threejs-loaders",
+        "threejs-materials",
+        "threejs-performance",
+        "threejs-postprocessing",
+        "threejs-react-three-fiber",
+        "threejs-shaders",
+        "threejs-textures"
+      ],
+      "exclude": [],
+      "target_prefix": ""
+    },
+    {
+      "repository": "greensock/gsap-skills",
+      "ref": "aed9cfd3277740755f6bfc1155c7aa645403b760",
+      "skills_root": "skills",
+      "include": [
+        "gsap-core",
+        "gsap-timeline",
+        "gsap-scrolltrigger",
+        "gsap-plugins",
+        "gsap-utils",
+        "gsap-react",
+        "gsap-performance",
+        "gsap-frameworks"
+      ],
+      "exclude": [],
+      "target_prefix": ""
+    },
+    {
+      "repository": "remotion-dev/skills",
+      "ref": "f5a5c35113cc558a1cadb5c2c1201adbdba368e3",
+      "skills_root": "skills",
+      "include": [
+        "remotion-best-practices",
+        "remotion-create",
+        "remotion-markup",
+        "remotion-studio",
+        "remotion-render",
+        "remotion-maps",
+        "remotion-elements",
+        "remotion-captions",
+        "remotion-saas",
+        "remotion-interactivity",
+        "remotion-docs",
+        "remotion-license",
+        "remotion-upgrade",
+        "remotion-multimedia"
+      ],
       "exclude": [],
       "target_prefix": ""
     }
