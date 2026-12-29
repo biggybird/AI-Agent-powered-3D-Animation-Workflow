@@ -14,8 +14,7 @@ export const ThreeScene: React.FC = () => {
   const frame = useCurrentFrame();
   const {width, height, fps} = useVideoConfig();
   const aspectRatio = width / height;
-  // Keep the same scene readable in portrait and square layouts by bringing
-  // horizontally separated subjects closer together without stretching them.
+  // Recompose horizontally separated subjects for narrow formats without stretching geometry.
   const horizontalLayoutScale = Math.min(1, aspectRatio / (16 / 9));
   const seconds = frame / fps;
   let motion;
@@ -49,20 +48,10 @@ export const ThreeScene: React.FC = () => {
   const pulse = 1 + Math.sin(seconds * Math.PI * 2) * 0.08;
 
   return (
-    <ThreeCanvas
-      width={width}
-      height={height}
-      camera={{position: [0, 1.1, 10], fov: 38}}
-      style={{backgroundColor: "#101827"}}
-    >
+    <ThreeCanvas width={width} height={height} camera={{position: [0, 1.1, 10], fov: 38}} style={{backgroundColor: "#101827"}}>
       <ambientLight intensity={0.65} />
       <directionalLight position={[-4, 7, 5]} intensity={1.6} />
-      <pointLight
-        position={[orbX, 1.4, 1.5]}
-        intensity={2.5}
-        color="#65e6ff"
-        distance={8}
-      />
+      <pointLight position={[orbX, 1.4, 1.5]} intensity={2.5} color="#65e6ff" distance={8} />
       <mesh position={[0, -1.45, 0]} rotation={[-Math.PI / 2, 0, 0]}>
         <planeGeometry args={[30, 30]} />
         <meshStandardMaterial color="#26364a" roughness={0.92} />
@@ -73,21 +62,9 @@ export const ThreeScene: React.FC = () => {
       </mesh>
       <mesh position={[orbX, 0.05, 0]} scale={pulse}>
         <icosahedronGeometry args={[0.72, 2]} />
-        <meshStandardMaterial
-          color="#72eaff"
-          emissive="#159fc4"
-          emissiveIntensity={1.8}
-          roughness={0.22}
-          metalness={0.15}
-        />
+        <meshStandardMaterial color="#72eaff" emissive="#159fc4" emissiveIntensity={1.8} roughness={0.22} metalness={0.15} />
       </mesh>
-      <StickFigure
-        pose={pose}
-        expression={motion.expression}
-        color="#f4f7ff"
-        lineRadius={0.055}
-        scale={0.92}
-      />
+      <StickFigure pose={pose} expression={motion.expression} color="#f4f7ff" lineRadius={0.055} scale={0.92} />
     </ThreeCanvas>
   );
 };
