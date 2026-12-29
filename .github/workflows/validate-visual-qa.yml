@@ -17,6 +17,8 @@ on:
       - ".agents/skills/visual-qa/**"
       - "docs/visual-qa.md"
       - ".github/workflows/validate-visual-qa.yml"
+      - "tools/create_project.py"
+      - "templates/remotion-three/**"
   workflow_dispatch:
 
 permissions:
