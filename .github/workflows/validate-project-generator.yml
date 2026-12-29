@@ -6,6 +6,7 @@ on:
       - "tools/create_project.py"
       - "templates/project.config.example.json"
       - "templates/production-state.example.json"
+      - "templates/character-template.json"
       - ".github/workflows/validate-project-generator.yml"
   pull_request:
     paths:
@@ -34,7 +35,8 @@ jobs:
           python -m json.tool "$RUNNER_TEMP/projects/ci-test-project/project.config.json" > /dev/null
           python -m json.tool "$RUNNER_TEMP/projects/ci-test-project/production/state.json" > /dev/null
           test -f "$RUNNER_TEMP/projects/ci-test-project/production/brief.md"
-          test -d "$RUNNER_TEMP/projects/ci-test-project/characters"
+          test -f "$RUNNER_TEMP/projects/ci-test-project/characters/_template/character.json"
+          python -m json.tool "$RUNNER_TEMP/projects/ci-test-project/characters/_template/character.json" > /dev/null
           test -d "$RUNNER_TEMP/projects/ci-test-project/renders/final"
       - name: Confirm overwrite protection
         run: |
