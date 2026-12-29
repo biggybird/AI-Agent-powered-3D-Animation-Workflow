@@ -18,6 +18,9 @@ Read the approved character rig map, performance direction beats, shot timing an
 7. Derive root travel from shot blocking, not hidden cumulative movement inside a looping walk cycle.
 8. Treat expression labels as semantic cues until a facial rig is implemented.
 
+## Camera moves
+Use camera.ts for reusable frame-sampled camera moves. The shot plan determines start/end frames. Choose one owner for camera transforms: either the camera sampler or a seeked GSAP timeline, never both.
+
 ## Clip acceptance
 - Unique ID, duration, loop/one-shot mode and expression cue exist.
 - Keyframes are ordered and within duration.
