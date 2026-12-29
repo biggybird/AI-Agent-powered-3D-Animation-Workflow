@@ -34,8 +34,9 @@ jobs:
         run: python -m py_compile tools/validate_render_bridge.py tools/create_project.py
       - name: Validate canonical bridge template
         run: |
-          mkdir -p "$RUNNER_TEMP/bridge-project/src"
-          cp -R templates/remotion-three "$RUNNER_TEMP/bridge-project/src/remotion"
+          mkdir -p "$RUNNER_TEMP/bridge-project/src/remotion" "$RUNNER_TEMP/bridge-project/tools"
+          cp -R templates/remotion-three/. "$RUNNER_TEMP/bridge-project/src/remotion/"
+          cp templates/runtime/tools/render_all.mjs "$RUNNER_TEMP/bridge-project/tools/render_all.mjs"
           python tools/validate_render_bridge.py "$RUNNER_TEMP/bridge-project"
       - name: Validate generated project bridge
         run: |
