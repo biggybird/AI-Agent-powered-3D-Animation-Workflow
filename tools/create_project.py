@@ -63,7 +63,8 @@ def main() -> int:
     try:
         config = read_json(ROOT / "templates" / "project.config.example.json")
         state = read_json(ROOT / "templates" / "production-state.example.json")
-        asset_manifest = read_json(ROOT / "templates" / "asset-manifest.example.json")\n        visual_qa_report = read_json(ROOT / "templates" / "visual-qa-report.example.json")
+        asset_manifest = read_json(ROOT / "templates" / "asset-manifest.example.json")
+        visual_qa_report = read_json(ROOT / "templates" / "visual-qa-report.example.json")
     except ValueError as exc:
         print(f"ERROR: {exc}", file=sys.stderr)
         return 2
