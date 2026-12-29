@@ -48,6 +48,7 @@ The department plan and required outputs are documented in [Department structure
 - Turns a natural-language idea into a brief, script, storyboard, and shot list.
 - Inspects installed skills and tools before production.
 - Maintains reusable character identities and continuity.
+- Validates Sculta GLB exports and Three.js asset handoffs through a canonical manifest.
 - Builds reusable 3D environments and scene components.
 - Directs cameras and coordinates animation.
 - Renders previews, inspects results, and performs quality checks.
@@ -118,3 +119,7 @@ python tools/create_project.py --name robot-space-garden --title "Robot in the S
 ```
 
 See [Project generator documentation](docs/project-generator.md). The generator creates configuration, planning documents, registries, folders and the initial task graph; it does not create assets, install tools or render video.
+
+## Asset integration
+
+The Sculta-to-Three.js handoff uses self-contained GLB exports, a per-project asset manifest, and structural validation. See [Asset integration](docs/asset-integration.md) and the bundled asset-integration skill. Structural validation does not replace a real Three.js import test.
