@@ -95,6 +95,7 @@ def main() -> int:
         (project_dir / "src" / "scenes").mkdir(parents=True)
         shutil.copytree(ROOT / "templates" / "animation-library", project_dir / "src" / "animation")
         shutil.copy2(ROOT / "templates" / "runtime" / "package.json", project_dir / "package.json")
+        shutil.copy2(ROOT / "templates" / "runtime" / "package-lock.json", project_dir / "package-lock.json")
         shutil.copy2(ROOT / "templates" / "runtime" / "tsconfig.json", project_dir / "tsconfig.json")
         shutil.copytree(ROOT / "templates" / "remotion-three", project_dir / "src" / "remotion")
         root_entry = project_dir / "src" / "remotion" / "Root.tsx"
