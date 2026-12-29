@@ -21,11 +21,11 @@ Blender and Blender Python are explicitly excluded. Do not route tasks through B
 
 ## Repository adapters are not external tools
 
-The `.agents/skills/` directory contains this repository's workflow adapters and specialist instructions. It does not bundle or install Sculta, Shot Director, Three.js, GSAP, Remotion, or optional skills.
+The `.agents/skills/` directory contains bundled specialist instructions and project adapters. Sculta and Shot Director skill instructions are included locally. The Sculta runtime/MCP server and Three.js, GSAP and Remotion packages are still external dependencies.
 
-For example, `.agents/skills/shot-direction/SKILL.md` explains how the agent should discover and delegate to the user's installed Shot Director skill. It is not the Shot Director implementation.
+For example, `.agents/skills/shot-director/SKILL.md` is the bundled Shot Director skill, while `.agents/skills/shot-direction/SKILL.md` is the project adapter that translates its approved plan into Three.js camera behavior.
 
-Optional external skills mentioned by the project (Style Sampling, Reverse Any Video, Still-to-Film, Viral Animated Shorts 3D, Hyperframes, and Three.js exporters) are not automatically present in the repository or target agent. Discover them before use.
+The local `.agents/skills/blocky-story-animation/` adapter contains transferable ideas from the supplied Roblox-style package. Other optional helpers (Style Sampling, Reverse Any Video, Still-to-Film, Viral Animated Shorts 3D, HyperFrames and Three.js exporters) should be used only when their actual skill files and dependencies are available.
 
 ## Discovery procedure
 
