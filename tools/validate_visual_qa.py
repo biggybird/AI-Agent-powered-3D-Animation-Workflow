@@ -76,6 +76,10 @@ def main() -> int:
                 errors.append(f"frame {item['frame']}: invalid status")
             if not item.get("image"):
                 errors.append(f"frame {item['frame']}: image evidence path is required")
+            elif item.get("status") == "pass":
+                evidence = (project / item["image"]).resolve()
+                if not evidence.is_relative_to(project) or not evidence.is_file():
+                    errors.append(f"frame {item['frame']}: passed frame evidence must exist inside the project")
     motion = report.get("motion_checks")
     if not isinstance(motion, dict):
         errors.append("motion_checks object is required")
