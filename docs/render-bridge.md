@@ -60,6 +60,14 @@ For frame f at frame rate r, scene time is t = f / r. Every animated transform, 
 
 Use ThreeCanvas rather than a plain R3F Canvas. A plain Canvas owns its own render loop and is not the Remotion frame-synchronized integration.
 
+## GSAP timeline integration
+
+GSAP is pinned in the runtime dependencies and the starter registers a `GsapTimelineIntegrationTest` composition. See `docs/gsap-remotion-integration.md` for the full contract and example.
+
+Use a paused GSAP timeline and seek it from the absolute Remotion frame on every render. Do not advance the timeline with `play()`, `resume()`, the GSAP ticker, wall-clock time, or accumulated frame deltas during final rendering. A requested frame must be reproducible when rendered first, last, or out of order.
+
+The runtime CI renders the GSAP composition twice, compares selected decoded frame hashes across runs, checks that animation samples change within a run, and verifies MP4 metadata. This is a technical regression test, not a visual-quality certification.
+
 ## GLB packaging
 
 The canonical source remains in `assets/<asset-id>/exports/model.glb`. Copy the approved file to `public/assets/<asset-id>/model.glb` for Remotion static asset serving. Load it with the matching Three.js GLTFLoader and `staticFile("assets/<asset-id>/model.glb")`. Do not mark an asset approved merely because it loads; retain the asset integration visual gate.
