@@ -212,7 +212,7 @@ Acceptance criteria:
 - Generated projects contain the matching lockfile.
 - Render and validation workflows pass.
 
-**Current state:** Blocked on generating a genuine lockfile in an environment with npm registry access. Do not fabricate one.
+**Current state:** The bootstrap run reached the pull-request push step, which means lockfile generation, the template `npm ci`, and generated-project validation steps completed before the push failure. GitHub rejected the push because the automation token lacked `workflows` permission for the `.github/workflows/runtime-render.yml` change. The bootstrap workflow was updated in commit `9dd35c4644722893a4f8543eafb911789a3a2de6` to pass the repository secret `WORKFLOW_PR_TOKEN` to `peter-evans/create-pull-request`. The user has created that secret with Contents, Workflows, and Pull requests read/write permissions. **Retry is pending.** The lockfile and CI changes are not yet merged into `main`; do not mark P1.4 complete until the PR is created, reviewed/merged, and the normal checks pass.
 
 ### P1.5: Real GSAP integration
 
