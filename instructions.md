@@ -326,3 +326,14 @@ python tools/create_demo.py --projects-dir projects
 ~~~
 
 The demo covers a procedural stick figure, idle/walk/react/point/wave actions, a simple Three.js environment and a 10-second Remotion composition. It deliberately does not claim Sculta asset generation, GSAP orchestration, or a verified MP4. Verify those handoffs independently in the target environment. Run the static bridge and animation validators, then complete the actual runtime render, visual QA and final-file checks before marking end-to-end delivery complete.
+
+
+## Known limitations and delivery expectations
+
+Be transparent with users about these current starter limitations:
+- Aspect-ratio support is a baseline horizontal-spacing adaptation, not intelligent per-shot reframing. Portrait and square shots may need custom camera positions, subject blocking, and safe-area adjustments.
+- The starter demo is a fixed 10-second timeline. A project's configured target duration does not automatically rewrite the story beats or composition duration. Update both explicitly for non-demo durations.
+- 30 FPS is the default. 60 FPS is supported, doubles frame count for the same duration, and can increase render time, compute use, and file size. It does not double video duration or automatically improve animation quality.
+- The sample animation timeline is authored in 30 FPS logical time and is mapped to the selected output FPS so its beats retain their timing. External animation systems, imported clips, and custom GSAP timelines still need independent 60 FPS timing validation.
+- Static validators do not judge visual quality, cinematic composition, continuity, acting, or audio. Inspect the actual preview and final outputs at every requested format and frame rate.
+- Repository skills are instructions, not external executables. Verify tool availability, versions, asset export compatibility, and actual runtime behavior before claiming a pipeline stage works.
