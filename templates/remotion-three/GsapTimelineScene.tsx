@@ -29,7 +29,11 @@ export const GsapTimelineScene: React.FC = () => {
   const progress = Math.max(0, Math.min(1, frame / (fps * 4)));
   timeline.totalProgress(progress, false);
 
-  useEffect(() => () => timeline.kill(), [timeline]);
+  useEffect(() => {
+    return () => {
+      timeline.kill();
+    };
+  }, [timeline]);
 
   return (
     <ThreeCanvas
