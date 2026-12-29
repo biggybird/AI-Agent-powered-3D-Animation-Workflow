@@ -8,6 +8,7 @@ on:
       - "templates/production-state.example.json"
       - "templates/character-template.json"
       - "templates/asset-manifest.example.json"
+      - "templates/remotion-three/**"
       - ".github/workflows/validate-project-generator.yml"
   pull_request:
     paths:
@@ -44,6 +45,11 @@ jobs:
           test -f "$RUNNER_TEMP/projects/ci-test-project/characters/_template/character.json"
           python -m json.tool "$RUNNER_TEMP/projects/ci-test-project/characters/_template/character.json" > /dev/null
           test -d "$RUNNER_TEMP/projects/ci-test-project/renders/final"
+          test -f "$RUNNER_TEMP/projects/ci-test-project/src/remotion/ThreeScene.tsx"
+          test -f "$RUNNER_TEMP/projects/ci-test-project/src/remotion/Root.tsx"
+          test -f "$RUNNER_TEMP/projects/ci-test-project/src/remotion/index.tsx"
+          test -f "$RUNNER_TEMP/projects/ci-test-project/production/render-bridge-report.md"
+          python tools/validate_render_bridge.py "$RUNNER_TEMP/projects/ci-test-project"
       - name: Confirm overwrite protection
         run: |
           if python tools/create_project.py --name ci-test-project --title "Should Not Overwrite" --projects-dir "$RUNNER_TEMP/projects"; then
