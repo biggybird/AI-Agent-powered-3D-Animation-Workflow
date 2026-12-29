@@ -10,6 +10,7 @@ The root `instructions.md` defines the workflow. The repository's skills are age
 | story-development | Story, script, beats, and scene breakdown |
 | character-design | Project-specific character design and Sculta handoff guidance |
 | asset-integration | Validates Sculta GLB exports and the Three.js GLTFLoader handoff |
+| threejs-remotion-bridge | Connects Three.js scenes to deterministic Remotion frame rendering |
 | sculta | Bundled Sculta modeling skill instructions; the Sculta runtime remains external |
 | 3d-cartoon-video-workflow | Bundled no-Blender pipeline guide for Sculta, Three.js, Shot Director, GSAP and Remotion |
 | blocky-story-animation | Adapts character sheets, beat-timed gestures, storyboard gates, sound design and QA from the supplied Roblox-style package |
@@ -117,3 +118,7 @@ The `animation-orchestrator` skill defines the coordinator role. The executable 
 ## Asset integration system
 
 Use the asset-integration skill and docs/asset-integration.md for Sculta-to-Three.js exports. Generated workspaces include production/asset-manifest.json. Validate exported GLB files with python tools/validate_assets.py projects/<project-id>. A metadata/GLB pass is not a substitute for an actual Three.js import and visual inspection.
+
+## Three.js to Remotion render bridge
+
+Generated projects include a Remotion/Three.js starter in src/remotion/. Use the threejs-remotion-bridge skill and docs/render-bridge.md. The bridge uses @remotion/three ThreeCanvas and frame-derived animation. Validate its static contract with python tools/validate_render_bridge.py projects/<project-id>; then separately test the installed runtime and repeatable frame renders. Static validation does not prove runtime compatibility.
