@@ -4,13 +4,13 @@ This project uses Remotion's official @remotion/three integration. ThreeCanvas w
 
 ## Multi-format compositions
 
-Every generated project registers three compositions from the same scene component:
+Every generated project registers three aspect-ratio compositions at both 30 and 60 FPS from the same scene component:
 
 | Format | Composition ID | Resolution | Typical use |
 |---|---|---:|---|
 | Landscape | `ThreeDScene` | 1920 × 1080 | YouTube and widescreen |
 | Portrait | `ThreeDScene-9x16` | 1080 × 1920 | Reels, Shorts and TikTok |
-| Square | `ThreeDScene-1x1` | 1080 × 1080 | Square social posts |
+| Square | `ThreeDScene-1x1` | 1080 × 1080 | Square social posts |\n\nThe corresponding 60 FPS compositions use the suffix `-60fps` (for example, `ThreeDScene-60fps`).
 
 The Three.js starter reads the active Remotion dimensions and adjusts horizontal subject spacing for narrower formats. This is an initial layout adaptation, not a guarantee that every custom scene is automatically reframed perfectly. Agents must inspect portrait and square previews and may need shot-specific camera/subject overrides for complex scenes.
 
@@ -25,10 +25,10 @@ Choose formats explicitly (square is optional):
 ```bash
 npm run render:all -- 16:9,9:16
 npm run render:all -- 9:16
-npm run render:all -- 16:9,9:16,1:1
+npm run render:all -- 16:9,9:16,1:1\nnpm run render:all -- 16:9,9:16 --fps=60\nnpm run render:all -- 16:9 --fps=30,60
 ```
 
-Outputs are written independently to `renders/final/final-16x9.mp4`, `final-9x16.mp4`, and `final-1x1.mp4`. All variants are rendered from the same frame-driven scene and timeline.
+30 FPS outputs keep the familiar names (`final-16x9.mp4`, etc.). 60 FPS outputs add `-60fps` before the extension. For the 10-second starter demo, 30 FPS renders 300 frames and 60 FPS renders 600 frames. Duration stays 10 seconds. FPS defaults to the project's `video.fps` value (30 unless changed); the `--fps` argument overrides it and can request both rates.
 
 The project generator records the desired set in `project.config.json`:
 
@@ -72,3 +72,12 @@ The canonical source remains in `assets/<asset-id>/exports/model.glb`. Copy the 
 6. Final delivery: every requested MP4 passes technical and visual QA.
 
 Only level 1 can be established without running the actual Remotion/Three.js environment. Record other levels as not-run until executed. For Remotion 4.x local WebGL rendering, generated config sets Chromium's OpenGL renderer to ANGLE. Direct renderMedia()/renderFrames() Node calls need `chromiumOptions: {gl: "angle"}` in their options; Node APIs do not read the config file.
+
+
+## Known limitations
+
+- Aspect-ratio adaptation is currently a basic horizontal spacing adjustment, not automatic cinematic reblocking. Complex shots need deliberate per-format camera and subject layouts.
+- The starter scene is a fixed 10-second demo. Project config can record a different target duration, but the scene timeline and Remotion composition durations must also be changed to match.
+- 60 FPS doubles frame count for the same duration and may increase render time, compute and output size. It does not guarantee smoother-looking motion if animation curves, assets, or timing are not designed and tested for 60 FPS.
+- Static checks do not judge image quality, continuity, acting, camera composition, or audio. Preview and final outputs must be visually and audibly inspected.
+- Sculta, Three.js, GSAP, and other external tool availability and asset compatibility must be verified in the actual agent environment. Repository skill files are guidance, not bundled executables.
