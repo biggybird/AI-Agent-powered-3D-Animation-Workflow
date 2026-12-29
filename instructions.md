@@ -50,6 +50,19 @@ Read bundled skills directly from `.agents/skills/`. Discover external executabl
 
 Optional skills should be used only when their files, dependencies and license terms are available and relevant. See `docs/external-skill-integration.md` and `docs/roblox-style-skill-audit.md`.
 
+## Department operating model
+
+Follow the department structure in `docs/department-structure.md` as the production management plan:
+
+1. Creative department: story, script, character design and viral-short structure.
+2. Asset department: Sculta and Three.js assets, geometry, materials, loaders and environments.
+3. Cinematography department: original Shot Director skill, shot plan, camera direction and continuity.
+4. Animation department: original GSAP skills and Three.js animation/character actions.
+5. Post-production department: original Remotion skills, captions, audio and rendering. HyperFrames remains optional.
+6. QA and delivery: visual, technical, audio and render verification across all departments.
+
+For each department, load its **actual local specialist skill files** and supporting references. Preserve the original source package structure. A project adapter may coordinate a specialist but cannot replace its original skill. Never create placeholder skills that tell the agent to search the internet for a skill. Mark a skill as bundled only after its original files have been committed and verified in this repository. Load only relevant specialists on demand.
+
 ## 1. Understand the brief
 
 Extract premise, audience, tone, language, duration, characters, locations, visual style, aspect ratio, frame rate, output quality, references, and constraints. Use sensible defaults for non-blocking details and record them in `production/assumptions.md`. Ask only when a missing detail blocks production.
