@@ -8,6 +8,8 @@ on:
       - "templates/production-state.example.json"
       - "templates/character-template.json"
       - "templates/asset-manifest.example.json"
+      - "templates/visual-qa-report.example.json"
+      - "tools/validate_visual_qa.py"
       - "templates/remotion-three/**"
       - "templates/animation-library/**"
       - "tools/validate_animation_library.py"
@@ -42,6 +44,8 @@ jobs:
           python -m json.tool "$RUNNER_TEMP/projects/ci-test-project/project.config.json" > /dev/null
           python -m json.tool "$RUNNER_TEMP/projects/ci-test-project/production/state.json" > /dev/null
           python -m json.tool "$RUNNER_TEMP/projects/ci-test-project/production/asset-manifest.json" > /dev/null
+          python -m json.tool "$RUNNER_TEMP/projects/ci-test-project/production/qa/visual-report.json" > /dev/null
+          grep -q '"project_id": "ci-test-project"' "$RUNNER_TEMP/projects/ci-test-project/production/qa/visual-report.json"
           grep -q '"schema_version": 1' "$RUNNER_TEMP/projects/ci-test-project/production/asset-manifest.json"
           grep -q '"project_id": "ci-test-project"' "$RUNNER_TEMP/projects/ci-test-project/production/asset-manifest.json"
           test -f "$RUNNER_TEMP/projects/ci-test-project/production/brief.md"
