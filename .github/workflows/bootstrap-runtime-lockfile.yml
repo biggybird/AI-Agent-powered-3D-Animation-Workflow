@@ -86,6 +86,7 @@ jobs:
       - name: Create pull request with generated lockfile and CI updates
         uses: peter-evans/create-pull-request@v7
         with:
+          token: ${{ secrets.WORKFLOW_PR_TOKEN }}
           branch: automation/p1-4-runtime-lockfile
           delete-branch: true
           commit-message: "build: make runtime installs reproducible"
