@@ -50,7 +50,9 @@ The scaffold does not install packages or claim the runtime is available.
 
 ## Dependencies and version alignment
 
-The project needs remotion, @remotion/cli, @remotion/three, three, @react-three/fiber, React and React DOM. Keep all Remotion packages on the same exact release and verify R3F/React/Three.js compatibility. Do not silently update an existing lockfile.
+The starter template currently pins Three.js `0.171.0` (r171), `@types/three` `0.171.0`, `@react-three/fiber` `9.1.2`, React/React DOM `19.0.0`, and all Remotion packages to `4.0.552`. This is the starter baseline, not a guarantee for every generated or user-owned project.
+
+Several imported Three.js skills target r186 or r188. Treat their examples as version-specific references and adapt them to the actual installed runtime. Read `docs/threejs-version-compatibility.md` before using those skills or changing dependencies. Keep all Remotion packages on the same exact release and verify R3F/React/Three.js compatibility as a complete set. Do not silently update an existing lockfile.
 
 ## Deterministic frame model
 
