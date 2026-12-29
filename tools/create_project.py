@@ -174,7 +174,7 @@ Record only verified environment facts.
 
     print(f"Created project: {project_dir}")
     print(f"Style: {args.style} | {args.width}x{args.height} @ {args.fps} FPS | {args.duration}s")
-    print("Created planning documents, asset/source folders, Remotion/Three.js bridge starter, configuration and 7-stage task graph.")
+    print("Created planning documents, asset/source folders, Remotion/Three.js bridge starter, reusable animation library, visual QA report template, configuration and 7-stage task graph.")
     print("No assets were generated and no external tools or packages were invoked.")
     print("Next: inspect production/brief.md and src/remotion/README.md, verify tools, then run the repository production orchestrator against this project's state.")
     return 0
