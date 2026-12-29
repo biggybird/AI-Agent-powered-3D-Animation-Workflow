@@ -1,0 +1,31 @@
+# Project generator
+
+Create a fresh, isolated production workspace from the repository's canonical project and task-graph templates.
+
+From the repository root:
+
+```bash
+python tools/create_project.py --name robot-space-garden --title "Robot in the Space Garden" --description "A tiny robot discovers a glowing garden on a distant moon." --style stickman-3d-world --duration 45
+```
+
+Optional video settings:
+
+```bash
+python tools/create_project.py --name sample-short --title "Sample Short" --style 3d-cartoon --duration 30 --fps 30 --width 1920 --height 1080
+```
+
+Supported styles: `3d-cartoon`, `anime-inspired`, `stickman-3d-world`, `low-poly`, `realistic`.
+
+The generator creates a folder under `projects/<name>/` by default. Use `--projects-dir PATH` to choose another parent directory. It refuses to overwrite an existing project. `--force` only permits reuse of an existing empty directory.
+
+## Generated workspace
+
+- `project.config.json`: project, style, video and pipeline configuration.
+- `production/brief.md`, `assumptions.md`, `tool-inventory.md`: production planning.
+- `production/story.md`, `script.md`, `shot-list.md`: creative documents.
+- `production/state.json`: seven-stage task graph for the orchestrator.
+- `production/asset-manifest.json`, `character-registry.json`: structured registries.
+- `production/storyboard/`, `production/qa/`: storyboard and QA spaces.
+- `characters/`, `assets/`, `src/`, `renders/`: asset, source and output folders.
+
+The generator creates scaffolding only. It does not generate 3D assets, claim tools are installed, install dependencies, invoke external tools, or produce renders. Follow root `instructions.md` for the actual production workflow.
