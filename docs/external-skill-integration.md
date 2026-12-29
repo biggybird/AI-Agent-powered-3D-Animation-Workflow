@@ -40,11 +40,11 @@ The discovery mechanism differs between agent products. This repository intentio
 | Style Sampling | Visual development | Analyze permitted references and create a consistent visual direction |
 | Reverse Any Video | Reference analysis | Extract shot structure, pacing, and visual patterns from a supplied reference |
 | Still-to-Film | Motion development | Propose motion from still-image references |
-| Viral Animated Shorts 3D | Short-form storytelling | Support pacing, hooks, and scene structure for short videos |
+| Viral Animated Shorts 3D (bundled) | Short-form storytelling | Build original 2D-character-in-3D shorts with reference measurement and visual QA |
 | Hyperframes | Composition support | Use only if its capabilities fit the verified Remotion/compositing workflow |
 | Three.js exporters | Asset handoff | Export only formats and structures supported by the installed exporter and actual loader |
 
-Only Sculta and Shot Director are named as preferred specialized skills in the core pipeline. The others are optional and must not be forced into every project.
+Sculta and Shot Director are the preferred core specialists. Blocky Story Animation and Viral Animated Shorts 3D are bundled optional specialists; use them only when the brief benefits from their style or production methods.
 
 ## Shot Director handoff
 
