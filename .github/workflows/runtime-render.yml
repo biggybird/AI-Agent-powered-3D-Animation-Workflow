@@ -86,10 +86,10 @@ jobs:
               assert 9.9 <= duration <= 10.1, duration
               print(f"Verified {filename}: H.264 {stream['width']}x{stream['height']} at {stream['r_frame_rate']}, {stream['nb_frames']} frames, {duration:.3f}s")
           PY
-      - name: Upload all three rendered MP4 variants
+      - name: Upload all rendered MP4 variants
         uses: actions/upload-artifact@v4
         with:
-          name: glowing-orb-demo-multi-format-mp4
+          name: glowing-orb-demo-multi-format-and-fps-mp4
           path: |
             ${{ runner.temp }}/projects/glowing-orb-demo/renders/final/final-16x9.mp4
             ${{ runner.temp }}/projects/glowing-orb-demo/renders/final/final-9x16.mp4
