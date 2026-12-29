@@ -44,3 +44,23 @@ The blocky-story and viral-animated-shorts-3d adapters are bundled local skills.
 The agent must not assume a listed external skill is available, and must not invent invocation commands, classes, APIs, or output formats. See `docs/external-skill-integration.md`.
 
 Blender and Blender Python are excluded from this workflow.
+
+<!-- BEGIN AUTO-IMPORTED SKILLS -->
+## Imported skill packages
+
+| Skill | Source | Files |
+|---|---|---:|
+| `threejs-animation` | [CloudAI-X/threejs-skills@0e181866f095](https://github.com/CloudAI-X/threejs-skills/tree/0e181866f095b5f06d005133876e926515390d95/skills/threejs-animation) | 1 |
+| `threejs-asset-pipeline` | [CloudAI-X/threejs-skills@0e181866f095](https://github.com/CloudAI-X/threejs-skills/tree/0e181866f095b5f06d005133876e926515390d95/skills/threejs-asset-pipeline) | 1 |
+| `threejs-fundamentals` | [CloudAI-X/threejs-skills@0e181866f095](https://github.com/CloudAI-X/threejs-skills/tree/0e181866f095b5f06d005133876e926515390d95/skills/threejs-fundamentals) | 1 |
+| `threejs-geometry` | [CloudAI-X/threejs-skills@0e181866f095](https://github.com/CloudAI-X/threejs-skills/tree/0e181866f095b5f06d005133876e926515390d95/skills/threejs-geometry) | 1 |
+| `threejs-interaction` | [CloudAI-X/threejs-skills@0e181866f095](https://github.com/CloudAI-X/threejs-skills/tree/0e181866f095b5f06d005133876e926515390d95/skills/threejs-interaction) | 1 |
+| `threejs-lighting` | [CloudAI-X/threejs-skills@0e181866f095](https://github.com/CloudAI-X/threejs-skills/tree/0e181866f095b5f06d005133876e926515390d95/skills/threejs-lighting) | 1 |
+| `threejs-loaders` | [CloudAI-X/threejs-skills@0e181866f095](https://github.com/CloudAI-X/threejs-skills/tree/0e181866f095b5f06d005133876e926515390d95/skills/threejs-loaders) | 1 |
+| `threejs-materials` | [CloudAI-X/threejs-skills@0e181866f095](https://github.com/CloudAI-X/threejs-skills/tree/0e181866f095b5f06d005133876e926515390d95/skills/threejs-materials) | 1 |
+| `threejs-performance` | [CloudAI-X/threejs-skills@0e181866f095](https://github.com/CloudAI-X/threejs-skills/tree/0e181866f095b5f06d005133876e926515390d95/skills/threejs-performance) | 1 |
+| `threejs-postprocessing` | [CloudAI-X/threejs-skills@0e181866f095](https://github.com/CloudAI-X/threejs-skills/tree/0e181866f095b5f06d005133876e926515390d95/skills/threejs-postprocessing) | 1 |
+| `threejs-react-three-fiber` | [CloudAI-X/threejs-skills@0e181866f095](https://github.com/CloudAI-X/threejs-skills/tree/0e181866f095b5f06d005133876e926515390d95/skills/threejs-react-three-fiber) | 1 |
+| `threejs-shaders` | [CloudAI-X/threejs-skills@0e181866f095](https://github.com/CloudAI-X/threejs-skills/tree/0e181866f095b5f06d005133876e926515390d95/skills/threejs-shaders) | 1 |
+| `threejs-textures` | [CloudAI-X/threejs-skills@0e181866f095](https://github.com/CloudAI-X/threejs-skills/tree/0e181866f095b5f06d005133876e926515390d95/skills/threejs-textures) | 1 |
+<!-- END AUTO-IMPORTED SKILLS -->
