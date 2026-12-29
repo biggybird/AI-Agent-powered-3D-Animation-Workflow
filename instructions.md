@@ -63,6 +63,28 @@ Follow the department structure in `docs/department-structure.md` as the product
 
 For each department, load its **actual local specialist skill files** and supporting references. Preserve the original source package structure. A project adapter may coordinate a specialist but cannot replace its original skill. Never create placeholder skills that tell the agent to search the internet for a skill. Mark a skill as bundled only after its original files have been committed and verified in this repository. Load only relevant specialists on demand.
 
+### Specialist skill routing and precedence
+
+Use the imported specialist packages as real production guidance, not as a flat checklist. Load only the specialists relevant to the current stage. The detailed routing matrix is in `docs/skill-integration-matrix.md`.
+
+- **Creative:** `story-development`, `character-design`, `visual-style-direction`, `production-design-direction`, and `storyboard-previsualization`. Add `performance-direction` when character acting, gesture, expression, or dialogue beats matter.
+- **Asset:** `sculta`, `3d-asset-production`, the relevant `threejs-*` asset skills, and `threejs-scene-composition` for complete scene assembly. Scene composition does not replace standalone asset preparation.
+- **Cinematography:** `shot-director` remains the project's primary shot-planning authority. Use `cinematic-shot-direction` as complementary shot-coverage and editorial-language guidance. Use `lighting-direction` for motivated lighting plans and continuity; implement approved lighting in Three.js.
+- **Animation:** use `performance-direction` for what a character should act, and `threejs-animation` plus the applicable GSAP skills for how that performance is implemented. Do not confuse acting direction with a rig or animation runtime.
+- **Post-production:** use `editing-montage` for edit structure and rhythm, `music-supervision-scoring` for music and rights planning, `sound-design-foley` for effects/ambience, and the applicable Remotion skills for composition and rendering.
+- **QA and delivery:** use `generated-media-qa` alongside the project `quality-control` skill. The imported QA skill supplies broad media acceptance guidance; project checks must still verify the actual MP4, source project, assets, audio and configured delivery contract.
+
+Resolve instruction conflicts in this order:
+1. Safety, user constraints, permissions, and the non-negotiable rules in this root file.
+2. The approved project brief, project configuration, and explicit production decisions.
+3. The project's department workflow and project-specific adapters.
+4. Original specialist skill guidance for its domain.
+5. General examples and heuristics.
+
+A specialist skill cannot authorize Blender, unapproved installs, paid services, public publishing, or unsupported tools. If a source skill describes provider-independent or DCC-agnostic workflows, adapt only the concepts that fit the verified Sculta/Three.js/GSAP/Remotion environment. Do not copy provider-specific commands or assume a format is compatible.
+
+Three.js skill packages contain different documented target revisions (including r186 and r188). These are source-skill context, not a declaration of the project's runtime version. Select and pin one actual Three.js version for each project, check compatibility across addons/loaders, and follow the installed runtime's documentation when source examples conflict.
+
 ## 1. Understand the brief
 
 Extract premise, audience, tone, language, duration, characters, locations, visual style, aspect ratio, frame rate, output quality, references, and constraints. Use sensible defaults for non-blocking details and record them in `production/assumptions.md`. Ask only when a missing detail blocks production.
