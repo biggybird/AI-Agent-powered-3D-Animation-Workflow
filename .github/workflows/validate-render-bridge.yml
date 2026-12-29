@@ -16,6 +16,7 @@ on:
       - "tools/validate_render_bridge.py"
       - "tools/create_project.py"
       - "docs/render-bridge.md"
+      - "docs/threejs-version-compatibility.md"
       - ".agents/skills/threejs-remotion-bridge/**"
       - ".github/workflows/validate-render-bridge.yml"
   workflow_dispatch:
