@@ -87,6 +87,7 @@ def main() -> int:
     for source in config.get("sources", []):
         repo, ref = source["repository"], source["ref"]
         root = source.get("skills_root", "skills").strip("/")
+        root_parts = PurePosixPath(root).parts
         include = set(source.get("include", []))
         exclude = set(source.get("exclude", []))
         prefix = source.get("target_prefix", "").strip("/")
@@ -109,9 +110,9 @@ def main() -> int:
                     continue
                 # GitHub archive has one top-level directory.
                 relative = PurePosixPath(*parts[1:])
-                if not relative.parts or relative.parts[0] != root:
+                if not relative.parts or tuple(relative.parts[:len(root_parts)]) != root_parts:
                     continue
-                remainder = relative.parts[1:]
+                remainder = relative.parts[len(root_parts):]
                 if len(remainder) < 2:
                     continue
                 skill_name = remainder[0]
@@ -119,9 +120,13 @@ def main() -> int:
                     continue
                 if skill_name in exclude:
                     continue
+                relative_file = "/".join(remainder[1:])
+                # EVAL.md files are repository-only scoring guides, not runtime skill content.
+                if PurePosixPath(relative_file).name == "EVAL.md":
+                    continue
                 extracted = archive.extractfile(member)
                 if extracted:
-                    members.setdefault(skill_name, {})["/".join(remainder[1:])] = extracted.read()
+                    members.setdefault(skill_name, {})[relative_file] = extracted.read()
         finally:
             archive.close()
 
