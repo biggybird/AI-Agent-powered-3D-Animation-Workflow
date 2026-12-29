@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "character_id": "character-id",
+  "expressions": [
+    { "id": "neutral", "description": "Resting/default expression", "visual_changes": [] },
+    { "id": "happy", "description": "Positive reaction", "visual_changes": ["mouth corners lift"] },
+    { "id": "sad", "description": "Disappointed or downcast", "visual_changes": ["mouth corners lower", "gaze lowers"] },
+    { "id": "surprised", "description": "Sudden realization", "visual_changes": ["eyes widen", "mouth opens"] },
+    { "id": "angry", "description": "Frustrated reaction", "visual_changes": ["brows lower", "mouth firms"] },
+    { "id": "confused", "description": "Uncertain or puzzled", "visual_changes": ["one brow raises", "head tilts"] }
+  ]
+}
