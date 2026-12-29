@@ -18,7 +18,8 @@ Provide a deterministic, inspectable route from a Three.js scene to Remotion fra
 
 ## Runtime setup
 
-1. Inspect the project's package manager, lockfile and installed Remotion/React/Three.js versions.
+1. Read `docs/threejs-version-compatibility.md`. The repository starter currently pins Three.js r171, while several imported Three.js skills target r186 or r188; skill examples are not automatically compatible with the starter.
+2. Inspect the project's package manager, lockfile and installed Remotion/React/Three.js versions.
 2. Confirm remotion, @remotion/cli and @remotion/three are on the same exact Remotion release.
 3. Confirm the installed @react-three/fiber major is compatible with the selected React and Three.js versions.
 4. Do not install or update packages without project-owner permission.
