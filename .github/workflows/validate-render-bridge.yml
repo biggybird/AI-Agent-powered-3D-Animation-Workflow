@@ -1,0 +1,43 @@
+name: Validate Three.js Remotion bridge
+
+on:
+  push:
+    paths:
+      - "templates/remotion-three/**"
+      - "tools/validate_render_bridge.py"
+      - "tools/create_project.py"
+      - "docs/render-bridge.md"
+      - ".agents/skills/threejs-remotion-bridge/**"
+      - ".github/workflows/validate-render-bridge.yml"
+  pull_request:
+    paths:
+      - "templates/remotion-three/**"
+      - "tools/validate_render_bridge.py"
+      - "tools/create_project.py"
+      - "docs/render-bridge.md"
+      - ".agents/skills/threejs-remotion-bridge/**"
+      - ".github/workflows/validate-render-bridge.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Compile validator and generator
+        run: python -m py_compile tools/validate_render_bridge.py tools/create_project.py
+      - name: Validate canonical bridge template
+        run: |
+          mkdir -p "$RUNNER_TEMP/bridge-project/src"
+          cp -R templates/remotion-three "$RUNNER_TEMP/bridge-project/src/remotion"
+          python tools/validate_render_bridge.py "$RUNNER_TEMP/bridge-project"
+      - name: Validate generated project bridge
+        run: |
+          python tools/create_project.py --name bridge-ci --title "Bridge CI" --projects-dir "$RUNNER_TEMP/projects"
+          python tools/validate_render_bridge.py "$RUNNER_TEMP/projects/bridge-ci"
