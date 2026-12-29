@@ -17,7 +17,7 @@ The package exposes a stable JointPose contract, a procedural StickFigure refere
 
 Use sampleClip(MOTION_LIBRARY.walk, frame, fps). Every sample is calculated from the absolute composition frame. It does not depend on the previous frame being rendered. The root joint is a translation offset [x,y,z]; all other joint tuples are Euler rotations in radians.
 
-The clip expression is a semantic cue. A facial rig, blinking, mouth shapes and lip-sync are not implemented by this starter.
+The clip expression drives a simple procedural eye, mouth and eyebrow layer through the StickFigure expression prop. It is not a full facial rig and does not implement blinking or lip-sync.
 
 ## Camera movement
 
