@@ -265,6 +265,9 @@ Tasks:
 
 **PR:** https://github.com/biggybird/AI-Agent-powered-3D-Animation-Workflow/pull/2
 
+**CI failure and fix:** The first GSAP runtime check failed because `tools/create_demo.py` overwrites the generated template `Root.tsx` with `examples/glowing-orb-demo/Root.tsx`, which did not register `GsapTimelineIntegrationTest`. The demo root now imports `GsapTimelineScene` and registers the integration composition. A fresh PR check must verify composition discovery and rendering before P1.5 can be marked complete.
+
+
 **Acceptance criteria:** Pinned dependency and lockfile, clean install, deterministic frame seeking, real Remotion render, repeat-render sample comparison, and successful CI. Do not mark complete until the latest PR checks pass and the rendered evidence is reviewed.
 
 m one stage to the next.
