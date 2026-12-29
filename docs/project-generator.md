@@ -13,13 +13,14 @@ Optional video settings and output selection:
 ```bash
 python tools/create_project.py --name sample-short --title "Sample Short" --style 3d-cartoon --duration 30 --fps 30 --formats 16:9,9:16
 python tools/create_project.py --name square-campaign --title "Square Campaign" --fps 60 --formats 1:1
+python tools/create_project.py --name custom-short --title "Custom Short" --duration 45 --fps 60 --formats 9:16
 ```
 
 Supported styles: `3d-cartoon`, `anime-inspired`, `stickman-3d-world`, `low-poly`, `realistic`.
 
-Supported output formats: `16:9` (1920×1080), `9:16` (1080×1920), and `1:1` (1080×1080). By default, generated projects are configured for both landscape and portrait. The selected formats are saved to `video.output_formats` in `project.config.json`.
+Supported output formats: `16:9` (1920×1080), `9:16` (1080×1920), and `1:1` (1080×1080). By default, generated projects are configured for both landscape and portrait. The selected formats are saved to `video.output_formats` in `project.config.json`. The first selected format defines the primary `video.width`, `video.height`, and `video.aspect_ratio` metadata. Custom pixel dimensions are not supported by this preset renderer, so the generator does not expose `--width` or `--height`.
 
-After installing the approved runtime dependencies, run `npm run render:all` inside the generated project. It renders every configured format from the same scene. To override the configuration for one run, use `npm run render:all -- 16:9,9:16,1:1`. Use `--fps=60` for 60 FPS, or `--fps=30,60` to render both frame rates. The project generator accepts `--fps 30` or `--fps 60`; 30 is the default. Outputs are saved separately under `renders/final/`.
+After installing the approved runtime dependencies, run `npm run render:all` inside the generated project. It renders every configured format from the same scene. To override the configuration for one run, use `npm run render:all -- 16:9,9:16,1:1`. Use `--fps=60` for 60 FPS, or `--fps=30,60` to render both frame rates. The project generator accepts `--fps 30` or `--fps 60`; 30 is the default. Generated Remotion compositions use the requested `--duration` and `--fps` values. The render script defaults to the configured FPS, while `--fps=30,60` can override it to render both variants. Outputs are saved separately under `renders/final/`.
 
 The generator creates a folder under `projects/<name>/` by default. Use `--projects-dir PATH` to choose another parent directory. It refuses to overwrite an existing project. `--force` only permits reuse of an existing empty directory.
 
@@ -55,7 +56,7 @@ Run `python tools/create_demo.py --projects-dir projects` to generate the Glowin
 ## Known limitations and expectations
 
 - The starter's automatic portrait/square adjustment only scales horizontal subject spacing. It does not intelligently redesign every shot, camera move, or composition for each aspect ratio. Review every requested format and add shot-specific camera/blocking overrides where needed.
-- The starter currently registers a 10-second demonstration timeline (300 frames at 30 FPS or 600 frames at 60 FPS). A generated project's requested duration is recorded in its config/brief, but custom scene timelines must be updated to match that duration; do not assume the starter automatically expands or trims the story.
+- Generated starter compositions now use the requested duration: `duration_seconds × fps` frames for each selected aspect-ratio/FPS composition. This changes composition length, not story content. Agents must still author or retime scene beats to fill the requested duration; the starter scene remains a simple fixed sequence and does not automatically invent additional story action.
 - 60 FPS doubles the number of frames compared with 30 FPS for the same duration. It can increase render time, storage, and compute use; it does not make a video twice as long.
 - Frame-rate variants use the same frame-driven scene logic. They do not automatically create more detailed character animation or guarantee that every external asset/animation system samples correctly at 60 FPS. Verify motion and timing at both rates.
 - The project generator creates scaffolding only. It does not generate characters, install external tools, or guarantee that Sculta exports are compatible with the runtime.
