@@ -1,0 +1,44 @@
+name: Validate project generator
+
+on:
+  push:
+    paths:
+      - "tools/create_project.py"
+      - "templates/project.config.example.json"
+      - "templates/production-state.example.json"
+      - ".github/workflows/validate-project-generator.yml"
+  pull_request:
+    paths:
+      - "tools/create_project.py"
+      - "templates/project.config.example.json"
+      - "templates/production-state.example.json"
+      - ".github/workflows/validate-project-generator.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Compile generator
+        run: python -m py_compile tools/create_project.py
+      - name: Generate a temporary test project
+        run: |
+          python tools/create_project.py --name ci-test-project --title "CI Test Project" --description "Temporary generator validation." --projects-dir "$RUNNER_TEMP/projects"
+          python -m json.tool "$RUNNER_TEMP/projects/ci-test-project/project.config.json" > /dev/null
+          python -m json.tool "$RUNNER_TEMP/projects/ci-test-project/production/state.json" > /dev/null
+          test -f "$RUNNER_TEMP/projects/ci-test-project/production/brief.md"
+          test -d "$RUNNER_TEMP/projects/ci-test-project/characters"
+          test -d "$RUNNER_TEMP/projects/ci-test-project/renders/final"
+      - name: Confirm overwrite protection
+        run: |
+          if python tools/create_project.py --name ci-test-project --title "Should Not Overwrite" --projects-dir "$RUNNER_TEMP/projects"; then
+            echo "Expected existing-project protection to fail"
+            exit 1
+          fi
