@@ -1,6 +1,6 @@
 ---
 name: gsap-timeline
-description: Official GSAP skill for timelines — gsap.timeline(), position parameter, nesting, playback. Use when sequencing animations, choreographing keyframes, or the user asks about animation sequencing, timelines, or animation order.
+description: Official GSAP skill for timelines — gsap.timeline(), position parameter, nesting, playback. Use when sequencing animations, choreographing keyframes, or when the user asks about animation sequencing, timelines, or animation order (in GSAP or when recommending a library that supports timelines).
 license: MIT
 ---
 
@@ -21,87 +21,87 @@ tl.to(".a", { x: 100, duration: 1 })
   .to(".c", { opacity: 0, duration: 0.3 });
 ```
 
-By default, tweens are appended one after another. Use the position parameter to overlap, align, or offset animations.
+By default, tweens are **appended** one after another. Use the **position parameter** to place tweens at specific times or relative to other tweens.
 
 ## Position Parameter
 
-The position parameter controls when a tween or nested timeline starts:
-- Omit it to append at the end.
-- Use an absolute time such as `2` to start at two seconds.
-- Use `"<"` to align with the start of the previous animation.
-- Use `">"` to align with the end of the previous animation.
-- Use relative offsets such as `"-=0.2"` or `"+=0.5"`.
-- Use labels for meaningful story beats.
+Third argument (or position property in vars) controls placement:
+
+- **Absolute**: `1` — start at 1 second.
+- **Relative (default)**: `"+=0.5"` — 0.5s after end; `"-=0.2"` — 0.2s before end.
+- **Label**: `"labelName"` — at that label; `"labelName+=0.3"` — 0.3s after label.
+- **Placement**: `"<"` — start when recently-added animation starts; `">"` — start when recently-added animation ends (default); `"<0.2"` — 0.2s after recently-added animation start.
+
+Examples:
 
 ```javascript
-const tl = gsap.timeline();
-tl.addLabel("intro", 0)
-  .to(camera.position, { z: 8, duration: 1 }, "intro")
-  .to(character.position, { x: 2, duration: 0.6 }, "intro+=0.3")
-  .addLabel("reveal")
-  .to(character.rotation, { y: Math.PI * 2, duration: 1 }, "reveal");
+tl.to(".a", { x: 100 }, 0);           // at 0
+tl.to(".b", { y: 50 }, "+=0.5");      // 0.5s after last end
+tl.to(".c", { opacity: 0 }, "<");     // same start as previous
+tl.to(".d", { scale: 2 }, "<0.2");    // 0.2s after previous start
 ```
 
-## Defaults and Configuration
+## Timeline Defaults
 
-Set shared defaults on a timeline to avoid repeating values:
+Pass defaults into the timeline so all child tweens inherit:
 
 ```javascript
-const tl = gsap.timeline({
-  defaults: { duration: 0.5, ease: "power2.out" }
-});
-tl.to(prop.position, { x: 3 })
-  .to(prop.rotation, { y: Math.PI });
+const tl = gsap.timeline({ defaults: { duration: 0.5, ease: "power2.out" } });
+tl.to(".a", { x: 100 }).to(".b", { y: 50 }); // both use 0.5s and power2.out
 ```
 
-Use `repeat`, `repeatDelay`, `yoyo`, `paused`, and `onComplete` only when they fit the scene's deterministic timing requirements.
+## Timeline Options (constructor)
+
+- **paused: true** — create paused; call `.play()` to start.
+- **repeat**, **yoyo** — same as tweens; apply to whole timeline.
+- **onComplete**, **onStart**, **onUpdate** — timeline-level callbacks.
+- **defaults** — vars merged into every child tween.
+
+## Labels
+
+Add and use labels for readable, maintainable sequencing:
+
+```javascript
+tl.addLabel("intro", 0);
+tl.to(".a", { x: 100 }, "intro");
+tl.addLabel("outro", "+=0.5");
+tl.to(".b", { opacity: 0 }, "outro");
+tl.play("outro");  // start from "outro"
+tl.tweenFromTo("intro", "outro"); // pauses the timeline and returns a new Tween that animates the timeline's playhead from intro to outro with no ease.
+```
 
 ## Nesting Timelines
 
-Build reusable sequences as timelines and add them to a master timeline:
+Timelines can contain other timelines.
 
 ```javascript
-const walk = gsap.timeline();
-walk.to(root.position, { x: 2, duration: 1 });
-walk.to(root.position, { x: 4, duration: 1 });
-
 const master = gsap.timeline();
-master.add(walk, 0);
-master.to(camera.position, { z: 5, duration: 2 }, 0);
+const child = gsap.timeline();
+child.to(".a", { x: 100 }).to(".b", { y: 50 });
+master.add(child, 0);
+master.to(".c", { opacity: 0 }, "+=0.2");
 ```
 
-Use nested timelines for reusable character actions, shot beats, and scene-level choreography.
+## Controlling Playback
 
-## Playback and Deterministic Rendering
+- **tl.play()** / **tl.pause()**
+- **tl.reverse()** / **tl.progress(1)** then **tl.reverse()**
+- **tl.restart()** — from start.
+- **tl.time(2)** — seek to 2 seconds.
+- **tl.progress(0.5)** — seek to 50%.
+- **tl.kill()** — kill timeline and (by default) its children.
 
-GSAP timelines expose controls such as `play()`, `pause()`, `resume()`, `restart()`, `reverse()`, `seek()`, `time()`, `progress()`, and `totalProgress()`.
+## Official GSAP Best practices
 
-For frame-based video rendering, do not rely on wall-clock playback. Seek the timeline to an explicit time derived from the requested frame:
-```javascript
-const seconds = frame / fps;
-timeline.pause();
-timeline.time(seconds, false);
-```
+- ✅ Prefer timelines for sequencing
+- ✅ Use the **position parameter** (third argument) to place tweens at specific times or relative to labels.
+- ✅ Add **labels** with `addLabel()` for readable, maintainable sequencing.
+- ✅ Pass **defaults** into the timeline constructor so child tweens inherit duration, ease, etc.
+- ✅ Put ScrollTrigger on the timeline (or top-level tween), not on tweens inside a timeline.
 
-When rendering arbitrary frames, ensure all animations are driven by the same absolute timeline time. Avoid uncontrolled random values, asynchronous state changes, and callbacks that mutate scene state differently depending on render order.
+## Do Not
 
-## Three.js Integration
-
-GSAP can animate Three.js object properties directly:
-
-```javascript
-gsap.to(mesh.position, { x: 2, y: 1, duration: 1 });
-gsap.to(mesh.rotation, { y: Math.PI, duration: 1 });
-gsap.to(camera.position, { z: 7, duration: 1 });
-```
-
-Animate supported rig controls or explicit object transforms. Do not assume an asset has a skeleton or animation rig; inspect the imported asset first.
-
-## Production Rules
-
-- Use one named timeline per shot or reusable action, plus a master sequence when needed.
-- Use labels for story beats and shot transitions.
-- Keep timeline durations aligned with the shot list and Remotion composition frame ranges.
-- Make timelines seekable and deterministic for frame rendering.
-- Kill or dispose timelines when their scene is unloaded.
-- Validate representative timestamps, including the first frame, transitions, and final frame.
+- ❌ Chain animations with **delay** when a **timeline** can sequence them; prefer `gsap.timeline()` and the position parameter for multi-step animation.
+- ❌ Forget to pass **defaults** (e.g. `defaults: { duration: 0.5, ease: "power2.out" }`) when many child tweens share the same duration or ease.
+- ❌ Forget that **duration** on the timeline constructor is not the same as tween duration; timeline “duration” is determined by its children.
+- ❌ Nest animations that contain a ScrollTrigger; ScrollTriggers should only be on top-level Tweens/Timelines.
