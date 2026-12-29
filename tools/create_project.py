@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
 import re
 import sys
 from pathlib import Path
@@ -69,7 +70,7 @@ def main() -> int:
     config["style"].update({"pack": args.style, "selection": "manual", "manual_override": True})
     config["video"].update({
         "width": args.width, "height": args.height, "fps": args.fps,
-        "aspect_ratio": f"{args.width}:{args.height}",
+        "aspect_ratio": f"{args.width // math.gcd(args.width, args.height)}:{args.height // math.gcd(args.width, args.height)}",
         "duration_seconds": args.duration,
     })
     state["project_id"] = args.name
