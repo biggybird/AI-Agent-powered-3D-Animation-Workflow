@@ -17,6 +17,13 @@ def load_json(path: Path):
     except (OSError, json.JSONDecodeError) as exc:
         raise ValueError(f"cannot read JSON {path}: {exc}") from exc
 
+def is_image_file(path: Path) -> bool:
+    try:
+        header = path.read_bytes()[:12]
+    except OSError:
+        return False
+    return header.startswith(bytes([137,80,78,71,13,10,26,10])) or header.startswith(bytes([255,216,255])) or (header[:4] == b"RIFF" and header[8:12] == b"WEBP")
+
 def probe_video(path: Path) -> dict:
     ffprobe = shutil.which("ffprobe")
     if not ffprobe:
