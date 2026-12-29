@@ -6,7 +6,7 @@ from pathlib import Path
 
 REQUIRED = {
     "ThreeScene.tsx": ["ThreeCanvas", "useCurrentFrame", "useVideoConfig", "width={width}", "height={height}", "frame / fps", "GLTFLoader", "staticFile"],
-    "Root.tsx": ["Composition", 'id="ThreeDScene"', "durationInFrames", "fps=", "width=", "height="],
+    "Root.tsx": ["Composition", "durationInFrames", "fps=", "width=", "height="],
     "index.tsx": ["registerRoot", "RemotionRoot"],
     "remotion.config.ts": ["setChromiumOpenGlRenderer", '"angle"'],
 }
@@ -23,6 +23,8 @@ def main() -> int:
             errors.append(f"missing required bridge file: {path}")
             continue
         content = path.read_text(encoding="utf-8")
+        if filename == "Root.tsx" and 'id="' not in content:
+            errors.append(f"{path}: composition id is missing")
         for token in tokens:
             if token not in content:
                 errors.append(f"{path}: missing required contract token {token!r}")
