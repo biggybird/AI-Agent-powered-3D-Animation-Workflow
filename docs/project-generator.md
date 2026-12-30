@@ -26,7 +26,7 @@ The generator creates a folder under `projects/<name>/` by default. Use `--proje
 
 ## Generated workspace
 
-- `project.config.json`: project, style, video and pipeline configuration, including output formats.
+- `project.config.json`: project, style, video and pipeline configuration, including output formats. Its `output` paths match the generated `renders/preview` and `renders/final` folders; `video.output_formats`/`video.fps` drive the post-production outputs in `state.json`; and `workflow.approval_checkpoints` drive which tasks require approval. `templates/project.config.example.json` is the canonical config template.
 - `production/brief.md`, `assumptions.md`, `tool-inventory.md`: production planning.
 - `production/story.md`, `script.md`, `shot-list.md`: creative documents.
 - `production/state.json`: seven-stage task graph for the orchestrator using schema version 2, including approval state and evidence fields. Post-production outputs use the generated format/FPS filenames (for example `renders/final/final-9x16.mp4` or `final-16x9-60fps.mp4`), and QA lists the visual report. See [Production orchestrator contract](production-orchestrator.md) and [Stage handoff contracts](stage-contracts.md).

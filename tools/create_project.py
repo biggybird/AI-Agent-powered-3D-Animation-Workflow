@@ -13,6 +13,51 @@ ROOT = Path(__file__).resolve().parents[1]
 SLUG_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 STYLES = {"3d-cartoon", "anime-inspired", "stickman-3d-world", "low-poly", "realistic"}
 FORMAT_DIMENSIONS = {"16:9": (1920, 1080), "9:16": (1080, 1920), "1:1": (1080, 1080)}
+FORMAT_TAGS = {"16:9": "16x9", "9:16": "9x16", "1:1": "1x1"}
+CHECKPOINT_TASKS = {
+    "creative-storyboard": "story",
+    "asset-build": "visual_identity",
+    "post-production": "preview",
+    "qa-delivery": "final_delivery",
+}
+DISABLED_CHECKPOINT_NOTE = "Disabled by workflow.approval_checkpoints in project.config.json"
+
+
+def apply_config_to_state(state: dict, config: dict) -> None:
+    """Derive state outputs and approvals from project.config.json."""
+    video = config.get("video", {})
+    formats = video.get("output_formats")
+    fps = video.get("fps")
+    if not isinstance(formats, list) or not formats or not set(formats).issubset(FORMAT_DIMENSIONS):
+        raise ValueError("video.output_formats must be a non-empty selection of 16:9, 9:16, 1:1")
+    if fps not in (30, 60):
+        raise ValueError("video.fps must be 30 or 60")
+    final_suffix = "-60fps" if fps == 60 else ""
+    final_outputs = ["renders/preview.mp4"] + [
+        f"renders/final/final-{FORMAT_TAGS[fmt]}{final_suffix}.mp4" for fmt in formats
+    ]
+    checkpoints = config.get("workflow", {}).get("approval_checkpoints", {})
+    if not isinstance(checkpoints, dict):
+        raise ValueError("workflow.approval_checkpoints must be an object")
+    for task in state.get("tasks", []):
+        task_id = task.get("id")
+        if task_id == "post-production":
+            task["outputs"] = final_outputs
+        elif task_id == "qa-delivery":
+            task["inputs"] = ["renders/final/", "production/qa/visual-report.json"]
+        checkpoint = CHECKPOINT_TASKS.get(task_id)
+        if checkpoint is None:
+            continue
+        enabled = checkpoints.get(checkpoint, True)
+        if not isinstance(enabled, bool):
+            raise ValueError(f"workflow.approval_checkpoints.{checkpoint} must be a boolean")
+        approval = task["approval"]
+        approval["required"] = enabled
+        approval["status"] = "pending" if enabled else "not_required"
+        approval["decided_by"] = None
+        approval["decided_at"] = None
+        if not enabled:
+            approval["note"] = DISABLED_CHECKPOINT_NOTE
 
 
 def read_json(path: Path) -> dict:
@@ -82,16 +127,11 @@ def main() -> int:
         "duration_seconds": args.duration, "output_formats": output_formats,
     })
     state["project_id"] = args.name
-    final_suffix = "-60fps" if args.fps == 60 else ""
-    final_outputs = ["renders/preview.mp4"] + [
-        f"renders/final/final-{tag}{final_suffix}.mp4"
-        for tag in ("16x9" if fmt == "16:9" else "9x16" if fmt == "9:16" else "1x1" for fmt in output_formats)
-    ]
-    for task in state["tasks"]:
-        if task["id"] == "post-production":
-            task["outputs"] = final_outputs
-        elif task["id"] == "qa-delivery":
-            task["inputs"] = ["renders/final/", "production/qa/visual-report.json"]
+    try:
+        apply_config_to_state(state, config)
+    except ValueError as exc:
+        print(f"ERROR: {exc}", file=sys.stderr)
+        return 2
     asset_manifest["project_id"] = args.name
     asset_manifest["assets"] = []
     visual_qa_report["project_id"] = args.name

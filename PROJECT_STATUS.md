@@ -2,7 +2,7 @@
 ## Project context, progress, and remaining roadmap
 
 **Repository:** https://github.com/biggybird/AI-Agent-powered-3D-Animation-Workflow  
-**Snapshot date:** 29 December 2026  
+**Snapshot date:** 30 December 2026  
 **Status:** P1.4 and P1.5 are merged and CI-verified. Audit remediation Phases 0–4 (workflow enforcement, asset boundary, visual QA release gate, diagnostic frames/contact sheet) are implemented, validated locally and pushed through `300f530`; CI results for those later commits are not recorded in this snapshot. The workflow is still not self-sufficient end to end.
 
 ---
@@ -152,6 +152,15 @@ These phases close trust and workflow gaps found in the audit. Their commits are
   - Added `tools/test_make_diagnostics.py` and updated QA docs, skill, preflight and CI.
 
 Local verification recorded for Phase 3/4 at implementation time: 10 visual QA tests, 3 diagnostics tests, 5 orchestrator tests and 3 asset tests passed; docs/skills validation and repository preflight passed.
+
+### Config/state truth — COMPLETE (local verification)
+
+- Updated `templates/project.config.example.json` so `output.root/previews/final` match the real `./renders`, `./renders/preview` and `./renders/final` folders, and included the project title field.
+- Removed the unused stale `templates/project-template/` duplicate workspace template; `templates/project.config.example.json` and the other canonical templates are the single source.
+- `tools/create_project.py` now derives post-production outputs from `video.output_formats`/`video.fps` and derives task approval requirements/status from `workflow.approval_checkpoints` via `apply_config_to_state()`. Disabled checkpoints produce `not_required` approvals with a clear note; non-boolean checkpoint values are rejected.
+- Updated `docs/project-structure.md`, `docs/project-generator.md` and `docs/stage-contracts.md` to match the generated layout and config-driven state.
+- Added `tools/test_project_config.py` and wired it into the project-generator CI workflow (CI result for that workflow change is not yet observed).
+- Local verification on 30 December 2026: `test_project_config.py` (3 tests), `test_production_orchestrator.py` (5), `test_validate_assets.py` (3), `test_visual_qa.py` (10, 4 skipped), `test_make_diagnostics.py` (3 skipped), `validate_docs.py` (0 errors) and `preflight.py --skip-external` (0 errors, 0 warnings) all passed.
 
 ---
 

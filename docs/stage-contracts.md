@@ -15,7 +15,7 @@ All paths are relative to the project root (the folder containing `project.confi
 | `preview` | `post-production` | `approve post-production --by <name>` |
 | `final_delivery` | `qa-delivery` | `approve qa-delivery --by <name>` |
 
-If a checkpoint is disabled in the project configuration, update the task's `approval.required` to `false` and `approval.status` to `not_required` before validating the state.
+The project generator derives each mapped task's `approval.required` and `approval.status` from these checkpoints. For existing projects, if a checkpoint is disabled in the project configuration, update the task's `approval.required` to `false` and `approval.status` to `not_required` before validating the state.
 
 ## Stage contracts
 

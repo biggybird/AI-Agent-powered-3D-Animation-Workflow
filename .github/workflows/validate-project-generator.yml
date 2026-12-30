@@ -17,10 +17,12 @@ on:
       - "templates/remotion-three/**"
       - "templates/animation-library/**"
       - "tools/validate_animation_library.py"
+      - "tools/test_project_config.py"
       - ".github/workflows/validate-project-generator.yml"
   pull_request:
     paths:
       - "tools/create_project.py"
+      - "tools/test_project_config.py"
       - "templates/project.config.example.json"
       - "templates/production-state.example.json"
       - "templates/production-state.schema.json"
@@ -46,7 +48,9 @@ jobs:
         with:
           python-version: "3.12"
       - name: Compile generator
-        run: python -m py_compile tools/create_project.py tools/validate_visual_qa.py
+        run: python -m py_compile tools/create_project.py tools/validate_visual_qa.py tools/test_project_config.py
+      - name: Run project config/state consistency tests
+        run: python tools/test_project_config.py
       - name: Generate a temporary test project
         run: |
           python tools/create_project.py --name ci-test-project --title "CI Test Project" --description "Temporary generator validation." --duration 45 --fps 60 --formats 9:16,1:1 --projects-dir "$RUNNER_TEMP/projects"

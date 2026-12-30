@@ -1,6 +1,7 @@
 {
   "project": {
     "name": "my-animation",
+    "title": "My Animation",
     "kind": "3d-cartoon-video",
     "description": ""
   },
@@ -52,9 +53,9 @@
   },
   "characters": [],
   "output": {
-    "root": "./output",
-    "previews": "./output/previews",
-    "final": "./output/final",
+    "root": "./renders",
+    "previews": "./renders/preview",
+    "final": "./renders/final",
     "include_editable_project": true,
     "include_reusable_assets": true,
     "include_documentation": true
